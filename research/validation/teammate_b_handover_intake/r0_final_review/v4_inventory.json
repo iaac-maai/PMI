@@ -1,0 +1,147 @@
+{
+ "inventoried": "2026-11-29",
+ "file_count": 28,
+ "note": "v4 workbooks were placed in the original review/ and workbooks/ folders; v4_R0/workbook and v4_R0/review are empty",
+ "files": [
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_beam_height_500mm_shareable.png",
+   "bytes": 222962,
+   "sha256": "6f30968a6cfe635371f125a54c403ab8ccb913b76566419a5b5cb01fcdcc4069"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_beam_length_4000mm_shareable.png",
+   "bytes": 228849,
+   "sha256": "0bd8ebd9385e4f0a346b6a3cca86e2b64b550d60e35d5bdb56bbd2c97f163b1e"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_beam_properties_GUID_1jDfy2_vol0p800m3_shareable.png",
+   "bytes": 221331,
+   "sha256": "979258757c13da38e30d520be34510ad6105a2ad0f486e52614dfa9e90c36bf3"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_beam_schedule_row_0p800m3_shareable.png",
+   "bytes": 277497,
+   "sha256": "4b822b9bc67301f63ad681db8950f324d4adf8ec9e1e7fa0af84868f5ec10e26"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_beam_width_400mm_shareable.png",
+   "bytes": 224047,
+   "sha256": "be35fc8e493df3df6698027ab490dcf2d8168236c9513cea3530fd93a5c1c234"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_column_edge_400mm_a_shareable.png",
+   "bytes": 220231,
+   "sha256": "cba45a3d2123cd0a7888e03d2ce06d328fcf57310d7b69bfc207ab362d3ae3a7"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_column_edge_400mm_b_shareable.png",
+   "bytes": 220264,
+   "sha256": "37b7b3057a31d99543cbf014d267a27bcac5970edfad51ae0441ff421d3a1e54"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_column_height_3000mm_shareable.png",
+   "bytes": 219093,
+   "sha256": "71d29c41e74534e7e72abdd0682a3cb4f61989b9c346cfe2c8349b689e0c421d"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_column_properties_GUID_24tlOX_Columns_category_shareable.png",
+   "bytes": 182312,
+   "sha256": "7ed616847bf54a72923d16a6ca6e4247b2a9a76e6573c46ebd8c9b2be413a85c"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_slab_edge_3000mm_shareable.png",
+   "bytes": 227605,
+   "sha256": "18e28d362f8de256a88c790c46d593a756acce96718fa2f8cc1f82c89fedc492"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_slab_edge_4000mm_shareable.png",
+   "bytes": 229376,
+   "sha256": "619453346dc5790caef9a92b5c40baedd79fc977986f837f073d5661b377ed28"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_slab_properties_GUID_3wOB_GenericModels_vol2p400m3_shareable.png",
+   "bytes": 152740,
+   "sha256": "6b18c4c255c84300a783fd736572745397d76015be87b7254a5ad6153e7591e4"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence/R0/R0_slab_thickness_200mm_shareable.png",
+   "bytes": 247117,
+   "sha256": "3bc12a50414d6aab62ca7cd0cd0aa54340247fd61757977412841edeee2fac6b"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_beam_height_500mm_shareable.png",
+   "bytes": 222962,
+   "sha256": "6f30968a6cfe635371f125a54c403ab8ccb913b76566419a5b5cb01fcdcc4069"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_beam_length_4000mm_shareable.png",
+   "bytes": 228849,
+   "sha256": "0bd8ebd9385e4f0a346b6a3cca86e2b64b550d60e35d5bdb56bbd2c97f163b1e"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_beam_properties_GUID_1jDfy2_vol0p800m3_shareable.png",
+   "bytes": 221331,
+   "sha256": "979258757c13da38e30d520be34510ad6105a2ad0f486e52614dfa9e90c36bf3"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_beam_schedule_row_0p800m3_shareable.png",
+   "bytes": 277497,
+   "sha256": "4b822b9bc67301f63ad681db8950f324d4adf8ec9e1e7fa0af84868f5ec10e26"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_beam_width_400mm_shareable.png",
+   "bytes": 224047,
+   "sha256": "be35fc8e493df3df6698027ab490dcf2d8168236c9513cea3530fd93a5c1c234"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_column_edge_400mm_a_shareable.png",
+   "bytes": 220231,
+   "sha256": "cba45a3d2123cd0a7888e03d2ce06d328fcf57310d7b69bfc207ab362d3ae3a7"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_column_edge_400mm_b_shareable.png",
+   "bytes": 220264,
+   "sha256": "37b7b3057a31d99543cbf014d267a27bcac5970edfad51ae0441ff421d3a1e54"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_column_height_3000mm_shareable.png",
+   "bytes": 219093,
+   "sha256": "71d29c41e74534e7e72abdd0682a3cb4f61989b9c346cfe2c8349b689e0c421d"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_column_properties_GUID_24tlOX_Columns_category_shareable.png",
+   "bytes": 182312,
+   "sha256": "7ed616847bf54a72923d16a6ca6e4247b2a9a76e6573c46ebd8c9b2be413a85c"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_slab_edge_3000mm_shareable.png",
+   "bytes": 227605,
+   "sha256": "18e28d362f8de256a88c790c46d593a756acce96718fa2f8cc1f82c89fedc492"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_slab_edge_4000mm_shareable.png",
+   "bytes": 229376,
+   "sha256": "619453346dc5790caef9a92b5c40baedd79fc977986f837f073d5661b377ed28"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_slab_properties_GUID_3wOB_GenericModels_vol2p400m3_shareable.png",
+   "bytes": 152740,
+   "sha256": "6b18c4c255c84300a783fd736572745397d76015be87b7254a5ad6153e7591e4"
+  },
+  {
+   "path": "research/teammateB_handover/v4_R0/evidence shareable/R0/R0_slab_thickness_200mm_shareable.png",
+   "bytes": 247117,
+   "sha256": "3bc12a50414d6aab62ca7cd0cd0aa54340247fd61757977412841edeee2fac6b"
+  },
+  {
+   "path": "research/teammateB_handover/workbooks/R0_Revit_crosscheck_v4.xlsx",
+   "bytes": 9046,
+   "sha256": "72c3b1932e9453e2657ed0232818f99d1cb3ae7bc8d0955a058baab3ce1c148b"
+  },
+  {
+   "path": "research/teammateB_handover/review/Teammate_B_Decision_Log_v4.xlsx",
+   "bytes": 16305,
+   "sha256": "5604b46dc91ac5eff6045ebc34c2d47290e3f4d310dc640ee84f862eadd6a530"
+  }
+ ]
+}

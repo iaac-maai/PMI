@@ -1,0 +1,142 @@
+{
+  "stage": "PMI Teammate A - A4 engineering handover and scheduling contract alignment",
+  "generated_utc": "2026-11-20T15:53:43.689844+00:00",
+  "tool": "a4_handover.py",
+  "python": "3.12.4",
+  "ifcopenshell": "0.9.0.post1",
+  "sources": {
+    "ifc": {
+      "V1": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+      "V2_Columns": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+      "V3_Slab": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+      "V4_Beams": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa"
+    },
+    "rvt": {
+      "V1": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8",
+      "V2_Columns": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834",
+      "V3_Slab": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c",
+      "V4_Beams": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378"
+    },
+    "a2": {
+      "A2_Element_Change_Register.csv": "d060b9e5d7c0809143ad4bcfa71149f2deb09a909001d1a2fade53afc5453e96",
+      "A2_GlobalId_Comparison.csv": "61e38c5f1245d6802c586667d0abd33c035124fcd1519ba752065b57cf51d022",
+      "A2_IFC_Element_Inventory.csv": "498a04b77e23df56c4a16c80aabc93732b786c48650e3fbef10c6810d8d1793e",
+      "A2_IFC_Revision_Validation.md": "ccff5a24d8b40ac383c5c558ffd45aa9451c214de84f54565c55d8ad9c6a6b22",
+      "A2_Input_Manifest.json": "8e080cb1b0742a23f32da2f34a9babdc4adc158fba4fdf81b51b16600b5ac0ba",
+      "A2_Material_Audit.csv": "bbc01f5829dd62ef93a69f41e2b184257ef438661379409b201753d39a2f263e",
+      "A2_Quantity_Delta_Report.csv": "b892ded54a5d7585fd2947c461927477b2f1e1a1df6342bdd3be545cc4f38f5d"
+    },
+    "a2_code": {
+      "a2_ifc_audit.py": "e2564f65009b89313c3253bbfb5252864cc4beb913b530984de6b259aa323e4a",
+      "a2_report.py": "5a08a22957fb906b2dffbe1fc991853046b713d405d9c715d211a151417d9485"
+    },
+    "a3": {
+      "A3_Element_Spatial_Register.csv": "aacd4dcfd0954e91bb990b75e570d9c04563d4f46f6b6ef00c337e941ae7d962",
+      "A3_Element_to_Work_Package_Map.csv": "22db3e5240538fae5ab7e6a769ba976d6244c66924c73cb8d282b0f3176b3308",
+      "A3_Input_Manifest.json": "97ac0f4bb3cbd0ff6528637860f33f8f83ef4e8906ba57b7c4c51e10cb71f410",
+      "A3_Mapping_Validation.md": "ce940da8241836690b9421b43b3dbeb2a9bf59838731cd3342b59f5a2139d015",
+      "A3_Revision_Impact_Register.csv": "8b4fb32b6b5b2fc829755262bafd50cebe0fab46abdaef0a59d4761261f3f4d0",
+      "A3_Scheduling_Handover.json": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433",
+      "A3_Work_Package_Register.csv": "fabc9680ded8c252bffc366b573087f63088ed6772e2debe09a265ccb8886d1e",
+      "a3_mapping.py": "1044da2ec708a48ac66453af356c84061cbcaf09a0c2f911d5b4c60423addb00",
+      "a3_report.py": "4368c0fbbfccb2c294740f28120d02a31d7fe1466c18e10b8b9d391cbe0e0d8d"
+    },
+    "scheduler_candidates": {
+      "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI ai\\scripts\\schedule_engine.py": "546206ee3daafff6fe0a8bf2486483fa4d04b760dfbad9b728793cb971863db2",
+      "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI-main\\PMI-main\\scripts\\schedule_engine.py": "cd4e9ba559d1813bb227615651a8bee962c613ff3ddb41bb17067a4a6d57cd86"
+    }
+  },
+  "sources_unchanged_after_run": true,
+  "ifc_hash_identical_in_a2_a3_a4": true,
+  "reconciliation": {
+    "brief_value": 287.544,
+    "reconciled_v4_total": 286.944,
+    "difference": 0.6,
+    "verdict": "REPORTING_TRANSCRIPTION_ERROR",
+    "sources_agree": true,
+    "brief_value_found_in": []
+  },
+  "handover_validation": {
+    "package_versions": 36,
+    "totals_reconciled": 36,
+    "field_status_counts": {
+      "IN_PACKAGE": 324,
+      "NOT_APPLICABLE_REFERENCE": 9,
+      "RESOLVABLE_AT_DOCUMENT_LEVEL": 99
+    }
+  },
+  "scheduler_search": {
+    "patterns": [
+      "CpModel",
+      "cp_model",
+      "from ortools",
+      "Stage 5.4B",
+      "5.4B",
+      "stage_5_4b"
+    ],
+    "locations": [
+      "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio",
+      "C:\\Users\\ahmed\\Documents",
+      "C:\\Users\\ahmed\\Downloads",
+      "C:\\Users\\ahmed\\OneDrive",
+      "GitHub repositories of the signed-in gh account",
+      "all local branches and commits of researchstudio/PMI ai (origin iaac-maai/PMI)"
+    ],
+    "result": "NOT_FOUND",
+    "reported_location": {
+      "machine": "Chloe's laptop (not this machine)",
+      "repository": "C:\\Users\\Chloe\\PMI\\PMI",
+      "cp_sat_implementation": "research/implementation/stage5_4b/",
+      "source": "user statement in the Stage A4 instructions",
+      "exists_on_this_machine": false,
+      "access_status": "PENDING_EXTERNAL_REPOSITORY_ACCESS"
+    },
+    "local_candidates_not_used": [
+      {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI ai\\scripts\\schedule_engine.py",
+        "description": "PMI STEP 3 rule-based mapping + Critical Path Method engine; no CP-SAT, no Stage 5.4B contract. Not the contract named in the brief, so not used."
+      },
+      {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI-main\\PMI-main\\scripts\\schedule_engine.py",
+        "description": "Older copy of the same rule-based CPM engine. Not used."
+      }
+    ]
+  },
+  "compatibility_counts": {
+    "DIRECTLY_COMPATIBLE": 0,
+    "COMPATIBLE_AFTER_DETERMINISTIC_TRANSFORMATION": 0,
+    "REQUIRES_TEAMMATE_B_ENGINEERING_INPUT": 0,
+    "REQUIRES_ENGINEERING_APPROVAL": 0,
+    "UNSUPPORTED": 0,
+    "PENDING_EXTERNAL_REPOSITORY_ACCESS": 26
+  },
+  "approvals": {
+    "total": 11,
+    "status_counts": {
+      "PROPOSED_NOT_APPROVED": 11
+    }
+  },
+  "gates": {
+    "G1": "NOT_PASSED",
+    "G2": "NOT_PASSED",
+    "G3": "NOT_PASSED",
+    "G4": "PENDING_EXTERNAL_REPOSITORY_ACCESS",
+    "G5": "PARTIALLY_MET",
+    "G6": "PARTIALLY_MET"
+  },
+  "decision": {
+    "Reconciled V4 total": "286.944 m3 (REPORTING_TRANSCRIPTION_ERROR)",
+    "Teammate B quantity handover": "READY_FOR_REVIEW",
+    "Engineering approvals outstanding": "11 (EA-01..EA-05, TX-01..TX-06)",
+    "Scheduler compatibility": "PENDING_EXTERNAL_REPOSITORY_ACCESS",
+    "Scheduling integration gate": "NOT PASSED (G1-G3 not passed, G4 PENDING_EXTERNAL_REPOSITORY_ACCESS, G5-G6 partial)",
+    "Overall": "CONDITIONAL GO for engineering review handover; NO-GO for scheduling integration"
+  },
+  "outputs": {
+    "A4_Engineering_Approval_Register.csv": "b6254e8295b1ba401c796ebafed22c6f27c624b28f85d5fdbaac793743a943ab",
+    "A4_Integration_Gates.md": "71c066b8d8501846de20f56494dea647300a28c9f98322511956675e7a6d4727",
+    "A4_Quantity_Reconciliation.md": "73d2b4313aaa15a832999005b0391f14a595c962fa5e79a42695986717055534",
+    "A4_Scheduler_Compatibility_Matrix.csv": "e04147c6694630eff05ddb4502f353c802dd4eefe4ca77ef28b5ca8f1daa84ed",
+    "A4_Teammate_B_Quantity_Handover.csv": "921cbc714b38aa4232b8c8f705b27ee7cae42bebdd31dbb7e803e2f78c693e21"
+  }
+}

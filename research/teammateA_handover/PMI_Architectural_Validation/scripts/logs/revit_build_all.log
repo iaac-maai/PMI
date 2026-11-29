@@ -1,0 +1,61 @@
+2026-11-20 15:41:24 start (add-in), document: Project1
+2026-11-20 15:41:24 families: Concrete-Rectangular-Column / Concrete-Rectangular Beam
+2026-11-20 15:41:24 ERROR Autodesk.Revit.Exceptions.ArgumentException: Input compound structure has wrong EndCap condition for this element type.
+Parameter name: srcStructure
+   at Autodesk.Revit.DB.HostObjAttributes.SetCompoundStructure(CompoundStructure compoundStructure)
+   at PmiBuild.BuildAll.SlabType(Document doc, Int32 th, ElementId mat)
+   at PmiBuild.BuildAll.Execute(ExternalCommandData data, String& message, ElementSet elements)
+2026-11-20 15:45:12 start (add-in), document: Project1
+2026-11-20 15:45:12 families: Concrete-Rectangular-Column / Concrete-Rectangular Beam
+2026-11-20 15:45:13 material: Concrete, Cast-in-Place - C15
+2026-11-20 15:45:17 built: 48 columns, 72 beams, 3 slabs
+2026-11-20 15:45:19 V1: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\01_Baseline_V1\PMI_Frame_V1.rvt (col 400x400, beam 300x600, slab 200)
+2026-11-20 15:45:25   export PMI_Frame_V1_IFC4.ifc (IFC4) -> True
+2026-11-20 15:45:27   export PMI_Frame_V1_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:45:38 V2_Columns: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V2_Columns\PMI_Frame_V2_Columns.rvt (col 500x500, beam 300x600, slab 200)
+2026-11-20 15:45:39   export PMI_Frame_V2_Columns_IFC4.ifc (IFC4) -> True
+2026-11-20 15:45:41   export PMI_Frame_V2_Columns_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:45:51 V3_Slab: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V3_Slab\PMI_Frame_V3_Slab.rvt (col 400x400, beam 300x600, slab 250)
+2026-11-20 15:45:52   export PMI_Frame_V3_Slab_IFC4.ifc (IFC4) -> True
+2026-11-20 15:45:53   export PMI_Frame_V3_Slab_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:46:02 V4_Beams: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V4_Beams\PMI_Frame_V4_Beams.rvt (col 400x400, beam 300x700, slab 200)
+2026-11-20 15:46:03   export PMI_Frame_V4_Beams_IFC4.ifc (IFC4) -> True
+2026-11-20 15:46:05   export PMI_Frame_V4_Beams_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:46:05 done
+2026-11-20 15:48:49 start (add-in), document: PMI_Frame_V4_Beams
+2026-11-20 15:48:49 update mode: frame already present, reusing its elements
+2026-11-20 15:48:49 families: Concrete-Rectangular-Column / Concrete-Rectangular Beam
+2026-11-20 15:48:50 material asset: fck = 30 MPa
+2026-11-20 15:48:51 material: Concrete, Cast-in-Place - C30/37
+2026-11-20 15:48:51 built: 48 columns, 72 beams, 3 slabs
+2026-11-20 15:49:03 V1: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\01_Baseline_V1\PMI_Frame_V1.rvt (col 400x400, beam 300x600, slab 200)
+2026-11-20 15:49:04   export PMI_Frame_V1_IFC4.ifc (IFC4) -> True
+2026-11-20 15:49:06   export PMI_Frame_V1_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:49:15 V2_Columns: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V2_Columns\PMI_Frame_V2_Columns.rvt (col 500x500, beam 300x600, slab 200)
+2026-11-20 15:49:17   export PMI_Frame_V2_Columns_IFC4.ifc (IFC4) -> True
+2026-11-20 15:49:18   export PMI_Frame_V2_Columns_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:49:29 V3_Slab: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V3_Slab\PMI_Frame_V3_Slab.rvt (col 400x400, beam 300x600, slab 250)
+2026-11-20 15:49:30   export PMI_Frame_V3_Slab_IFC4.ifc (IFC4) -> True
+2026-11-20 15:49:32   export PMI_Frame_V3_Slab_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:49:43 V4_Beams: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V4_Beams\PMI_Frame_V4_Beams.rvt (col 400x400, beam 300x700, slab 200)
+2026-11-20 15:49:45   export PMI_Frame_V4_Beams_IFC4.ifc (IFC4) -> True
+2026-11-20 15:49:46   export PMI_Frame_V4_Beams_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:49:46 done
+2026-11-20 15:50:52 start (add-in), document: PMI_Frame_V4_Beams
+2026-11-20 15:50:52 update mode: frame already present, reusing its elements
+2026-11-20 15:50:52 families: Concrete-Rectangular-Column / Concrete-Rectangular Beam
+2026-11-20 15:50:53 material: Concrete, Cast-in-Place - C30/37
+2026-11-20 15:50:53 built: 48 columns, 72 beams, 3 slabs
+2026-11-20 15:51:07 V1: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\01_Baseline_V1\PMI_Frame_V1.rvt (col 400x400, beam 300x600, slab 200)
+2026-11-20 15:51:09   export PMI_Frame_V1_IFC4.ifc (IFC4) -> True
+2026-11-20 15:51:10   export PMI_Frame_V1_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:51:20 V2_Columns: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V2_Columns\PMI_Frame_V2_Columns.rvt (col 500x500, beam 300x600, slab 200)
+2026-11-20 15:51:21   export PMI_Frame_V2_Columns_IFC4.ifc (IFC4) -> True
+2026-11-20 15:51:23   export PMI_Frame_V2_Columns_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:51:33 V3_Slab: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V3_Slab\PMI_Frame_V3_Slab.rvt (col 400x400, beam 300x600, slab 250)
+2026-11-20 15:51:35   export PMI_Frame_V3_Slab_IFC4.ifc (IFC4) -> True
+2026-11-20 15:51:37   export PMI_Frame_V3_Slab_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:51:46 V4_Beams: saved C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\02_Revisions\V4_Beams\PMI_Frame_V4_Beams.rvt (col 400x400, beam 300x700, slab 200)
+2026-11-20 15:51:48   export PMI_Frame_V4_Beams_IFC4.ifc (IFC4) -> True
+2026-11-20 15:51:49   export PMI_Frame_V4_Beams_IFC2X3.ifc (IFC2x3CV2) -> True
+2026-11-20 15:51:49 done

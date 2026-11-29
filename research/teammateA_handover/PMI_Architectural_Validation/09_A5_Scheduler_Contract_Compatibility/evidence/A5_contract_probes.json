@@ -1,0 +1,198 @@
+{
+  "snapshot_commit": "d05e284b2bcdb61dd0dd455c0925d20fe1288504",
+  "probes": [
+    {
+      "probe_id": "P00",
+      "purpose": "Positive control: frozen R0 5-minute fixture solves unchanged",
+      "expected_status": "OPTIMAL",
+      "expected_code": null,
+      "observed_status": "OPTIMAL",
+      "observed_code": null,
+      "message": null,
+      "as_expected": true,
+      "objective_minutes": 14850,
+      "echoed_activity_fields": [
+        "crew_mode",
+        "crew_mode_input_state",
+        "demand_hours",
+        "duration_minutes",
+        "explicit_none_equipment",
+        "finish",
+        "id",
+        "input_state",
+        "kind",
+        "pending_approval_ids",
+        "positive_capacity",
+        "reference_cost_eur",
+        "reference_id",
+        "required_equipment",
+        "resources",
+        "segments",
+        "start"
+      ]
+    },
+    {
+      "probe_id": "P01",
+      "purpose": "Real-project scope is refused (A3 IFCs are a real-model handover)",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "MODEL_INVALID",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "MODEL_INVALID",
+      "message": "Controlled inputs only.",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P02",
+      "purpose": "A3 field 'work_package_id' on a normalized activity",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNSUPPORTED_CONSTRAINT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNSUPPORTED_CONSTRAINT",
+      "message": "Unsupported fields: ['work_package_id'].",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P03",
+      "purpose": "A3 field 'ifc_global_ids' on a normalized activity",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNSUPPORTED_CONSTRAINT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNSUPPORTED_CONSTRAINT",
+      "message": "Unsupported fields: ['ifc_global_ids'].",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P04",
+      "purpose": "A3 field 'membership_fingerprint' on a normalized activity",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNSUPPORTED_CONSTRAINT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNSUPPORTED_CONSTRAINT",
+      "message": "Unsupported fields: ['membership_fingerprint'].",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P05",
+      "purpose": "Top-level 'source_ifc_sha256' on the normalized problem",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNSUPPORTED_CONSTRAINT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNSUPPORTED_CONSTRAINT",
+      "message": "Unsupported fields: ['source_ifc_sha256'].",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P06",
+      "purpose": "Activity input_state 'engineer_approved' (no verification path exists)",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNVERIFIED_APPROVAL",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNVERIFIED_APPROVAL",
+      "message": "Unverified engineering approval at activities.27e7a5c3-5aa1-5665-9f68-1c2168a412ac.",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P07",
+      "purpose": "Activity 'user_provided_project' without evidence_ref",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "MISSING_INPUT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "MISSING_INPUT",
+      "message": "Missing evidence reference at activities.27e7a5c3-5aa1-5665-9f68-1c2168a412ac.",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P08",
+      "purpose": "Start-to-start dependency relation",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNSUPPORTED_RELATION",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNSUPPORTED_RELATION",
+      "message": "Unsupported dependency 27e7a5c3-5aa1-5665-9f68-1c2168a412ac ? 3235aa7e-88d9-53c5-9cf7-49e573d81a5a.",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P09",
+      "purpose": "Activity without duration_minutes",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "MISSING_INPUT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "MISSING_INPUT",
+      "message": "'duration_minutes'",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P10",
+      "purpose": "Registry holding one APPROVED engineering decision",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNVERIFIED_APPROVAL",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNVERIFIED_APPROVAL",
+      "message": "Controlled registry must hold 88 unique PENDING approvals.",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P11a",
+      "purpose": "A3 package id written to reference_id on R0 (fixture exceptions bind reference_id aliases)",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNVERIFIED_FIXTURE_EXCEPTION",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNVERIFIED_FIXTURE_EXCEPTION",
+      "message": "Unregistered fixture exception metadata.",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P11",
+      "purpose": "A3 package id/fingerprint in evidence_ref (supported string field) on R0",
+      "expected_status": "OPTIMAL",
+      "expected_code": null,
+      "observed_status": "OPTIMAL",
+      "observed_code": null,
+      "message": null,
+      "as_expected": true,
+      "identity_round_trip": true,
+      "tagged_activities": 9,
+      "r0_activities": 21,
+      "objective_minutes": 14850,
+      "objective_unchanged": true,
+      "schedule_result_package_passthrough_verbatim": true,
+      "schedule_result_source_ifc_sha256": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+      "schedule_result_work_package_id_joined": true,
+      "schedule_result_ifc_global_id_is_scalar": true,
+      "schedule_result_evidence_ref_kept": true,
+      "real_project_eligible": false
+    },
+    {
+      "probe_id": "P11b",
+      "purpose": "A3 package id in reference_id on a reference case without fixture exceptions",
+      "expected_status": "OPTIMAL",
+      "expected_code": null,
+      "observed_status": "OPTIMAL",
+      "observed_code": null,
+      "message": null,
+      "as_expected": true,
+      "reference_case": "RC01",
+      "identity_round_trip": true
+    },
+    {
+      "probe_id": "P12",
+      "purpose": "Nine A3 packages as activity IDs with only A3-supplied data (no durations, resources, dependencies)",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "MISSING_INPUT",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "MISSING_INPUT",
+      "message": "'duration_minutes'",
+      "as_expected": true
+    },
+    {
+      "probe_id": "P13",
+      "purpose": "A3 engineering assumption ID (EA-01) listed as a pending approval on an activity",
+      "expected_status": "MODEL_INVALID",
+      "expected_code": "UNVERIFIED_APPROVAL",
+      "observed_status": "MODEL_INVALID",
+      "observed_code": "UNVERIFIED_APPROVAL",
+      "message": "Unregistered pending approval on 27e7a5c3-5aa1-5665-9f68-1c2168a412ac.",
+      "as_expected": true
+    }
+  ]
+}

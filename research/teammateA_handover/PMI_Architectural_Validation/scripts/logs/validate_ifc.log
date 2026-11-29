@@ -1,0 +1,38 @@
+2026-11-20 15:46:25,884 INFO start
+2026-11-20 15:46:25,889 INFO V1: validating PMI_Frame_V1_IFC2X3.ifc
+2026-11-20 15:46:26,810 INFO V1: PMI_Frame_V1_IFC2X3.ifc -> PASS (01_Baseline_V1\evidence\PMI_Frame_V1_IFC2X3_validation.json)
+2026-11-20 15:46:26,811 INFO V1: validating PMI_Frame_V1_IFC4.ifc
+2026-11-20 15:46:28,626 INFO V1: PMI_Frame_V1_IFC4.ifc -> PASS (01_Baseline_V1\evidence\PMI_Frame_V1_IFC4_validation.json)
+2026-11-20 15:46:28,626 INFO V2_Columns: validating PMI_Frame_V2_Columns_IFC2X3.ifc
+2026-11-20 15:46:30,788 INFO V2_Columns: PMI_Frame_V2_Columns_IFC2X3.ifc -> PASS (02_Revisions\V2_Columns\evidence\PMI_Frame_V2_Columns_IFC2X3_validation.json)
+2026-11-20 15:46:30,789 INFO V2_Columns: validating PMI_Frame_V2_Columns_IFC4.ifc
+2026-11-20 15:46:33,503 INFO V2_Columns: PMI_Frame_V2_Columns_IFC4.ifc -> PASS (02_Revisions\V2_Columns\evidence\PMI_Frame_V2_Columns_IFC4_validation.json)
+2026-11-20 15:46:33,504 INFO V3_Slab: validating PMI_Frame_V3_Slab_IFC2X3.ifc
+2026-11-20 15:46:35,500 INFO V3_Slab: PMI_Frame_V3_Slab_IFC2X3.ifc -> PASS (02_Revisions\V3_Slab\evidence\PMI_Frame_V3_Slab_IFC2X3_validation.json)
+2026-11-20 15:46:35,500 INFO V3_Slab: validating PMI_Frame_V3_Slab_IFC4.ifc
+2026-11-20 15:46:38,252 INFO V3_Slab: PMI_Frame_V3_Slab_IFC4.ifc -> PASS (02_Revisions\V3_Slab\evidence\PMI_Frame_V3_Slab_IFC4_validation.json)
+2026-11-20 15:46:38,252 INFO V4_Beams: validating PMI_Frame_V4_Beams_IFC2X3.ifc
+2026-11-20 15:46:40,330 INFO V4_Beams: PMI_Frame_V4_Beams_IFC2X3.ifc -> PASS (02_Revisions\V4_Beams\evidence\PMI_Frame_V4_Beams_IFC2X3_validation.json)
+2026-11-20 15:46:40,331 INFO V4_Beams: validating PMI_Frame_V4_Beams_IFC4.ifc
+2026-11-20 15:46:43,127 INFO V4_Beams: PMI_Frame_V4_Beams_IFC4.ifc -> PASS (02_Revisions\V4_Beams\evidence\PMI_Frame_V4_Beams_IFC4_validation.json)
+2026-11-20 15:46:43,152 INFO report: 04_Documentation\IFC_Validation_Report.md
+2026-11-20 15:46:43,153 INFO done (PASS)
+2026-11-20 15:52:10,429 INFO start
+2026-11-20 15:52:10,431 INFO V1: validating PMI_Frame_V1_IFC2X3.ifc
+2026-11-20 15:52:11,021 INFO V1: PMI_Frame_V1_IFC2X3.ifc -> PASS (01_Baseline_V1\evidence\PMI_Frame_V1_IFC2X3_validation.json)
+2026-11-20 15:52:11,022 INFO V1: validating PMI_Frame_V1_IFC4.ifc
+2026-11-20 15:52:11,839 INFO V1: PMI_Frame_V1_IFC4.ifc -> PASS (01_Baseline_V1\evidence\PMI_Frame_V1_IFC4_validation.json)
+2026-11-20 15:52:11,840 INFO V2_Columns: validating PMI_Frame_V2_Columns_IFC2X3.ifc
+2026-11-20 15:52:12,443 INFO V2_Columns: PMI_Frame_V2_Columns_IFC2X3.ifc -> PASS (02_Revisions\V2_Columns\evidence\PMI_Frame_V2_Columns_IFC2X3_validation.json)
+2026-11-20 15:52:12,444 INFO V2_Columns: validating PMI_Frame_V2_Columns_IFC4.ifc
+2026-11-20 15:52:14,312 INFO V2_Columns: PMI_Frame_V2_Columns_IFC4.ifc -> PASS (02_Revisions\V2_Columns\evidence\PMI_Frame_V2_Columns_IFC4_validation.json)
+2026-11-20 15:52:14,313 INFO V3_Slab: validating PMI_Frame_V3_Slab_IFC2X3.ifc
+2026-11-20 15:52:16,527 INFO V3_Slab: PMI_Frame_V3_Slab_IFC2X3.ifc -> PASS (02_Revisions\V3_Slab\evidence\PMI_Frame_V3_Slab_IFC2X3_validation.json)
+2026-11-20 15:52:16,528 INFO V3_Slab: validating PMI_Frame_V3_Slab_IFC4.ifc
+2026-11-20 15:52:19,292 INFO V3_Slab: PMI_Frame_V3_Slab_IFC4.ifc -> PASS (02_Revisions\V3_Slab\evidence\PMI_Frame_V3_Slab_IFC4_validation.json)
+2026-11-20 15:52:19,293 INFO V4_Beams: validating PMI_Frame_V4_Beams_IFC2X3.ifc
+2026-11-20 15:52:21,445 INFO V4_Beams: PMI_Frame_V4_Beams_IFC2X3.ifc -> PASS (02_Revisions\V4_Beams\evidence\PMI_Frame_V4_Beams_IFC2X3_validation.json)
+2026-11-20 15:52:21,446 INFO V4_Beams: validating PMI_Frame_V4_Beams_IFC4.ifc
+2026-11-20 15:52:23,971 INFO V4_Beams: PMI_Frame_V4_Beams_IFC4.ifc -> PASS (02_Revisions\V4_Beams\evidence\PMI_Frame_V4_Beams_IFC4_validation.json)
+2026-11-20 15:52:23,974 INFO report: 04_Documentation\IFC_Validation_Report.md
+2026-11-20 15:52:23,974 INFO done (PASS)

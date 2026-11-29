@@ -1,0 +1,135 @@
+{
+  "stage": "PMI Teammate A - A2 IFC revision detection and quantity audit",
+  "generated_utc": "2026-11-20T15:10:35.579428+00:00",
+  "tool": "a2_ifc_audit.py",
+  "python": "3.12.4",
+  "ifcopenshell": "0.9.0.post1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "reference_version": "V1",
+  "read_only": true,
+  "inputs_unchanged_after_run": true,
+  "inputs": {
+    "V1": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\01_Baseline_V1\\PMI_Frame_V1_IFC4.ifc",
+      "size_bytes": 387163,
+      "sha256": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+      "sha256_after": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+      "schema": "IFC4",
+      "header_view_definition": [
+        "ViewDefinition [CoordinationView_V2.0, QuantityTakeOffAddOnView]",
+        "RevitIdentifiers [ContentGUID: 939b2dea-cd01-4742-8cde-62e5010be10a, VersionGUID: e2358e1c-7765-479c-aca6-3faa57c2b8cd, NumberOfSaves: 9]"
+      ],
+      "originating_system": "Autodesk - Revit 27.4.0.31 (ENG) - 27.4.0.31",
+      "units": {
+        "LENGTHUNIT": "MILLI METRE",
+        "AREAUNIT": "SQUARE_METRE",
+        "VOLUMEUNIT": "CUBIC_METRE"
+      },
+      "unit_scales_to_si": {
+        "LENGTHUNIT": 0.001,
+        "AREAUNIT": 1.0,
+        "VOLUMEUNIT": 1.0,
+        "MASSUNIT": 1000.0,
+        "TIMEUNIT": 1
+      },
+      "schema_errors": 0,
+      "materials_in_file": [
+        "Concrete, Cast-in-Place - C30/37"
+      ],
+      "ifc_material_properties_count": 0
+    },
+    "V2_Columns": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V2_Columns\\PMI_Frame_V2_Columns_IFC4.ifc",
+      "size_bytes": 390765,
+      "sha256": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+      "sha256_after": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+      "schema": "IFC4",
+      "header_view_definition": [
+        "ViewDefinition [CoordinationView_V2.0, QuantityTakeOffAddOnView]",
+        "RevitIdentifiers [ContentGUID: 939b2dea-cd01-4742-8cde-62e5010be10a, VersionGUID: 46a8652a-fba8-4e77-9b0c-38bbedb16bef, NumberOfSaves: 10]"
+      ],
+      "originating_system": "Autodesk - Revit 27.4.0.31 (ENG) - 27.4.0.31",
+      "units": {
+        "LENGTHUNIT": "MILLI METRE",
+        "AREAUNIT": "SQUARE_METRE",
+        "VOLUMEUNIT": "CUBIC_METRE"
+      },
+      "unit_scales_to_si": {
+        "LENGTHUNIT": 0.001,
+        "AREAUNIT": 1.0,
+        "VOLUMEUNIT": 1.0,
+        "MASSUNIT": 1000.0,
+        "TIMEUNIT": 1
+      },
+      "schema_errors": 0,
+      "materials_in_file": [
+        "Concrete, Cast-in-Place - C30/37"
+      ],
+      "ifc_material_properties_count": 0
+    },
+    "V3_Slab": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V3_Slab\\PMI_Frame_V3_Slab_IFC4.ifc",
+      "size_bytes": 390371,
+      "sha256": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+      "sha256_after": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+      "schema": "IFC4",
+      "header_view_definition": [
+        "ViewDefinition [CoordinationView_V2.0, QuantityTakeOffAddOnView]",
+        "RevitIdentifiers [ContentGUID: 939b2dea-cd01-4742-8cde-62e5010be10a, VersionGUID: d0734499-8c95-4a34-b633-127ed661e61d, NumberOfSaves: 11]"
+      ],
+      "originating_system": "Autodesk - Revit 27.4.0.31 (ENG) - 27.4.0.31",
+      "units": {
+        "LENGTHUNIT": "MILLI METRE",
+        "AREAUNIT": "SQUARE_METRE",
+        "VOLUMEUNIT": "CUBIC_METRE"
+      },
+      "unit_scales_to_si": {
+        "LENGTHUNIT": 0.001,
+        "AREAUNIT": 1.0,
+        "VOLUMEUNIT": 1.0,
+        "MASSUNIT": 1000.0,
+        "TIMEUNIT": 1
+      },
+      "schema_errors": 0,
+      "materials_in_file": [
+        "Concrete, Cast-in-Place - C30/37"
+      ],
+      "ifc_material_properties_count": 0
+    },
+    "V4_Beams": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams_IFC4.ifc",
+      "size_bytes": 381801,
+      "sha256": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+      "sha256_after": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+      "schema": "IFC4",
+      "header_view_definition": [
+        "ViewDefinition [CoordinationView_V2.0, QuantityTakeOffAddOnView]",
+        "RevitIdentifiers [ContentGUID: 939b2dea-cd01-4742-8cde-62e5010be10a, VersionGUID: 04ef0884-08c5-4a6f-8b9b-2c2161c50ee4, NumberOfSaves: 12]"
+      ],
+      "originating_system": "Autodesk - Revit 27.4.0.31 (ENG) - 27.4.0.31",
+      "units": {
+        "LENGTHUNIT": "MILLI METRE",
+        "AREAUNIT": "SQUARE_METRE",
+        "VOLUMEUNIT": "CUBIC_METRE"
+      },
+      "unit_scales_to_si": {
+        "LENGTHUNIT": 0.001,
+        "AREAUNIT": 1.0,
+        "VOLUMEUNIT": 1.0,
+        "MASSUNIT": 1000.0,
+        "TIMEUNIT": 1
+      },
+      "schema_errors": 0,
+      "materials_in_file": [
+        "Concrete, Cast-in-Place - C30/37"
+      ],
+      "ifc_material_properties_count": 0
+    }
+  },
+  "reported_totals_source": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\04_Documentation\\IFC_Validation_Report.md",
+  "tolerances": {
+    "element_volume_m3": 1e-06,
+    "length_m": 0.0005,
+    "report_reconciliation_m3": 0.0005
+  }
+}

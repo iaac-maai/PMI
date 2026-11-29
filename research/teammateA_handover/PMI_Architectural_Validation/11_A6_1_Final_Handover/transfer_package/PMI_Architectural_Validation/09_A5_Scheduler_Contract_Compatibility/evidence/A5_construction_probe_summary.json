@@ -1,0 +1,205 @@
+{
+  "V1": {
+    "ifc_sha256_before_and_after": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+    "import_valid": true,
+    "policy": "strict",
+    "release_status": "engineering_review_required",
+    "model_version_id": "cbd8d378-43b3-5dcd-bd76-b1324a00db49",
+    "bim_model_sha256": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+    "packages": 123,
+    "max_elements_per_package": 1,
+    "activities": 615,
+    "schedulable_activities": 0,
+    "dependencies": 663,
+    "cross_package_dependencies": 0,
+    "dependency_rules_emitted": [
+      "DR05",
+      "DR06",
+      "DR07",
+      "DR08"
+    ],
+    "ss_dependencies": 48,
+    "approval_register_rows": 75,
+    "distinct_pending_approval_ids_on_activities": 28,
+    "concrete_quantity_status": {
+      "available": 1,
+      "missing": 122
+    },
+    "blockers": {
+      "engineering_approval_pending": 615,
+      "UI09": 123,
+      "quantity_missing": 491,
+      "construction_sequence_pending": 246,
+      "UI10": 123,
+      "UI11": 123,
+      "UI08": 123,
+      "UI17": 123,
+      "UI22": 48,
+      "UI12": 123,
+      "UI13": 123,
+      "UI21": 6
+    },
+    "families": {
+      "COL": 48,
+      "BEAM": 72,
+      "SLAB": 3
+    },
+    "global_ids": 123
+  },
+  "V2_Columns": {
+    "ifc_sha256_before_and_after": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+    "import_valid": true,
+    "policy": "strict",
+    "release_status": "engineering_review_required",
+    "model_version_id": "363647de-08f0-5a43-a6fc-d84fe8f717b5",
+    "bim_model_sha256": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+    "packages": 123,
+    "max_elements_per_package": 1,
+    "activities": 615,
+    "schedulable_activities": 0,
+    "dependencies": 663,
+    "cross_package_dependencies": 0,
+    "dependency_rules_emitted": [
+      "DR05",
+      "DR06",
+      "DR07",
+      "DR08"
+    ],
+    "ss_dependencies": 48,
+    "approval_register_rows": 75,
+    "distinct_pending_approval_ids_on_activities": 28,
+    "concrete_quantity_status": {
+      "available": 1,
+      "missing": 122
+    },
+    "blockers": {
+      "engineering_approval_pending": 615,
+      "UI09": 123,
+      "quantity_missing": 491,
+      "construction_sequence_pending": 246,
+      "UI10": 123,
+      "UI11": 123,
+      "UI08": 123,
+      "UI17": 123,
+      "UI22": 48,
+      "UI12": 123,
+      "UI13": 123,
+      "UI21": 6
+    },
+    "families": {
+      "COL": 48,
+      "BEAM": 72,
+      "SLAB": 3
+    },
+    "global_ids": 123,
+    "id_stability_vs_V1": {
+      "shared_global_ids": 123,
+      "same_canonical_element_id": 0,
+      "same_package_id": 0
+    }
+  },
+  "V3_Slab": {
+    "ifc_sha256_before_and_after": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+    "import_valid": true,
+    "policy": "strict",
+    "release_status": "engineering_review_required",
+    "model_version_id": "c43889e1-cfd0-5a74-88b2-8a46b31da74e",
+    "bim_model_sha256": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+    "packages": 123,
+    "max_elements_per_package": 1,
+    "activities": 615,
+    "schedulable_activities": 0,
+    "dependencies": 663,
+    "cross_package_dependencies": 0,
+    "dependency_rules_emitted": [
+      "DR05",
+      "DR06",
+      "DR07",
+      "DR08"
+    ],
+    "ss_dependencies": 48,
+    "approval_register_rows": 75,
+    "distinct_pending_approval_ids_on_activities": 28,
+    "concrete_quantity_status": {
+      "available": 1,
+      "missing": 122
+    },
+    "blockers": {
+      "engineering_approval_pending": 615,
+      "UI09": 123,
+      "quantity_missing": 491,
+      "construction_sequence_pending": 246,
+      "UI10": 123,
+      "UI11": 123,
+      "UI08": 123,
+      "UI17": 123,
+      "UI22": 48,
+      "UI12": 123,
+      "UI13": 123,
+      "UI21": 6
+    },
+    "families": {
+      "COL": 48,
+      "BEAM": 72,
+      "SLAB": 3
+    },
+    "global_ids": 123,
+    "id_stability_vs_V1": {
+      "shared_global_ids": 123,
+      "same_canonical_element_id": 0,
+      "same_package_id": 0
+    }
+  },
+  "V4_Beams": {
+    "ifc_sha256_before_and_after": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+    "import_valid": true,
+    "policy": "strict",
+    "release_status": "engineering_review_required",
+    "model_version_id": "59ca6040-db44-580a-98af-fa88d02a3c85",
+    "bim_model_sha256": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+    "packages": 123,
+    "max_elements_per_package": 1,
+    "activities": 615,
+    "schedulable_activities": 0,
+    "dependencies": 663,
+    "cross_package_dependencies": 0,
+    "dependency_rules_emitted": [
+      "DR05",
+      "DR06",
+      "DR07",
+      "DR08"
+    ],
+    "ss_dependencies": 48,
+    "approval_register_rows": 75,
+    "distinct_pending_approval_ids_on_activities": 28,
+    "concrete_quantity_status": {
+      "available": 1,
+      "missing": 122
+    },
+    "blockers": {
+      "engineering_approval_pending": 615,
+      "UI09": 123,
+      "quantity_missing": 491,
+      "construction_sequence_pending": 246,
+      "UI10": 123,
+      "UI11": 123,
+      "UI08": 123,
+      "UI17": 123,
+      "UI22": 48,
+      "UI12": 123,
+      "UI13": 123,
+      "UI21": 6
+    },
+    "families": {
+      "COL": 48,
+      "BEAM": 72,
+      "SLAB": 3
+    },
+    "global_ids": 123,
+    "id_stability_vs_V1": {
+      "shared_global_ids": 123,
+      "same_canonical_element_id": 0,
+      "same_package_id": 0
+    }
+  }
+}

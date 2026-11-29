@@ -1,0 +1,38 @@
+{
+  "file": "02_Revisions\\V2_Columns\\PMI_Frame_V2_Columns_IFC2X3.ifc",
+  "checks": {
+    "opens": true,
+    "schema_matches_name": true,
+    "schema_valid": true,
+    "unique_globalids": true,
+    "one_IfcProject": true,
+    "one_IfcSite": true,
+    "one_IfcBuilding": true,
+    "has_storeys": true,
+    "elements_in_storeys": true
+  },
+  "counts": {
+    "IfcColumn": 48,
+    "IfcBeam": 72,
+    "IfcSlab": 3,
+    "IfcWall": 0,
+    "IfcFooting": 0,
+    "IfcMember": 0,
+    "IfcBuildingStorey": 4
+  },
+  "volumes_m3": {
+    "IfcColumn": 40.65,
+    "IfcBeam": 53.46,
+    "IfcSlab": 194.4
+  },
+  "missing_volume": {
+    "IfcColumn": 0,
+    "IfcBeam": 0,
+    "IfcSlab": 0
+  },
+  "notes": [],
+  "schema": "IFC2X3",
+  "schema_errors": 0,
+  "schema_error_samples": [],
+  "passed": true
+}

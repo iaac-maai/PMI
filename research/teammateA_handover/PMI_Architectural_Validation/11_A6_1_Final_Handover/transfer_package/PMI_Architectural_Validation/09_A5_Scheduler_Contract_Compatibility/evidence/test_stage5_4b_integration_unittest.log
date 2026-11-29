@@ -1,0 +1,10 @@
+test_completed_application_exports (research.implementation.stage5_4b_integration.test_integration.IntegrationTests.test_completed_application_exports) ... ok
+test_f01_with_without_restart_and_daily_capacity (research.implementation.stage5_4b_integration.test_integration.IntegrationTests.test_f01_with_without_restart_and_daily_capacity) ... ok
+test_scope_and_all_contradictions (research.implementation.stage5_4b_integration.test_integration.IntegrationTests.test_scope_and_all_contradictions) ... ok
+test_unknown_physical_volume_is_not_inferred (research.implementation.stage5_4b_integration.test_integration.IntegrationTests.test_unknown_physical_volume_is_not_inferred) ... ok
+test_unsplit_rational_supply (research.implementation.stage5_4b_integration.test_integration.IntegrationTests.test_unsplit_rational_supply) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 11.148s
+
+OK

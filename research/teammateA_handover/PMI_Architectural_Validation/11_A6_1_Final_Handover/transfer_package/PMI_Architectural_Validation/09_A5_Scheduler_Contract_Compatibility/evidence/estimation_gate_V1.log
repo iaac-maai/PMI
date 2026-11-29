@@ -1,0 +1,5 @@
+usage: __main__.py [-h] --config CONFIG --output OUTPUT [--ifc IFC]
+                   [--bim BIM] [--construction CONSTRUCTION]
+                   [--ifc-python IFC_PYTHON] [--project-id PROJECT_ID]
+                   [--references REFERENCES]
+__main__.py: error: Fixture scope only. Real-project estimation and release are disabled.

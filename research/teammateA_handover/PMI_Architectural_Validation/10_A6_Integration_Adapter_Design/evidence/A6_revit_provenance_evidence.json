@@ -1,0 +1,286 @@
+{
+  "files": {
+    "a3_manifest_generated_utc": "2026-11-20T15:35:15.511386+00:00",
+    "all_rvt_versions": {
+      "V1": {
+        "current_sha256": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8",
+        "frozen_sha256": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8",
+        "modified_local": "2026-11-20T15:51:07+01:00",
+        "unchanged": true
+      },
+      "V2_Columns": {
+        "current_sha256": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834",
+        "frozen_sha256": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834",
+        "modified_local": "2026-11-20T15:51:20+01:00",
+        "unchanged": true
+      },
+      "V3_Slab": {
+        "current_sha256": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c",
+        "frozen_sha256": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c",
+        "modified_local": "2026-11-20T15:51:33+01:00",
+        "unchanged": true
+      },
+      "V4_Beams": {
+        "current_sha256": "84aee23e22602cdafc150473dcadb4600bfbbf68922b1c126fb46291d49266a3",
+        "frozen_sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+        "modified_local": "2026-11-20T17:16:31+01:00",
+        "unchanged": false
+      }
+    },
+    "frozen_rvt": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt",
+      "sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+      "size_bytes": 8187904
+    },
+    "ifc4": {
+      "current_sha256": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+      "frozen_sha256": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+      "modified_local": "2026-11-20T15:51:48+01:00",
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams_IFC4.ifc",
+      "unchanged": true
+    },
+    "rvt_files": [
+      {
+        "file": "PMI_Frame_V4_Beams.0001.rvt",
+        "matches_frozen_a3_hash": false,
+        "modified_local": "2026-11-20T15:46:02+01:00",
+        "role": "revit_backup",
+        "sha256": "ad9712a96919a187a6f3e6babbcdfb8ca3f25c180a1a837ea4700ed8868b1904",
+        "size_bytes": 8183808
+      },
+      {
+        "file": "PMI_Frame_V4_Beams.0002.rvt",
+        "matches_frozen_a3_hash": false,
+        "modified_local": "2026-11-20T15:49:43+01:00",
+        "role": "revit_backup",
+        "sha256": "2bd3695a7f081a737616539e0a99544615bd1711d394eee53f3a4ff6b8a493eb",
+        "size_bytes": 8187904
+      },
+      {
+        "file": "PMI_Frame_V4_Beams.0003.rvt",
+        "matches_frozen_a3_hash": true,
+        "modified_local": "2026-11-20T15:51:46+01:00",
+        "role": "revit_backup",
+        "sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+        "size_bytes": 8187904
+      },
+      {
+        "file": "PMI_Frame_V4_Beams.rvt",
+        "matches_frozen_a3_hash": false,
+        "modified_local": "2026-11-20T17:16:31+01:00",
+        "role": "current",
+        "sha256": "84aee23e22602cdafc150473dcadb4600bfbbf68922b1c126fb46291d49266a3",
+        "size_bytes": 8192000
+      }
+    ]
+  },
+  "journal": {
+    "available": true,
+    "between_build_save_and_manual_save": {
+      "directives": {
+        "ProjToPage": 247
+      },
+      "from_line": 5830,
+      "journal_entry_kinds": {
+        "AppButtonEvent": 2,
+        "Content": 2,
+        "CurveElemPatternUsage": 1,
+        "CutLineStyleOverride": 1,
+        "Data": 1,
+        "Directive": 247,
+        "Element": 2,
+        "FabricationPartAnalytics": 1,
+        "Geolocation": 1,
+        "Key": 6,
+        "MEPSystemsStats": 1,
+        "MaterialFillPatternUsage": 1,
+        "MechanicalAnalytics": 1,
+        "Model": 1,
+        "MouseMove": 6,
+        "ScheduleInstanceAnalytics": 1,
+        "Scroll": 249,
+        "Tooltip": 1,
+        "Wheel": 11
+      },
+      "jrn_command_lines": [],
+      "keys": {
+        "VK_CONTROL": 6
+      },
+      "to_line": 8441
+    },
+    "journal": "C:\\Users\\ahmed\\AppData\\Local\\Autodesk\\Revit\\Autodesk Revit 2027\\Journals\\journal.0004.txt",
+    "lines": 9196,
+    "v4_events": [
+      {
+        "line": 4214,
+        "near_timestamp": "20-Nov-2026 15:45:19.631",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 4525,
+        "near_timestamp": "20-Nov-2026 15:45:35.356",
+        "text": "' 5:< updateDITforSave increment 1C has 594 (+1) episodes"
+      },
+      {
+        "line": 4551,
+        "near_timestamp": "20-Nov-2026 15:45:38.303",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 4626,
+        "near_timestamp": "20-Nov-2026 15:45:47.894",
+        "text": "' 5:< updateDITforSave increment 2C has 595 (+1) episodes"
+      },
+      {
+        "line": 4654,
+        "near_timestamp": "20-Nov-2026 15:45:50.839",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 4711,
+        "near_timestamp": "20-Nov-2026 15:45:59.356",
+        "text": "' 5:< updateDITforSave increment 3C has 596 (+1) episodes"
+      },
+      {
+        "line": 4731,
+        "near_timestamp": "20-Nov-2026 15:45:59.356",
+        "text": "' 2:< [ISL] On save, Adler Checksum: 0x3f176ab6 [C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt]"
+      },
+      {
+        "line": 4737,
+        "near_timestamp": "20-Nov-2026 15:46:02.242",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 4882,
+        "near_timestamp": "20-Nov-2026 15:49:00.885",
+        "text": "' 5:< Detect if missing elements for C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt: File Size: 8183808, Element Count: 8465"
+      },
+      {
+        "line": 4883,
+        "near_timestamp": "20-Nov-2026 15:49:00.885",
+        "text": "' 5:< updateDITforSave increment 4C has 597 (+1) episodes"
+      },
+      {
+        "line": 4912,
+        "near_timestamp": "20-Nov-2026 15:49:03.023",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5024,
+        "near_timestamp": "20-Nov-2026 15:49:13.851",
+        "text": "' 5:< updateDITforSave increment 5C has 598 (+1) episodes"
+      },
+      {
+        "line": 5053,
+        "near_timestamp": "20-Nov-2026 15:49:15.806",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5177,
+        "near_timestamp": "20-Nov-2026 15:49:26.544",
+        "text": "' 5:< updateDITforSave increment 6C has 599 (+1) episodes"
+      },
+      {
+        "line": 5205,
+        "near_timestamp": "20-Nov-2026 15:49:28.849",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5284,
+        "near_timestamp": "20-Nov-2026 15:49:39.601",
+        "text": "' 5:< updateDITforSave increment 7C has 600 (+1) episodes"
+      },
+      {
+        "line": 5306,
+        "near_timestamp": "20-Nov-2026 15:49:39.601",
+        "text": "' 2:< [ISL] On save, Adler Checksum: 0xccc0bdaa [C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt]"
+      },
+      {
+        "line": 5313,
+        "near_timestamp": "20-Nov-2026 15:49:43.288",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5422,
+        "near_timestamp": "20-Nov-2026 15:51:05.219",
+        "text": "' 5:< Detect if missing elements for C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt: File Size: 8187904, Element Count: 8465"
+      },
+      {
+        "line": 5423,
+        "near_timestamp": "20-Nov-2026 15:51:05.219",
+        "text": "' 5:< updateDITforSave increment 8C has 601 (+1) episodes"
+      },
+      {
+        "line": 5452,
+        "near_timestamp": "20-Nov-2026 15:51:07.383",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5558,
+        "near_timestamp": "20-Nov-2026 15:51:18.064",
+        "text": "' 5:< updateDITforSave increment 9C has 602 (+1) episodes"
+      },
+      {
+        "line": 5586,
+        "near_timestamp": "20-Nov-2026 15:51:20.199",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5696,
+        "near_timestamp": "20-Nov-2026 15:51:31.672",
+        "text": "' 5:< updateDITforSave increment 10C has 603 (+1) episodes"
+      },
+      {
+        "line": 5724,
+        "near_timestamp": "20-Nov-2026 15:51:33.780",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 5803,
+        "near_timestamp": "20-Nov-2026 15:51:44.223",
+        "text": "' 5:< updateDITforSave increment 11C has 604 (+1) episodes"
+      },
+      {
+        "line": 5824,
+        "near_timestamp": "20-Nov-2026 15:51:44.223",
+        "text": "' 2:< [ISL] On save, Adler Checksum: 0x3b8c1b68 [C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt]"
+      },
+      {
+        "line": 5830,
+        "near_timestamp": "20-Nov-2026 15:51:46.281",
+        "text": "' [Jrn.Content.SaveAs] 1Rvt.Attr.AddInId: 6e3c2b1a-4f5d-4c2e-9a71-0b8d5e2f1a11 Rvt.Attr.AddInName: PMI Build Frame V1-V4 Rvt.Attr.VendorId: PMIS Rvt.Attr.AddInOrigin: External"
+      },
+      {
+        "line": 8441,
+        "near_timestamp": "20-Nov-2026 17:16:30.769",
+        "text": "Jrn.Command \"Ribbon\"  , \"Save the active project , ID_REVIT_FILE_SAVE\""
+      },
+      {
+        "line": 8461,
+        "near_timestamp": "20-Nov-2026 17:16:30.894",
+        "text": "' 5:< Detect if missing elements for C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt: File Size: 8187904, Element Count: 8465"
+      },
+      {
+        "line": 8462,
+        "near_timestamp": "20-Nov-2026 17:16:30.894",
+        "text": "' 5:< updateDITforSave increment 12C has 604 (+0) episodes"
+      },
+      {
+        "line": 8487,
+        "near_timestamp": "20-Nov-2026 17:16:30.894",
+        "text": "' 2:< [ISL] On save, Adler Checksum: 0x1e832646 [C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt]"
+      },
+      {
+        "line": 8504,
+        "near_timestamp": "20-Nov-2026 17:16:31.484",
+        "text": "' [Jrn.Content.Save] 1Rvt.Attr.AddInId: e42ff806-491d-4b17-9afb-ea051d5ebb76 Rvt.Attr.AddInName: RevitCore Rvt.Attr.VendorId: ADSK Rvt.Attr.AddInOrigin: Internal"
+      },
+      {
+        "line": 8554,
+        "near_timestamp": "20-Nov-2026 17:16:35.411",
+        "text": "Jrn.Command \"Internal\"  , \"Quit the application; prompts to save projects , ID_APP_EXIT\""
+      }
+    ]
+  }
+}

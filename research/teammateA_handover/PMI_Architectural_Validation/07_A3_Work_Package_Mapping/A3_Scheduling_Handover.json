@@ -1,0 +1,5449 @@
+{
+  "contract": {
+    "name": "PMI A3 work package handover",
+    "contract_version": "1.0.0",
+    "consumers": [
+      "PMI engineering",
+      "PMI scheduling"
+    ],
+    "evidence_classes": {
+      "VERIFIED_IFC_FACT": "Read directly from the frozen IFC4 file (entity attributes, relationships, Qto_*BaseQuantities written by the Revit exporter).",
+      "DERIVED_GEOMETRY": "Computed by IfcOpenShell from the exported Body geometry in project coordinates (metres); not authored in the IFC.",
+      "PROPOSED_GROUPING": "Work packages and zones proposed by this stage from the PMI taxonomy rule (trade, storey, zone); not approved.",
+      "ENGINEERING_ASSUMPTION": "Statement required for construction use that has not been approved by engineering.",
+      "UNSUPPORTED_OR_MISSING": "Information that neither the IFC nor the PMI taxonomy provides."
+    },
+    "units": {
+      "length": "m",
+      "volume": "m3"
+    },
+    "id_rule": "A3-WP-<storey_code>-<COL|BEAM|SLAB>-<zone_id>; stable across versions when the member GlobalId set (membership_fingerprint) is identical, otherwise suffixed with the version and flagged",
+    "scheduler_note": "No durations, costs, crews or precedence are supplied; the production scheduler is not modified by this stage."
+  },
+  "source_taxonomy": {
+    "config": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\DATA SETS\\pmi_synth\\pmi_synth\\default_config.yaml",
+    "spec": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\DATA SETS\\pmi_synth\\gnn_synthetic_generator_spec.md",
+    "trade_map": "IfcColumn, IfcBeam, IfcSlab (FLOOR) -> structure, phase 2 Frame",
+    "grouping_rule": "(trade, storey, zone)",
+    "sub_activity_categories_defined": false
+  },
+  "inputs": {
+    "V1": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+    "V2_Columns": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+    "V3_Slab": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+    "V4_Beams": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa"
+  },
+  "engineering_assumptions": [
+    {
+      "id": "EA-01",
+      "statement": "One construction zone per storey (whole floor). No pour breaks or construction joints are defined in the IFC; finer zoning needs an approved pour plan.",
+      "affects": "zone_id of every package",
+      "status": "REQUIRES_ENGINEERING_APPROVAL"
+    },
+    {
+      "id": "EA-02",
+      "statement": "Columns are grouped with the storey that contains them in the IFC (their base storey); each column package covers the columns from that storey up to the next.",
+      "affects": "column packages",
+      "status": "REQUIRES_ENGINEERING_APPROVAL"
+    },
+    {
+      "id": "EA-03",
+      "statement": "Beams and slabs of the same storey are separate packages (one package per IFC class) although they may be cast monolithically; merging them is an engineering decision.",
+      "affects": "beam and slab packages",
+      "status": "REQUIRES_ENGINEERING_APPROVAL"
+    },
+    {
+      "id": "EA-04",
+      "statement": "Package concrete volume = sum of Revit-exported NetVolume, which is net of Revit join cut-backs (slabs keep slab-column and slab-beam overlap, columns keep column-beam overlap). Joined concrete is therefore counted once, in the element Revit assigns it to; reassigning it between packages (e.g. for pour planning) is an engineering decision.",
+      "affects": "net_volume_m3",
+      "status": "REQUIRES_ENGINEERING_APPROVAL"
+    },
+    {
+      "id": "EA-05",
+      "statement": "Trade 'structure' / phase 2 'Frame' is taken from the PMI synthetic generator taxonomy (indicative, 'to be completed and versioned').",
+      "affects": "trade, phase",
+      "status": "REQUIRES_ENGINEERING_APPROVAL"
+    }
+  ],
+  "versions": {
+    "V1": {
+      "verified_ifc_facts": {
+        "storeys": [
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "name": "Level 00",
+            "elevation_m": 0.0,
+            "storey_code": "S00"
+          },
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "name": "Level 01",
+            "elevation_m": 3.5,
+            "storey_code": "S01"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "name": "Level 02",
+            "elevation_m": 7.0,
+            "storey_code": "S02"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "name": "Level 03",
+            "elevation_m": 10.5,
+            "storey_code": "S03"
+          }
+        ],
+        "grid_axes": {
+          "+0.0000,+1.0000": [
+            [
+              "A",
+              0.0
+            ],
+            [
+              "B",
+              6.0
+            ],
+            [
+              "C",
+              12.0
+            ],
+            [
+              "D",
+              18.0
+            ]
+          ],
+          "+1.0000,+0.0000": [
+            [
+              "1",
+              0.0
+            ],
+            [
+              "2",
+              6.0
+            ],
+            [
+              "3",
+              12.0
+            ],
+            [
+              "4",
+              18.0
+            ]
+          ]
+        },
+        "grid_count": 2,
+        "ifc_zones": 0,
+        "ifc_spaces": 0
+      },
+      "work_packages": [
+        {
+          "work_package_id": "A3-WP-S00-COL-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "123fd149a1aaf3c8",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 00",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7F0",
+              "253hGu4yv2wvSDqXqWn7F1",
+              "253hGu4yv2wvSDqXqWn7F2",
+              "253hGu4yv2wvSDqXqWn7F4",
+              "253hGu4yv2wvSDqXqWn7F5",
+              "253hGu4yv2wvSDqXqWn7F6",
+              "253hGu4yv2wvSDqXqWn7F7",
+              "253hGu4yv2wvSDqXqWn7F8",
+              "253hGu4yv2wvSDqXqWn7F9",
+              "253hGu4yv2wvSDqXqWn7FA",
+              "253hGu4yv2wvSDqXqWn7FB",
+              "253hGu4yv2wvSDqXqWn7FC",
+              "253hGu4yv2wvSDqXqWn7FD",
+              "253hGu4yv2wvSDqXqWn7FE",
+              "253hGu4yv2wvSDqXqWn7FF",
+              "253hGu4yv2wvSDqXqWn7FJ"
+            ],
+            "element_tags": [
+              "435555",
+              "435554",
+              "435553",
+              "435559",
+              "435558",
+              "435557",
+              "435556",
+              "435563",
+              "435562",
+              "435561",
+              "435560",
+              "435567",
+              "435566",
+              "435565",
+              "435564",
+              "435568"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.672,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              0.0
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S00",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 00 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-BEAM-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "1a493f3a35a1569b",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7C0",
+              "253hGu4yv2wvSDqXqWn7C2",
+              "253hGu4yv2wvSDqXqWn7C4",
+              "253hGu4yv2wvSDqXqWn7C6",
+              "253hGu4yv2wvSDqXqWn7C8",
+              "253hGu4yv2wvSDqXqWn7CA",
+              "253hGu4yv2wvSDqXqWn7CC",
+              "253hGu4yv2wvSDqXqWn7CE",
+              "253hGu4yv2wvSDqXqWn7CG",
+              "253hGu4yv2wvSDqXqWn7CI",
+              "253hGu4yv2wvSDqXqWn7CK",
+              "253hGu4yv2wvSDqXqWn7CM",
+              "253hGu4yv2wvSDqXqWn7CO",
+              "253hGu4yv2wvSDqXqWn7CQ",
+              "253hGu4yv2wvSDqXqWn7CS",
+              "253hGu4yv2wvSDqXqWn7CU",
+              "253hGu4yv2wvSDqXqWn7C_",
+              "253hGu4yv2wvSDqXqWn7Cm",
+              "253hGu4yv2wvSDqXqWn7Co",
+              "253hGu4yv2wvSDqXqWn7Cq",
+              "253hGu4yv2wvSDqXqWn7Cs",
+              "253hGu4yv2wvSDqXqWn7Cu",
+              "253hGu4yv2wvSDqXqWn7Cw",
+              "253hGu4yv2wvSDqXqWn7Cy"
+            ],
+            "element_tags": [
+              "435619",
+              "435617",
+              "435623",
+              "435621",
+              "435627",
+              "435625",
+              "435631",
+              "435629",
+              "435635",
+              "435633",
+              "435639",
+              "435637",
+              "435643",
+              "435641",
+              "435647",
+              "435645",
+              "435613",
+              "435603",
+              "435601",
+              "435607",
+              "435605",
+              "435611",
+              "435609",
+              "435615"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 18.144,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              2.9
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-COL-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "5cfddb2e0be11c17",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CZ",
+              "253hGu4yv2wvSDqXqWn7FG",
+              "253hGu4yv2wvSDqXqWn7FH",
+              "253hGu4yv2wvSDqXqWn7FI",
+              "253hGu4yv2wvSDqXqWn7FK",
+              "253hGu4yv2wvSDqXqWn7FL",
+              "253hGu4yv2wvSDqXqWn7FM",
+              "253hGu4yv2wvSDqXqWn7FN",
+              "253hGu4yv2wvSDqXqWn7FO",
+              "253hGu4yv2wvSDqXqWn7FP",
+              "253hGu4yv2wvSDqXqWn7FQ",
+              "253hGu4yv2wvSDqXqWn7FR",
+              "253hGu4yv2wvSDqXqWn7FS",
+              "253hGu4yv2wvSDqXqWn7FT",
+              "253hGu4yv2wvSDqXqWn7FU",
+              "253hGu4yv2wvSDqXqWn7FV"
+            ],
+            "element_tags": [
+              "435584",
+              "435571",
+              "435570",
+              "435569",
+              "435575",
+              "435574",
+              "435573",
+              "435572",
+              "435579",
+              "435578",
+              "435577",
+              "435576",
+              "435583",
+              "435582",
+              "435581",
+              "435580"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.672,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              3.5
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 01 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-SLAB-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "4b4fd2ff956c54fa",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DW"
+            ],
+            "element_tags": [
+              "435651"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              3.3
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-BEAM-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "3d6e17f795b8f1b9",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7D$",
+              "253hGu4yv2wvSDqXqWn7D1",
+              "253hGu4yv2wvSDqXqWn7D3",
+              "253hGu4yv2wvSDqXqWn7D5",
+              "253hGu4yv2wvSDqXqWn7D7",
+              "253hGu4yv2wvSDqXqWn7D9",
+              "253hGu4yv2wvSDqXqWn7DB",
+              "253hGu4yv2wvSDqXqWn7DD",
+              "253hGu4yv2wvSDqXqWn7DF",
+              "253hGu4yv2wvSDqXqWn7DH",
+              "253hGu4yv2wvSDqXqWn7DJ",
+              "253hGu4yv2wvSDqXqWn7DL",
+              "253hGu4yv2wvSDqXqWn7DN",
+              "253hGu4yv2wvSDqXqWn7Df",
+              "253hGu4yv2wvSDqXqWn7Dh",
+              "253hGu4yv2wvSDqXqWn7Dj",
+              "253hGu4yv2wvSDqXqWn7Dl",
+              "253hGu4yv2wvSDqXqWn7Dn",
+              "253hGu4yv2wvSDqXqWn7Dp",
+              "253hGu4yv2wvSDqXqWn7Dr",
+              "253hGu4yv2wvSDqXqWn7Dt",
+              "253hGu4yv2wvSDqXqWn7Dv",
+              "253hGu4yv2wvSDqXqWn7Dx",
+              "253hGu4yv2wvSDqXqWn7Dz"
+            ],
+            "element_tags": [
+              "435676",
+              "435682",
+              "435680",
+              "435686",
+              "435684",
+              "435690",
+              "435688",
+              "435694",
+              "435692",
+              "435698",
+              "435696",
+              "435702",
+              "435700",
+              "435658",
+              "435656",
+              "435662",
+              "435660",
+              "435666",
+              "435664",
+              "435670",
+              "435668",
+              "435674",
+              "435672",
+              "435678"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 18.144,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              6.4
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-COL-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "50708c9ef3904b01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CW",
+              "253hGu4yv2wvSDqXqWn7CX",
+              "253hGu4yv2wvSDqXqWn7CY",
+              "253hGu4yv2wvSDqXqWn7Ca",
+              "253hGu4yv2wvSDqXqWn7Cb",
+              "253hGu4yv2wvSDqXqWn7Cc",
+              "253hGu4yv2wvSDqXqWn7Cd",
+              "253hGu4yv2wvSDqXqWn7Ce",
+              "253hGu4yv2wvSDqXqWn7Cf",
+              "253hGu4yv2wvSDqXqWn7Cg",
+              "253hGu4yv2wvSDqXqWn7Ch",
+              "253hGu4yv2wvSDqXqWn7Ci",
+              "253hGu4yv2wvSDqXqWn7Cj",
+              "253hGu4yv2wvSDqXqWn7Ck",
+              "253hGu4yv2wvSDqXqWn7Cl",
+              "253hGu4yv2wvSDqXqWn7Cp"
+            ],
+            "element_tags": [
+              "435587",
+              "435586",
+              "435585",
+              "435591",
+              "435590",
+              "435589",
+              "435588",
+              "435595",
+              "435594",
+              "435593",
+              "435592",
+              "435599",
+              "435598",
+              "435597",
+              "435596",
+              "435600"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.672,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              7.0
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 02 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-SLAB-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "70b438dc04acb181",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DP"
+            ],
+            "element_tags": [
+              "435706"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              6.8
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-BEAM-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "c107a9d8b42d8c01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn720",
+              "253hGu4yv2wvSDqXqWn722",
+              "253hGu4yv2wvSDqXqWn724",
+              "253hGu4yv2wvSDqXqWn726",
+              "253hGu4yv2wvSDqXqWn728",
+              "253hGu4yv2wvSDqXqWn72A",
+              "253hGu4yv2wvSDqXqWn72E",
+              "253hGu4yv2wvSDqXqWn72W",
+              "253hGu4yv2wvSDqXqWn72Y",
+              "253hGu4yv2wvSDqXqWn72_",
+              "253hGu4yv2wvSDqXqWn72a",
+              "253hGu4yv2wvSDqXqWn72c",
+              "253hGu4yv2wvSDqXqWn72e",
+              "253hGu4yv2wvSDqXqWn72g",
+              "253hGu4yv2wvSDqXqWn72i",
+              "253hGu4yv2wvSDqXqWn72k",
+              "253hGu4yv2wvSDqXqWn72m",
+              "253hGu4yv2wvSDqXqWn72o",
+              "253hGu4yv2wvSDqXqWn72q",
+              "253hGu4yv2wvSDqXqWn72s",
+              "253hGu4yv2wvSDqXqWn72u",
+              "253hGu4yv2wvSDqXqWn72w",
+              "253hGu4yv2wvSDqXqWn72y",
+              "253hGu4yv2wvSDqXqWn7DS"
+            ],
+            "element_tags": [
+              "435747",
+              "435745",
+              "435751",
+              "435749",
+              "435755",
+              "435753",
+              "435757",
+              "435715",
+              "435713",
+              "435741",
+              "435719",
+              "435717",
+              "435723",
+              "435721",
+              "435727",
+              "435725",
+              "435731",
+              "435729",
+              "435735",
+              "435733",
+              "435739",
+              "435737",
+              "435743",
+              "435711"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 18.144,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              9.9
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-SLAB-Z01",
+          "id_status": "REFERENCE",
+          "membership_fingerprint": "1dfd37353238f287",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn72I"
+            ],
+            "element_tags": [
+              "435761"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              10.3
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        }
+      ]
+    },
+    "V2_Columns": {
+      "verified_ifc_facts": {
+        "storeys": [
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "name": "Level 00",
+            "elevation_m": 0.0,
+            "storey_code": "S00"
+          },
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "name": "Level 01",
+            "elevation_m": 3.5,
+            "storey_code": "S01"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "name": "Level 02",
+            "elevation_m": 7.0,
+            "storey_code": "S02"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "name": "Level 03",
+            "elevation_m": 10.5,
+            "storey_code": "S03"
+          }
+        ],
+        "grid_axes": {
+          "+0.0000,+1.0000": [
+            [
+              "A",
+              0.0
+            ],
+            [
+              "B",
+              6.0
+            ],
+            [
+              "C",
+              12.0
+            ],
+            [
+              "D",
+              18.0
+            ]
+          ],
+          "+1.0000,+0.0000": [
+            [
+              "1",
+              0.0
+            ],
+            [
+              "2",
+              6.0
+            ],
+            [
+              "3",
+              12.0
+            ],
+            [
+              "4",
+              18.0
+            ]
+          ]
+        },
+        "grid_count": 2,
+        "ifc_zones": 0,
+        "ifc_spaces": 0
+      },
+      "work_packages": [
+        {
+          "work_package_id": "A3-WP-S00-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "123fd149a1aaf3c8",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 00",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7F0",
+              "253hGu4yv2wvSDqXqWn7F1",
+              "253hGu4yv2wvSDqXqWn7F2",
+              "253hGu4yv2wvSDqXqWn7F4",
+              "253hGu4yv2wvSDqXqWn7F5",
+              "253hGu4yv2wvSDqXqWn7F6",
+              "253hGu4yv2wvSDqXqWn7F7",
+              "253hGu4yv2wvSDqXqWn7F8",
+              "253hGu4yv2wvSDqXqWn7F9",
+              "253hGu4yv2wvSDqXqWn7FA",
+              "253hGu4yv2wvSDqXqWn7FB",
+              "253hGu4yv2wvSDqXqWn7FC",
+              "253hGu4yv2wvSDqXqWn7FD",
+              "253hGu4yv2wvSDqXqWn7FE",
+              "253hGu4yv2wvSDqXqWn7FF",
+              "253hGu4yv2wvSDqXqWn7FJ"
+            ],
+            "element_tags": [
+              "435555",
+              "435554",
+              "435553",
+              "435559",
+              "435558",
+              "435557",
+              "435556",
+              "435563",
+              "435562",
+              "435561",
+              "435560",
+              "435567",
+              "435566",
+              "435565",
+              "435564",
+              "435568"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 500 x 500 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 13.55,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.25,
+              -0.25,
+              0.0
+            ],
+            "bbox_max_m": [
+              18.25,
+              18.25,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S00",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 00 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "1a493f3a35a1569b",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7C0",
+              "253hGu4yv2wvSDqXqWn7C2",
+              "253hGu4yv2wvSDqXqWn7C4",
+              "253hGu4yv2wvSDqXqWn7C6",
+              "253hGu4yv2wvSDqXqWn7C8",
+              "253hGu4yv2wvSDqXqWn7CA",
+              "253hGu4yv2wvSDqXqWn7CC",
+              "253hGu4yv2wvSDqXqWn7CE",
+              "253hGu4yv2wvSDqXqWn7CG",
+              "253hGu4yv2wvSDqXqWn7CI",
+              "253hGu4yv2wvSDqXqWn7CK",
+              "253hGu4yv2wvSDqXqWn7CM",
+              "253hGu4yv2wvSDqXqWn7CO",
+              "253hGu4yv2wvSDqXqWn7CQ",
+              "253hGu4yv2wvSDqXqWn7CS",
+              "253hGu4yv2wvSDqXqWn7CU",
+              "253hGu4yv2wvSDqXqWn7C_",
+              "253hGu4yv2wvSDqXqWn7Cm",
+              "253hGu4yv2wvSDqXqWn7Co",
+              "253hGu4yv2wvSDqXqWn7Cq",
+              "253hGu4yv2wvSDqXqWn7Cs",
+              "253hGu4yv2wvSDqXqWn7Cu",
+              "253hGu4yv2wvSDqXqWn7Cw",
+              "253hGu4yv2wvSDqXqWn7Cy"
+            ],
+            "element_tags": [
+              "435619",
+              "435617",
+              "435623",
+              "435621",
+              "435627",
+              "435625",
+              "435631",
+              "435629",
+              "435635",
+              "435633",
+              "435639",
+              "435637",
+              "435643",
+              "435641",
+              "435647",
+              "435645",
+              "435613",
+              "435603",
+              "435601",
+              "435607",
+              "435605",
+              "435611",
+              "435609",
+              "435615"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 17.82,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              2.9
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "5cfddb2e0be11c17",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CZ",
+              "253hGu4yv2wvSDqXqWn7FG",
+              "253hGu4yv2wvSDqXqWn7FH",
+              "253hGu4yv2wvSDqXqWn7FI",
+              "253hGu4yv2wvSDqXqWn7FK",
+              "253hGu4yv2wvSDqXqWn7FL",
+              "253hGu4yv2wvSDqXqWn7FM",
+              "253hGu4yv2wvSDqXqWn7FN",
+              "253hGu4yv2wvSDqXqWn7FO",
+              "253hGu4yv2wvSDqXqWn7FP",
+              "253hGu4yv2wvSDqXqWn7FQ",
+              "253hGu4yv2wvSDqXqWn7FR",
+              "253hGu4yv2wvSDqXqWn7FS",
+              "253hGu4yv2wvSDqXqWn7FT",
+              "253hGu4yv2wvSDqXqWn7FU",
+              "253hGu4yv2wvSDqXqWn7FV"
+            ],
+            "element_tags": [
+              "435584",
+              "435571",
+              "435570",
+              "435569",
+              "435575",
+              "435574",
+              "435573",
+              "435572",
+              "435579",
+              "435578",
+              "435577",
+              "435576",
+              "435583",
+              "435582",
+              "435581",
+              "435580"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 500 x 500 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 13.55,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.25,
+              -0.25,
+              3.5
+            ],
+            "bbox_max_m": [
+              18.25,
+              18.25,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 01 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "4b4fd2ff956c54fa",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DW"
+            ],
+            "element_tags": [
+              "435651"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              3.3
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "3d6e17f795b8f1b9",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7D$",
+              "253hGu4yv2wvSDqXqWn7D1",
+              "253hGu4yv2wvSDqXqWn7D3",
+              "253hGu4yv2wvSDqXqWn7D5",
+              "253hGu4yv2wvSDqXqWn7D7",
+              "253hGu4yv2wvSDqXqWn7D9",
+              "253hGu4yv2wvSDqXqWn7DB",
+              "253hGu4yv2wvSDqXqWn7DD",
+              "253hGu4yv2wvSDqXqWn7DF",
+              "253hGu4yv2wvSDqXqWn7DH",
+              "253hGu4yv2wvSDqXqWn7DJ",
+              "253hGu4yv2wvSDqXqWn7DL",
+              "253hGu4yv2wvSDqXqWn7DN",
+              "253hGu4yv2wvSDqXqWn7Df",
+              "253hGu4yv2wvSDqXqWn7Dh",
+              "253hGu4yv2wvSDqXqWn7Dj",
+              "253hGu4yv2wvSDqXqWn7Dl",
+              "253hGu4yv2wvSDqXqWn7Dn",
+              "253hGu4yv2wvSDqXqWn7Dp",
+              "253hGu4yv2wvSDqXqWn7Dr",
+              "253hGu4yv2wvSDqXqWn7Dt",
+              "253hGu4yv2wvSDqXqWn7Dv",
+              "253hGu4yv2wvSDqXqWn7Dx",
+              "253hGu4yv2wvSDqXqWn7Dz"
+            ],
+            "element_tags": [
+              "435676",
+              "435682",
+              "435680",
+              "435686",
+              "435684",
+              "435690",
+              "435688",
+              "435694",
+              "435692",
+              "435698",
+              "435696",
+              "435702",
+              "435700",
+              "435658",
+              "435656",
+              "435662",
+              "435660",
+              "435666",
+              "435664",
+              "435670",
+              "435668",
+              "435674",
+              "435672",
+              "435678"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 17.82,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              6.4
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "50708c9ef3904b01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CW",
+              "253hGu4yv2wvSDqXqWn7CX",
+              "253hGu4yv2wvSDqXqWn7CY",
+              "253hGu4yv2wvSDqXqWn7Ca",
+              "253hGu4yv2wvSDqXqWn7Cb",
+              "253hGu4yv2wvSDqXqWn7Cc",
+              "253hGu4yv2wvSDqXqWn7Cd",
+              "253hGu4yv2wvSDqXqWn7Ce",
+              "253hGu4yv2wvSDqXqWn7Cf",
+              "253hGu4yv2wvSDqXqWn7Cg",
+              "253hGu4yv2wvSDqXqWn7Ch",
+              "253hGu4yv2wvSDqXqWn7Ci",
+              "253hGu4yv2wvSDqXqWn7Cj",
+              "253hGu4yv2wvSDqXqWn7Ck",
+              "253hGu4yv2wvSDqXqWn7Cl",
+              "253hGu4yv2wvSDqXqWn7Cp"
+            ],
+            "element_tags": [
+              "435587",
+              "435586",
+              "435585",
+              "435591",
+              "435590",
+              "435589",
+              "435588",
+              "435595",
+              "435594",
+              "435593",
+              "435592",
+              "435599",
+              "435598",
+              "435597",
+              "435596",
+              "435600"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 500 x 500 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 13.55,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.25,
+              -0.25,
+              7.0
+            ],
+            "bbox_max_m": [
+              18.25,
+              18.25,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 02 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "70b438dc04acb181",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DP"
+            ],
+            "element_tags": [
+              "435706"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              6.8
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "c107a9d8b42d8c01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn720",
+              "253hGu4yv2wvSDqXqWn722",
+              "253hGu4yv2wvSDqXqWn724",
+              "253hGu4yv2wvSDqXqWn726",
+              "253hGu4yv2wvSDqXqWn728",
+              "253hGu4yv2wvSDqXqWn72A",
+              "253hGu4yv2wvSDqXqWn72E",
+              "253hGu4yv2wvSDqXqWn72W",
+              "253hGu4yv2wvSDqXqWn72Y",
+              "253hGu4yv2wvSDqXqWn72_",
+              "253hGu4yv2wvSDqXqWn72a",
+              "253hGu4yv2wvSDqXqWn72c",
+              "253hGu4yv2wvSDqXqWn72e",
+              "253hGu4yv2wvSDqXqWn72g",
+              "253hGu4yv2wvSDqXqWn72i",
+              "253hGu4yv2wvSDqXqWn72k",
+              "253hGu4yv2wvSDqXqWn72m",
+              "253hGu4yv2wvSDqXqWn72o",
+              "253hGu4yv2wvSDqXqWn72q",
+              "253hGu4yv2wvSDqXqWn72s",
+              "253hGu4yv2wvSDqXqWn72u",
+              "253hGu4yv2wvSDqXqWn72w",
+              "253hGu4yv2wvSDqXqWn72y",
+              "253hGu4yv2wvSDqXqWn7DS"
+            ],
+            "element_tags": [
+              "435747",
+              "435745",
+              "435751",
+              "435749",
+              "435755",
+              "435753",
+              "435757",
+              "435715",
+              "435713",
+              "435741",
+              "435719",
+              "435717",
+              "435723",
+              "435721",
+              "435727",
+              "435725",
+              "435731",
+              "435729",
+              "435735",
+              "435733",
+              "435739",
+              "435737",
+              "435743",
+              "435711"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 17.82,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              9.9
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "1dfd37353238f287",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn72I"
+            ],
+            "element_tags": [
+              "435761"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              10.3
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        }
+      ]
+    },
+    "V3_Slab": {
+      "verified_ifc_facts": {
+        "storeys": [
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "name": "Level 00",
+            "elevation_m": 0.0,
+            "storey_code": "S00"
+          },
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "name": "Level 01",
+            "elevation_m": 3.5,
+            "storey_code": "S01"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "name": "Level 02",
+            "elevation_m": 7.0,
+            "storey_code": "S02"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "name": "Level 03",
+            "elevation_m": 10.5,
+            "storey_code": "S03"
+          }
+        ],
+        "grid_axes": {
+          "+0.0000,+1.0000": [
+            [
+              "A",
+              0.0
+            ],
+            [
+              "B",
+              6.0
+            ],
+            [
+              "C",
+              12.0
+            ],
+            [
+              "D",
+              18.0
+            ]
+          ],
+          "+1.0000,+0.0000": [
+            [
+              "1",
+              0.0
+            ],
+            [
+              "2",
+              6.0
+            ],
+            [
+              "3",
+              12.0
+            ],
+            [
+              "4",
+              18.0
+            ]
+          ]
+        },
+        "grid_count": 2,
+        "ifc_zones": 0,
+        "ifc_spaces": 0
+      },
+      "work_packages": [
+        {
+          "work_package_id": "A3-WP-S00-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "123fd149a1aaf3c8",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 00",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7F0",
+              "253hGu4yv2wvSDqXqWn7F1",
+              "253hGu4yv2wvSDqXqWn7F2",
+              "253hGu4yv2wvSDqXqWn7F4",
+              "253hGu4yv2wvSDqXqWn7F5",
+              "253hGu4yv2wvSDqXqWn7F6",
+              "253hGu4yv2wvSDqXqWn7F7",
+              "253hGu4yv2wvSDqXqWn7F8",
+              "253hGu4yv2wvSDqXqWn7F9",
+              "253hGu4yv2wvSDqXqWn7FA",
+              "253hGu4yv2wvSDqXqWn7FB",
+              "253hGu4yv2wvSDqXqWn7FC",
+              "253hGu4yv2wvSDqXqWn7FD",
+              "253hGu4yv2wvSDqXqWn7FE",
+              "253hGu4yv2wvSDqXqWn7FF",
+              "253hGu4yv2wvSDqXqWn7FJ"
+            ],
+            "element_tags": [
+              "435555",
+              "435554",
+              "435553",
+              "435559",
+              "435558",
+              "435557",
+              "435556",
+              "435563",
+              "435562",
+              "435561",
+              "435560",
+              "435567",
+              "435566",
+              "435565",
+              "435564",
+              "435568"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.6,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              0.0
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S00",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 00 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "1a493f3a35a1569b",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7C0",
+              "253hGu4yv2wvSDqXqWn7C2",
+              "253hGu4yv2wvSDqXqWn7C4",
+              "253hGu4yv2wvSDqXqWn7C6",
+              "253hGu4yv2wvSDqXqWn7C8",
+              "253hGu4yv2wvSDqXqWn7CA",
+              "253hGu4yv2wvSDqXqWn7CC",
+              "253hGu4yv2wvSDqXqWn7CE",
+              "253hGu4yv2wvSDqXqWn7CG",
+              "253hGu4yv2wvSDqXqWn7CI",
+              "253hGu4yv2wvSDqXqWn7CK",
+              "253hGu4yv2wvSDqXqWn7CM",
+              "253hGu4yv2wvSDqXqWn7CO",
+              "253hGu4yv2wvSDqXqWn7CQ",
+              "253hGu4yv2wvSDqXqWn7CS",
+              "253hGu4yv2wvSDqXqWn7CU",
+              "253hGu4yv2wvSDqXqWn7C_",
+              "253hGu4yv2wvSDqXqWn7Cm",
+              "253hGu4yv2wvSDqXqWn7Co",
+              "253hGu4yv2wvSDqXqWn7Cq",
+              "253hGu4yv2wvSDqXqWn7Cs",
+              "253hGu4yv2wvSDqXqWn7Cu",
+              "253hGu4yv2wvSDqXqWn7Cw",
+              "253hGu4yv2wvSDqXqWn7Cy"
+            ],
+            "element_tags": [
+              "435619",
+              "435617",
+              "435623",
+              "435621",
+              "435627",
+              "435625",
+              "435631",
+              "435629",
+              "435635",
+              "435633",
+              "435639",
+              "435637",
+              "435643",
+              "435641",
+              "435647",
+              "435645",
+              "435613",
+              "435603",
+              "435601",
+              "435607",
+              "435605",
+              "435611",
+              "435609",
+              "435615"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 16.632,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              2.9
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "5cfddb2e0be11c17",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CZ",
+              "253hGu4yv2wvSDqXqWn7FG",
+              "253hGu4yv2wvSDqXqWn7FH",
+              "253hGu4yv2wvSDqXqWn7FI",
+              "253hGu4yv2wvSDqXqWn7FK",
+              "253hGu4yv2wvSDqXqWn7FL",
+              "253hGu4yv2wvSDqXqWn7FM",
+              "253hGu4yv2wvSDqXqWn7FN",
+              "253hGu4yv2wvSDqXqWn7FO",
+              "253hGu4yv2wvSDqXqWn7FP",
+              "253hGu4yv2wvSDqXqWn7FQ",
+              "253hGu4yv2wvSDqXqWn7FR",
+              "253hGu4yv2wvSDqXqWn7FS",
+              "253hGu4yv2wvSDqXqWn7FT",
+              "253hGu4yv2wvSDqXqWn7FU",
+              "253hGu4yv2wvSDqXqWn7FV"
+            ],
+            "element_tags": [
+              "435584",
+              "435571",
+              "435570",
+              "435569",
+              "435575",
+              "435574",
+              "435573",
+              "435572",
+              "435579",
+              "435578",
+              "435577",
+              "435576",
+              "435583",
+              "435582",
+              "435581",
+              "435580"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.6,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              3.5
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 01 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "4b4fd2ff956c54fa",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DW"
+            ],
+            "element_tags": [
+              "435651"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 250 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 81.0,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              3.25
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "3d6e17f795b8f1b9",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7D$",
+              "253hGu4yv2wvSDqXqWn7D1",
+              "253hGu4yv2wvSDqXqWn7D3",
+              "253hGu4yv2wvSDqXqWn7D5",
+              "253hGu4yv2wvSDqXqWn7D7",
+              "253hGu4yv2wvSDqXqWn7D9",
+              "253hGu4yv2wvSDqXqWn7DB",
+              "253hGu4yv2wvSDqXqWn7DD",
+              "253hGu4yv2wvSDqXqWn7DF",
+              "253hGu4yv2wvSDqXqWn7DH",
+              "253hGu4yv2wvSDqXqWn7DJ",
+              "253hGu4yv2wvSDqXqWn7DL",
+              "253hGu4yv2wvSDqXqWn7DN",
+              "253hGu4yv2wvSDqXqWn7Df",
+              "253hGu4yv2wvSDqXqWn7Dh",
+              "253hGu4yv2wvSDqXqWn7Dj",
+              "253hGu4yv2wvSDqXqWn7Dl",
+              "253hGu4yv2wvSDqXqWn7Dn",
+              "253hGu4yv2wvSDqXqWn7Dp",
+              "253hGu4yv2wvSDqXqWn7Dr",
+              "253hGu4yv2wvSDqXqWn7Dt",
+              "253hGu4yv2wvSDqXqWn7Dv",
+              "253hGu4yv2wvSDqXqWn7Dx",
+              "253hGu4yv2wvSDqXqWn7Dz"
+            ],
+            "element_tags": [
+              "435676",
+              "435682",
+              "435680",
+              "435686",
+              "435684",
+              "435690",
+              "435688",
+              "435694",
+              "435692",
+              "435698",
+              "435696",
+              "435702",
+              "435700",
+              "435658",
+              "435656",
+              "435662",
+              "435660",
+              "435666",
+              "435664",
+              "435670",
+              "435668",
+              "435674",
+              "435672",
+              "435678"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 16.632,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              6.4
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "50708c9ef3904b01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CW",
+              "253hGu4yv2wvSDqXqWn7CX",
+              "253hGu4yv2wvSDqXqWn7CY",
+              "253hGu4yv2wvSDqXqWn7Ca",
+              "253hGu4yv2wvSDqXqWn7Cb",
+              "253hGu4yv2wvSDqXqWn7Cc",
+              "253hGu4yv2wvSDqXqWn7Cd",
+              "253hGu4yv2wvSDqXqWn7Ce",
+              "253hGu4yv2wvSDqXqWn7Cf",
+              "253hGu4yv2wvSDqXqWn7Cg",
+              "253hGu4yv2wvSDqXqWn7Ch",
+              "253hGu4yv2wvSDqXqWn7Ci",
+              "253hGu4yv2wvSDqXqWn7Cj",
+              "253hGu4yv2wvSDqXqWn7Ck",
+              "253hGu4yv2wvSDqXqWn7Cl",
+              "253hGu4yv2wvSDqXqWn7Cp"
+            ],
+            "element_tags": [
+              "435587",
+              "435586",
+              "435585",
+              "435591",
+              "435590",
+              "435589",
+              "435588",
+              "435595",
+              "435594",
+              "435593",
+              "435592",
+              "435599",
+              "435598",
+              "435597",
+              "435596",
+              "435600"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.6,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              7.0
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 02 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "70b438dc04acb181",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DP"
+            ],
+            "element_tags": [
+              "435706"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 250 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 81.0,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              6.75
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "c107a9d8b42d8c01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn720",
+              "253hGu4yv2wvSDqXqWn722",
+              "253hGu4yv2wvSDqXqWn724",
+              "253hGu4yv2wvSDqXqWn726",
+              "253hGu4yv2wvSDqXqWn728",
+              "253hGu4yv2wvSDqXqWn72A",
+              "253hGu4yv2wvSDqXqWn72E",
+              "253hGu4yv2wvSDqXqWn72W",
+              "253hGu4yv2wvSDqXqWn72Y",
+              "253hGu4yv2wvSDqXqWn72_",
+              "253hGu4yv2wvSDqXqWn72a",
+              "253hGu4yv2wvSDqXqWn72c",
+              "253hGu4yv2wvSDqXqWn72e",
+              "253hGu4yv2wvSDqXqWn72g",
+              "253hGu4yv2wvSDqXqWn72i",
+              "253hGu4yv2wvSDqXqWn72k",
+              "253hGu4yv2wvSDqXqWn72m",
+              "253hGu4yv2wvSDqXqWn72o",
+              "253hGu4yv2wvSDqXqWn72q",
+              "253hGu4yv2wvSDqXqWn72s",
+              "253hGu4yv2wvSDqXqWn72u",
+              "253hGu4yv2wvSDqXqWn72w",
+              "253hGu4yv2wvSDqXqWn72y",
+              "253hGu4yv2wvSDqXqWn7DS"
+            ],
+            "element_tags": [
+              "435747",
+              "435745",
+              "435751",
+              "435749",
+              "435755",
+              "435753",
+              "435757",
+              "435715",
+              "435713",
+              "435741",
+              "435719",
+              "435717",
+              "435723",
+              "435721",
+              "435727",
+              "435725",
+              "435731",
+              "435729",
+              "435735",
+              "435733",
+              "435739",
+              "435737",
+              "435743",
+              "435711"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 600 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 16.632,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              9.9
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "1dfd37353238f287",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn72I"
+            ],
+            "element_tags": [
+              "435761"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 250 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 81.0,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              10.25
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        }
+      ]
+    },
+    "V4_Beams": {
+      "verified_ifc_facts": {
+        "storeys": [
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "name": "Level 00",
+            "elevation_m": 0.0,
+            "storey_code": "S00"
+          },
+          {
+            "global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "name": "Level 01",
+            "elevation_m": 3.5,
+            "storey_code": "S01"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "name": "Level 02",
+            "elevation_m": 7.0,
+            "storey_code": "S02"
+          },
+          {
+            "global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "name": "Level 03",
+            "elevation_m": 10.5,
+            "storey_code": "S03"
+          }
+        ],
+        "grid_axes": {
+          "+0.0000,+1.0000": [
+            [
+              "A",
+              0.0
+            ],
+            [
+              "B",
+              6.0
+            ],
+            [
+              "C",
+              12.0
+            ],
+            [
+              "D",
+              18.0
+            ]
+          ],
+          "+1.0000,+0.0000": [
+            [
+              "1",
+              0.0
+            ],
+            [
+              "2",
+              6.0
+            ],
+            [
+              "3",
+              12.0
+            ],
+            [
+              "4",
+              18.0
+            ]
+          ]
+        },
+        "grid_count": 2,
+        "ifc_zones": 0,
+        "ifc_spaces": 0
+      },
+      "work_packages": [
+        {
+          "work_package_id": "A3-WP-S00-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "123fd149a1aaf3c8",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 00",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npO9",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7F0",
+              "253hGu4yv2wvSDqXqWn7F1",
+              "253hGu4yv2wvSDqXqWn7F2",
+              "253hGu4yv2wvSDqXqWn7F4",
+              "253hGu4yv2wvSDqXqWn7F5",
+              "253hGu4yv2wvSDqXqWn7F6",
+              "253hGu4yv2wvSDqXqWn7F7",
+              "253hGu4yv2wvSDqXqWn7F8",
+              "253hGu4yv2wvSDqXqWn7F9",
+              "253hGu4yv2wvSDqXqWn7FA",
+              "253hGu4yv2wvSDqXqWn7FB",
+              "253hGu4yv2wvSDqXqWn7FC",
+              "253hGu4yv2wvSDqXqWn7FD",
+              "253hGu4yv2wvSDqXqWn7FE",
+              "253hGu4yv2wvSDqXqWn7FF",
+              "253hGu4yv2wvSDqXqWn7FJ"
+            ],
+            "element_tags": [
+              "435555",
+              "435554",
+              "435553",
+              "435559",
+              "435558",
+              "435557",
+              "435556",
+              "435563",
+              "435562",
+              "435561",
+              "435560",
+              "435567",
+              "435566",
+              "435565",
+              "435564",
+              "435568"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.672,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              0.0
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S00",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 00 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "1a493f3a35a1569b",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7C0",
+              "253hGu4yv2wvSDqXqWn7C2",
+              "253hGu4yv2wvSDqXqWn7C4",
+              "253hGu4yv2wvSDqXqWn7C6",
+              "253hGu4yv2wvSDqXqWn7C8",
+              "253hGu4yv2wvSDqXqWn7CA",
+              "253hGu4yv2wvSDqXqWn7CC",
+              "253hGu4yv2wvSDqXqWn7CE",
+              "253hGu4yv2wvSDqXqWn7CG",
+              "253hGu4yv2wvSDqXqWn7CI",
+              "253hGu4yv2wvSDqXqWn7CK",
+              "253hGu4yv2wvSDqXqWn7CM",
+              "253hGu4yv2wvSDqXqWn7CO",
+              "253hGu4yv2wvSDqXqWn7CQ",
+              "253hGu4yv2wvSDqXqWn7CS",
+              "253hGu4yv2wvSDqXqWn7CU",
+              "253hGu4yv2wvSDqXqWn7C_",
+              "253hGu4yv2wvSDqXqWn7Cm",
+              "253hGu4yv2wvSDqXqWn7Co",
+              "253hGu4yv2wvSDqXqWn7Cq",
+              "253hGu4yv2wvSDqXqWn7Cs",
+              "253hGu4yv2wvSDqXqWn7Cu",
+              "253hGu4yv2wvSDqXqWn7Cw",
+              "253hGu4yv2wvSDqXqWn7Cy"
+            ],
+            "element_tags": [
+              "435619",
+              "435617",
+              "435623",
+              "435621",
+              "435627",
+              "435625",
+              "435631",
+              "435629",
+              "435635",
+              "435633",
+              "435639",
+              "435637",
+              "435643",
+              "435641",
+              "435647",
+              "435645",
+              "435613",
+              "435603",
+              "435601",
+              "435607",
+              "435605",
+              "435611",
+              "435609",
+              "435615"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 700 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 22.176,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              2.8
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "5cfddb2e0be11c17",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CZ",
+              "253hGu4yv2wvSDqXqWn7FG",
+              "253hGu4yv2wvSDqXqWn7FH",
+              "253hGu4yv2wvSDqXqWn7FI",
+              "253hGu4yv2wvSDqXqWn7FK",
+              "253hGu4yv2wvSDqXqWn7FL",
+              "253hGu4yv2wvSDqXqWn7FM",
+              "253hGu4yv2wvSDqXqWn7FN",
+              "253hGu4yv2wvSDqXqWn7FO",
+              "253hGu4yv2wvSDqXqWn7FP",
+              "253hGu4yv2wvSDqXqWn7FQ",
+              "253hGu4yv2wvSDqXqWn7FR",
+              "253hGu4yv2wvSDqXqWn7FS",
+              "253hGu4yv2wvSDqXqWn7FT",
+              "253hGu4yv2wvSDqXqWn7FU",
+              "253hGu4yv2wvSDqXqWn7FV"
+            ],
+            "element_tags": [
+              "435584",
+              "435571",
+              "435570",
+              "435569",
+              "435575",
+              "435574",
+              "435573",
+              "435572",
+              "435579",
+              "435578",
+              "435577",
+              "435576",
+              "435583",
+              "435582",
+              "435581",
+              "435580"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.672,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              3.5
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 01 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S01-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "4b4fd2ff956c54fa",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 01",
+            "storey_global_id": "1w2kgyXAD2C9c7QsT4npsv",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DW"
+            ],
+            "element_tags": [
+              "435651"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              3.3
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              3.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S01",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 01; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "3d6e17f795b8f1b9",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7D$",
+              "253hGu4yv2wvSDqXqWn7D1",
+              "253hGu4yv2wvSDqXqWn7D3",
+              "253hGu4yv2wvSDqXqWn7D5",
+              "253hGu4yv2wvSDqXqWn7D7",
+              "253hGu4yv2wvSDqXqWn7D9",
+              "253hGu4yv2wvSDqXqWn7DB",
+              "253hGu4yv2wvSDqXqWn7DD",
+              "253hGu4yv2wvSDqXqWn7DF",
+              "253hGu4yv2wvSDqXqWn7DH",
+              "253hGu4yv2wvSDqXqWn7DJ",
+              "253hGu4yv2wvSDqXqWn7DL",
+              "253hGu4yv2wvSDqXqWn7DN",
+              "253hGu4yv2wvSDqXqWn7Df",
+              "253hGu4yv2wvSDqXqWn7Dh",
+              "253hGu4yv2wvSDqXqWn7Dj",
+              "253hGu4yv2wvSDqXqWn7Dl",
+              "253hGu4yv2wvSDqXqWn7Dn",
+              "253hGu4yv2wvSDqXqWn7Dp",
+              "253hGu4yv2wvSDqXqWn7Dr",
+              "253hGu4yv2wvSDqXqWn7Dt",
+              "253hGu4yv2wvSDqXqWn7Dv",
+              "253hGu4yv2wvSDqXqWn7Dx",
+              "253hGu4yv2wvSDqXqWn7Dz"
+            ],
+            "element_tags": [
+              "435676",
+              "435682",
+              "435680",
+              "435686",
+              "435684",
+              "435690",
+              "435688",
+              "435694",
+              "435692",
+              "435698",
+              "435696",
+              "435702",
+              "435700",
+              "435658",
+              "435656",
+              "435662",
+              "435660",
+              "435666",
+              "435664",
+              "435670",
+              "435668",
+              "435674",
+              "435672",
+              "435678"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 700 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 22.176,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              6.3
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-COL-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "50708c9ef3904b01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcColumn",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7CW",
+              "253hGu4yv2wvSDqXqWn7CX",
+              "253hGu4yv2wvSDqXqWn7CY",
+              "253hGu4yv2wvSDqXqWn7Ca",
+              "253hGu4yv2wvSDqXqWn7Cb",
+              "253hGu4yv2wvSDqXqWn7Cc",
+              "253hGu4yv2wvSDqXqWn7Cd",
+              "253hGu4yv2wvSDqXqWn7Ce",
+              "253hGu4yv2wvSDqXqWn7Cf",
+              "253hGu4yv2wvSDqXqWn7Cg",
+              "253hGu4yv2wvSDqXqWn7Ch",
+              "253hGu4yv2wvSDqXqWn7Ci",
+              "253hGu4yv2wvSDqXqWn7Cj",
+              "253hGu4yv2wvSDqXqWn7Ck",
+              "253hGu4yv2wvSDqXqWn7Cl",
+              "253hGu4yv2wvSDqXqWn7Cp"
+            ],
+            "element_tags": [
+              "435587",
+              "435586",
+              "435585",
+              "435591",
+              "435590",
+              "435589",
+              "435588",
+              "435595",
+              "435594",
+              "435593",
+              "435592",
+              "435599",
+              "435598",
+              "435597",
+              "435596",
+              "435600"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular-Column:PMI 400 x 400 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 8.672,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-1",
+              "A-2",
+              "A-3",
+              "A-4",
+              "B-1",
+              "B-2",
+              "B-3",
+              "B-4",
+              "C-1",
+              "C-2",
+              "C-3",
+              "C-4",
+              "D-1",
+              "D-2",
+              "D-3",
+              "D-4"
+            ],
+            "bbox_min_m": [
+              -0.2,
+              -0.2,
+              7.0
+            ],
+            "bbox_max_m": [
+              18.2,
+              18.2,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcColumn -> trade 'structure' (phase 2 Frame); columns contained in Level 02 (base storey; EA-02); single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-02",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "A2_QTO_LENGTH_CSA_UNRELIABLE_NOT_USED x12",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x16"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S02-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "70b438dc04acb181",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 02",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fq",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn7DP"
+            ],
+            "element_tags": [
+              "435706"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              6.8
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              7.0
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S02",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 02; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-BEAM-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "c107a9d8b42d8c01",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcBeam",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn720",
+              "253hGu4yv2wvSDqXqWn722",
+              "253hGu4yv2wvSDqXqWn724",
+              "253hGu4yv2wvSDqXqWn726",
+              "253hGu4yv2wvSDqXqWn728",
+              "253hGu4yv2wvSDqXqWn72A",
+              "253hGu4yv2wvSDqXqWn72E",
+              "253hGu4yv2wvSDqXqWn72W",
+              "253hGu4yv2wvSDqXqWn72Y",
+              "253hGu4yv2wvSDqXqWn72_",
+              "253hGu4yv2wvSDqXqWn72a",
+              "253hGu4yv2wvSDqXqWn72c",
+              "253hGu4yv2wvSDqXqWn72e",
+              "253hGu4yv2wvSDqXqWn72g",
+              "253hGu4yv2wvSDqXqWn72i",
+              "253hGu4yv2wvSDqXqWn72k",
+              "253hGu4yv2wvSDqXqWn72m",
+              "253hGu4yv2wvSDqXqWn72o",
+              "253hGu4yv2wvSDqXqWn72q",
+              "253hGu4yv2wvSDqXqWn72s",
+              "253hGu4yv2wvSDqXqWn72u",
+              "253hGu4yv2wvSDqXqWn72w",
+              "253hGu4yv2wvSDqXqWn72y",
+              "253hGu4yv2wvSDqXqWn7DS"
+            ],
+            "element_tags": [
+              "435747",
+              "435745",
+              "435751",
+              "435749",
+              "435755",
+              "435753",
+              "435757",
+              "435715",
+              "435713",
+              "435741",
+              "435719",
+              "435717",
+              "435723",
+              "435721",
+              "435727",
+              "435725",
+              "435731",
+              "435729",
+              "435735",
+              "435733",
+              "435739",
+              "435737",
+              "435743",
+              "435711"
+            ],
+            "element_type_names": [
+              "Concrete-Rectangular Beam:PMI 300 x 700 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 22.176,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-B/1",
+              "A-B/2",
+              "A-B/3",
+              "A-B/4",
+              "A/1-2",
+              "A/2-3",
+              "A/3-4",
+              "B-C/1",
+              "B-C/2",
+              "B-C/3",
+              "B-C/4",
+              "B/1-2",
+              "B/2-3",
+              "B/3-4",
+              "C-D/1",
+              "C-D/2",
+              "C-D/3",
+              "C-D/4",
+              "C/1-2",
+              "C/2-3",
+              "C/3-4",
+              "D/1-2",
+              "D/2-3",
+              "D/3-4"
+            ],
+            "bbox_min_m": [
+              -0.15,
+              -0.15,
+              9.8
+            ],
+            "bbox_max_m": [
+              18.15,
+              18.15,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcBeam -> trade 'structure' (phase 2 Frame); beams contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x24"
+          ]
+        },
+        {
+          "work_package_id": "A3-WP-S03-SLAB-Z01",
+          "id_status": "STABLE_SAME_MEMBERS_AS_V1",
+          "membership_fingerprint": "1dfd37353238f287",
+          "verified_ifc_facts": {
+            "ifc_class": "IfcSlab",
+            "storey_name": "Level 03",
+            "storey_global_id": "253hGu4yv2wvSDqXqWn7Fx",
+            "element_global_ids": [
+              "253hGu4yv2wvSDqXqWn72I"
+            ],
+            "element_tags": [
+              "435761"
+            ],
+            "element_type_names": [
+              "Floor:PMI Slab 200 mm"
+            ],
+            "material_names": [
+              "Concrete, Cast-in-Place - C30/37"
+            ],
+            "net_volume_m3": 64.8,
+            "quantity_source": "IFC Qto_*BaseQuantities.NetVolume (Revit exporter, net of joins)"
+          },
+          "derived_geometry": {
+            "grid_refs": [
+              "A-D/1-4"
+            ],
+            "bbox_min_m": [
+              0.0,
+              0.0,
+              10.3
+            ],
+            "bbox_max_m": [
+              18.0,
+              18.0,
+              10.5
+            ],
+            "coordinate_system": "IFC project coordinates, metres, no IfcMapConversion"
+          },
+          "proposed_grouping": {
+            "trade": "structure",
+            "phase": 2,
+            "phase_name": "Frame",
+            "storey_code": "S03",
+            "zone_id": "Z01",
+            "grouping_rule": "(trade, storey, zone) + one package per IFC class",
+            "candidate_activity_categories": [],
+            "rationale": "PMI taxonomy rule (trade, storey, zone): IfcSlab -> trade 'structure' (phase 2 Frame); slabs contained in Level 03; single zone per storey (EA-01); one package per IFC class (EA-03)."
+          },
+          "engineering_assumptions": [
+            "EA-01",
+            "EA-03",
+            "EA-04",
+            "EA-05"
+          ],
+          "engineering_approval_status": "PROPOSED_NOT_APPROVED",
+          "unsupported_or_missing": {
+            "activity_categories_not_in_pmi_taxonomy": [
+              "formwork",
+              "reinforcement",
+              "concreting",
+              "inspection",
+              "stripping",
+              "curing"
+            ],
+            "not_provided": [
+              "durations",
+              "costs",
+              "crew sizes",
+              "resource-feasible schedule",
+              "reinforcement quantities",
+              "formwork quantities",
+              "curing periods",
+              "precedence / construction sequence"
+            ]
+          },
+          "validation_warnings": [
+            "ZONE_IS_WHOLE_STOREY_REQUIRES_APPROVAL (EA-01)",
+            "PROPOSED_NOT_APPROVED",
+            "STRENGTH_NAME_ONLY_NOT_MACHINE_READABLE x1"
+          ]
+        }
+      ]
+    }
+  },
+  "revision_impacts": [
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S00-COL-Z01",
+      "reference_id": "A3-WP-S00-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S00",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 13.55,
+      "delta_m3": 4.878,
+      "direct_elements": 16,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S01-BEAM-Z01",
+      "reference_id": "A3-WP-S01-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 17.82,
+      "delta_m3": -0.324,
+      "direct_elements": 0,
+      "indirect_elements": 24,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S01-COL-Z01",
+      "reference_id": "A3-WP-S01-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 13.55,
+      "delta_m3": 4.878,
+      "direct_elements": 16,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S01-SLAB-Z01",
+      "reference_id": "A3-WP-S01-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 64.8,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 1,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S02-BEAM-Z01",
+      "reference_id": "A3-WP-S02-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 17.82,
+      "delta_m3": -0.324,
+      "direct_elements": 0,
+      "indirect_elements": 24,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S02-COL-Z01",
+      "reference_id": "A3-WP-S02-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 13.55,
+      "delta_m3": 4.878,
+      "direct_elements": 16,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S02-SLAB-Z01",
+      "reference_id": "A3-WP-S02-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 64.8,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 1,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S03-BEAM-Z01",
+      "reference_id": "A3-WP-S03-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S03",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 17.82,
+      "delta_m3": -0.324,
+      "direct_elements": 0,
+      "indirect_elements": 24,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "package",
+      "id": "A3-WP-S03-SLAB-Z01",
+      "reference_id": "A3-WP-S03-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S03",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 64.8,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 1,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "class",
+      "id": "IfcColumn",
+      "reference_id": "IfcColumn",
+      "ifc_class": "IfcColumn",
+      "storey_code": "",
+      "v1_net_volume_m3": 26.016,
+      "revision_net_volume_m3": 40.65,
+      "delta_m3": 14.634,
+      "direct_elements": 48,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "DIRECT",
+      "a2_reference_m3": 40.65,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "class",
+      "id": "IfcBeam",
+      "reference_id": "IfcBeam",
+      "ifc_class": "IfcBeam",
+      "storey_code": "",
+      "v1_net_volume_m3": 54.432,
+      "revision_net_volume_m3": 53.46,
+      "delta_m3": -0.972,
+      "direct_elements": 0,
+      "indirect_elements": 72,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": 53.46,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "class",
+      "id": "IfcSlab",
+      "reference_id": "IfcSlab",
+      "ifc_class": "IfcSlab",
+      "storey_code": "",
+      "v1_net_volume_m3": 194.4,
+      "revision_net_volume_m3": 194.4,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 3,
+      "unclassified_elements": "",
+      "impact_type": "NONE",
+      "a2_reference_m3": 194.4,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V2_Columns",
+      "level": "total",
+      "id": "TOTAL",
+      "reference_id": "TOTAL",
+      "ifc_class": "",
+      "storey_code": "",
+      "v1_net_volume_m3": 274.848,
+      "revision_net_volume_m3": 288.51,
+      "delta_m3": 13.662,
+      "direct_elements": 48,
+      "indirect_elements": 72,
+      "unchanged_elements": 3,
+      "unclassified_elements": "",
+      "impact_type": "DIRECT",
+      "a2_reference_m3": 288.51,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S00-COL-Z01",
+      "reference_id": "A3-WP-S00-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S00",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 8.6,
+      "delta_m3": -0.072,
+      "direct_elements": 0,
+      "indirect_elements": 16,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S01-BEAM-Z01",
+      "reference_id": "A3-WP-S01-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 16.632,
+      "delta_m3": -1.512,
+      "direct_elements": 0,
+      "indirect_elements": 24,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S01-COL-Z01",
+      "reference_id": "A3-WP-S01-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 8.6,
+      "delta_m3": -0.072,
+      "direct_elements": 0,
+      "indirect_elements": 16,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S01-SLAB-Z01",
+      "reference_id": "A3-WP-S01-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 81.0,
+      "delta_m3": 16.2,
+      "direct_elements": 1,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S02-BEAM-Z01",
+      "reference_id": "A3-WP-S02-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 16.632,
+      "delta_m3": -1.512,
+      "direct_elements": 0,
+      "indirect_elements": 24,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S02-COL-Z01",
+      "reference_id": "A3-WP-S02-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 8.6,
+      "delta_m3": -0.072,
+      "direct_elements": 0,
+      "indirect_elements": 16,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S02-SLAB-Z01",
+      "reference_id": "A3-WP-S02-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 81.0,
+      "delta_m3": 16.2,
+      "direct_elements": 1,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S03-BEAM-Z01",
+      "reference_id": "A3-WP-S03-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S03",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 16.632,
+      "delta_m3": -1.512,
+      "direct_elements": 0,
+      "indirect_elements": 24,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "package",
+      "id": "A3-WP-S03-SLAB-Z01",
+      "reference_id": "A3-WP-S03-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S03",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 81.0,
+      "delta_m3": 16.2,
+      "direct_elements": 1,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "class",
+      "id": "IfcColumn",
+      "reference_id": "IfcColumn",
+      "ifc_class": "IfcColumn",
+      "storey_code": "",
+      "v1_net_volume_m3": 26.016,
+      "revision_net_volume_m3": 25.8,
+      "delta_m3": -0.216,
+      "direct_elements": 0,
+      "indirect_elements": 48,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": 25.8,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "class",
+      "id": "IfcBeam",
+      "reference_id": "IfcBeam",
+      "ifc_class": "IfcBeam",
+      "storey_code": "",
+      "v1_net_volume_m3": 54.432,
+      "revision_net_volume_m3": 49.896,
+      "delta_m3": -4.536,
+      "direct_elements": 0,
+      "indirect_elements": 72,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "INDIRECT_JOIN_GEOMETRY",
+      "a2_reference_m3": 49.896,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "class",
+      "id": "IfcSlab",
+      "reference_id": "IfcSlab",
+      "ifc_class": "IfcSlab",
+      "storey_code": "",
+      "v1_net_volume_m3": 194.4,
+      "revision_net_volume_m3": 243.0,
+      "delta_m3": 48.6,
+      "direct_elements": 3,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "DIRECT",
+      "a2_reference_m3": 243.0,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V3_Slab",
+      "level": "total",
+      "id": "TOTAL",
+      "reference_id": "TOTAL",
+      "ifc_class": "",
+      "storey_code": "",
+      "v1_net_volume_m3": 274.848,
+      "revision_net_volume_m3": 318.696,
+      "delta_m3": 43.848,
+      "direct_elements": 3,
+      "indirect_elements": 120,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "DIRECT",
+      "a2_reference_m3": 318.696,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S00-COL-Z01",
+      "reference_id": "A3-WP-S00-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S00",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 8.672,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 16,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S01-BEAM-Z01",
+      "reference_id": "A3-WP-S01-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 22.176,
+      "delta_m3": 4.032,
+      "direct_elements": 24,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S01-COL-Z01",
+      "reference_id": "A3-WP-S01-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 8.672,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 16,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S01-SLAB-Z01",
+      "reference_id": "A3-WP-S01-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S01",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 64.8,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 1,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S02-BEAM-Z01",
+      "reference_id": "A3-WP-S02-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 22.176,
+      "delta_m3": 4.032,
+      "direct_elements": 24,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S02-COL-Z01",
+      "reference_id": "A3-WP-S02-COL-Z01",
+      "ifc_class": "IfcColumn",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 8.672,
+      "revision_net_volume_m3": 8.672,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 16,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S02-SLAB-Z01",
+      "reference_id": "A3-WP-S02-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S02",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 64.8,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 1,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S03-BEAM-Z01",
+      "reference_id": "A3-WP-S03-BEAM-Z01",
+      "ifc_class": "IfcBeam",
+      "storey_code": "S03",
+      "v1_net_volume_m3": 18.144,
+      "revision_net_volume_m3": 22.176,
+      "delta_m3": 4.032,
+      "direct_elements": 24,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": 0,
+      "impact_type": "DIRECT",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "package",
+      "id": "A3-WP-S03-SLAB-Z01",
+      "reference_id": "A3-WP-S03-SLAB-Z01",
+      "ifc_class": "IfcSlab",
+      "storey_code": "S03",
+      "v1_net_volume_m3": 64.8,
+      "revision_net_volume_m3": 64.8,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 1,
+      "unclassified_elements": 0,
+      "impact_type": "NONE",
+      "a2_reference_m3": "",
+      "reconciled_with_a2": "",
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "class",
+      "id": "IfcColumn",
+      "reference_id": "IfcColumn",
+      "ifc_class": "IfcColumn",
+      "storey_code": "",
+      "v1_net_volume_m3": 26.016,
+      "revision_net_volume_m3": 26.016,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 48,
+      "unclassified_elements": "",
+      "impact_type": "NONE",
+      "a2_reference_m3": 26.016,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "class",
+      "id": "IfcBeam",
+      "reference_id": "IfcBeam",
+      "ifc_class": "IfcBeam",
+      "storey_code": "",
+      "v1_net_volume_m3": 54.432,
+      "revision_net_volume_m3": 66.528,
+      "delta_m3": 12.096,
+      "direct_elements": 72,
+      "indirect_elements": 0,
+      "unchanged_elements": 0,
+      "unclassified_elements": "",
+      "impact_type": "DIRECT",
+      "a2_reference_m3": 66.528,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "class",
+      "id": "IfcSlab",
+      "reference_id": "IfcSlab",
+      "ifc_class": "IfcSlab",
+      "storey_code": "",
+      "v1_net_volume_m3": 194.4,
+      "revision_net_volume_m3": 194.4,
+      "delta_m3": 0.0,
+      "direct_elements": 0,
+      "indirect_elements": 0,
+      "unchanged_elements": 3,
+      "unclassified_elements": "",
+      "impact_type": "NONE",
+      "a2_reference_m3": 194.4,
+      "reconciled_with_a2": true,
+      "note": ""
+    },
+    {
+      "comparison": "V1->V4_Beams",
+      "level": "total",
+      "id": "TOTAL",
+      "reference_id": "TOTAL",
+      "ifc_class": "",
+      "storey_code": "",
+      "v1_net_volume_m3": 274.848,
+      "revision_net_volume_m3": 286.944,
+      "delta_m3": 12.096,
+      "direct_elements": 72,
+      "indirect_elements": 0,
+      "unchanged_elements": 51,
+      "unclassified_elements": "",
+      "impact_type": "DIRECT",
+      "a2_reference_m3": 286.944,
+      "reconciled_with_a2": true,
+      "note": ""
+    }
+  ]
+}

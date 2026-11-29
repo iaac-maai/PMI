@@ -1,0 +1,1195 @@
+{
+  "handover": "PMI Teammate A - A6.1 final architectural handover",
+  "generated_utc": "2026-11-26T10:16:50+00:00",
+  "audience": [
+    "Chloe (scheduler owner)",
+    "scheduling agents",
+    "Teammate B"
+  ],
+  "scheduler_reference": {
+    "repository": "iaac-maai/PMI",
+    "commit": "d05e284b2bcdb61dd0dd455c0925d20fe1288504",
+    "status": "PENDING_OWNER_CONFIRMATION"
+  },
+  "authorization": {
+    "candidate_payload_status": "NOT_AUTHORIZED_FOR_SCHEDULING_EXECUTION",
+    "scheduling_execution_authorized": false,
+    "engineering_approvals_granted": 0
+  },
+  "classification_counts": {
+    "FROZEN_RESEARCH_REFERENCE": 2,
+    "HISTORICAL_OR_REDUNDANT": 20,
+    "REPRODUCTION_CODE": 16,
+    "REQUIRED_FOR_INTEGRATION": 33,
+    "SUPPORTING_EVIDENCE": 54
+  },
+  "classification_definitions": {
+    "REQUIRED_FOR_INTEGRATION": "Needed by the adapter or by a scheduling integration (canonical IFC4, A3 handover/registers, A4 approval register, A5 matrix, A6 adapter, tests and outputs)",
+    "REPRODUCTION_CODE": "Code needed to regenerate A1-A5 evidence",
+    "SUPPORTING_EVIDENCE": "Audit trail, reports, validation evidence, authoring models",
+    "FROZEN_RESEARCH_REFERENCE": "Byte-exact frozen originals kept read-only",
+    "HISTORICAL_OR_REDUNDANT": "Superseded outputs, stubs, Revit rotating backups, compiled binaries; retained in place, excluded from the transfer package"
+  },
+  "stages": {
+    "A1": "01_Baseline_V1, 02_Revisions, 04_Documentation, scripts (Revit add-in build + IFC validation)",
+    "A2": "06_A2_IFC_Revision_Audit (GlobalId revision detection, quantity audit)",
+    "A3": "07_A3_Work_Package_Mapping (nine proposed work packages, scheduling handover)",
+    "A4": "08_A4_Engineering_Handover (approval register, Teammate B quantity handover, gates)",
+    "A5": "09_A5_Scheduler_Contract_Compatibility (contract verification against d05e284)",
+    "A6": "10_A6_Integration_Adapter_Design (isolated adapter, crosswalk, identity register, payload, sidecar, template)",
+    "A6.1": "11_A6_1_Final_Handover (this package)"
+  },
+  "files": [
+    {
+      "path": "01_Baseline_V1/evidence/PMI_Frame_V1_IFC2X3_validation.json",
+      "stage": "01_Baseline_V1",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 802,
+      "sha256": "1bb286dd88c08832cea281d82df3a0238b48bb42b4891cf70e11d504c572f2b5",
+      "in_transfer_package": true
+    },
+    {
+      "path": "01_Baseline_V1/evidence/PMI_Frame_V1_IFC4_validation.json",
+      "stage": "01_Baseline_V1",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 798,
+      "sha256": "d9dd6e19ce5b57958884092beea19e338baf86fda111fcdb13f85f33b591b694",
+      "in_transfer_package": true
+    },
+    {
+      "path": "01_Baseline_V1/PMI_Frame_V1.0001.rvt",
+      "stage": "01_Baseline_V1",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8204288,
+      "sha256": "d78d6e0d197267bef5486ba7d5b014b347c76a04eb54c16c0f664fdec88ec3f2",
+      "in_transfer_package": false
+    },
+    {
+      "path": "01_Baseline_V1/PMI_Frame_V1.0002.rvt",
+      "stage": "01_Baseline_V1",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8192000,
+      "sha256": "4b66fde3005828c15ad3e5cf3c073b19ee13aa9841b986d5b55232adff949de9",
+      "in_transfer_package": false
+    },
+    {
+      "path": "01_Baseline_V1/PMI_Frame_V1.rvt",
+      "stage": "01_Baseline_V1",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Authoring model",
+      "size_bytes": 8187904,
+      "sha256": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8",
+      "in_transfer_package": false
+    },
+    {
+      "path": "01_Baseline_V1/PMI_Frame_V1_IFC2X3.ifc",
+      "stage": "01_Baseline_V1",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC2X3 companion export (consistency-checked; not canonical)",
+      "size_bytes": 309083,
+      "sha256": "414a7b79257bdc9ebea48f724840727ad0cf948d34f283ea560e2d7b88861c36",
+      "in_transfer_package": false
+    },
+    {
+      "path": "01_Baseline_V1/PMI_Frame_V1_IFC4.ifc",
+      "stage": "01_Baseline_V1",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Canonical frozen IFC4 model",
+      "size_bytes": 387163,
+      "sha256": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V2_Columns/evidence/PMI_Frame_V2_Columns_IFC2X3_validation.json",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 818,
+      "sha256": "2a0e58f137424287a2e27ed4c2b7c47f9d161103981b5d27036b6129168b8d92",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V2_Columns/evidence/PMI_Frame_V2_Columns_IFC4_validation.json",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 814,
+      "sha256": "a708a67ff02533444c8c28aee43df027019a7c986b1cbb258c188e86be0cbcf0",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V2_Columns/PMI_Frame_V2_Columns.0001.rvt",
+      "stage": "02_Revisions",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8192000,
+      "sha256": "05e149516617d450d1caef2dd19b5c86122842be3ab53157433bce7ea74841f6",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V2_Columns/PMI_Frame_V2_Columns.0002.rvt",
+      "stage": "02_Revisions",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8192000,
+      "sha256": "6df6406f6054d40c9e3bc21b00c229d7ce62ef1247fbd9aba79d25b583f56501",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V2_Columns/PMI_Frame_V2_Columns.rvt",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Authoring model",
+      "size_bytes": 8192000,
+      "sha256": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V2_Columns/PMI_Frame_V2_Columns_IFC2X3.ifc",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC2X3 companion export (consistency-checked; not canonical)",
+      "size_bytes": 311904,
+      "sha256": "30581a14d13343774b895b4ee5bf132016e1fdae6686a316a7c2cc51d963b911",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V2_Columns/PMI_Frame_V2_Columns_IFC4.ifc",
+      "stage": "02_Revisions",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Canonical frozen IFC4 model",
+      "size_bytes": 390765,
+      "sha256": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V3_Slab/evidence/PMI_Frame_V3_Slab_IFC2X3_validation.json",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 812,
+      "sha256": "8dfe014d45e08bddb50a33ff391f82b03cc86f7ccecd7550f02ce7916bbac370",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V3_Slab/evidence/PMI_Frame_V3_Slab_IFC4_validation.json",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 808,
+      "sha256": "41b21c5042a24027e38aede4beba2658aa6cf05e44ebf99a5787a5b9397f0ea9",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V3_Slab/PMI_Frame_V3_Slab.0001.rvt",
+      "stage": "02_Revisions",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8183808,
+      "sha256": "270f4f7e392390ab4cdf86eb2e306415fb0ad6e776d7cc008231c10d5e0f2005",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V3_Slab/PMI_Frame_V3_Slab.0002.rvt",
+      "stage": "02_Revisions",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8183808,
+      "sha256": "08ef920def3d797d06ab5ff1ac79e40aa091025aee5975b16f2e638965a44fd4",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V3_Slab/PMI_Frame_V3_Slab.rvt",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Authoring model",
+      "size_bytes": 8183808,
+      "sha256": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V3_Slab/PMI_Frame_V3_Slab_IFC2X3.ifc",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC2X3 companion export (consistency-checked; not canonical)",
+      "size_bytes": 312126,
+      "sha256": "526b73859d1618c151cd774a4c931daca99bc2f0caa16fb51e6432e52f3e4e24",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V3_Slab/PMI_Frame_V3_Slab_IFC4.ifc",
+      "stage": "02_Revisions",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Canonical frozen IFC4 model",
+      "size_bytes": 390371,
+      "sha256": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V4_Beams/evidence/PMI_Frame_V4_Beams_IFC2X3_validation.json",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 816,
+      "sha256": "4f204185e016c85e96bf77a8e83582cb317e9c53955adcc806d0cd2a1de20ab0",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V4_Beams/evidence/PMI_Frame_V4_Beams_IFC4_validation.json",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation evidence (validate_ifc.py)",
+      "size_bytes": 812,
+      "sha256": "827783b3ba4c76792c0f5566879ed8db4b2de334f043a1ad767e3e7ed9b134a4",
+      "in_transfer_package": true
+    },
+    {
+      "path": "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.0001.rvt",
+      "stage": "02_Revisions",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8183808,
+      "sha256": "ad9712a96919a187a6f3e6babbcdfb8ca3f25c180a1a837ea4700ed8868b1904",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.0002.rvt",
+      "stage": "02_Revisions",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Revit rotating backup (intermediate build save)",
+      "size_bytes": 8187904,
+      "sha256": "2bd3695a7f081a737616539e0a99544615bd1711d394eee53f3a4ff6b8a493eb",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.0003.rvt",
+      "stage": "02_Revisions",
+      "classification": "FROZEN_RESEARCH_REFERENCE",
+      "role": "Byte-exact frozen original V4 RVT (Revit backup)",
+      "size_bytes": 8187904,
+      "sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.rvt",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Authoring model (post-freeze re-save, non-substantive; see A6 Revit report)",
+      "size_bytes": 8192000,
+      "sha256": "84aee23e22602cdafc150473dcadb4600bfbbf68922b1c126fb46291d49266a3",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V4_Beams/PMI_Frame_V4_Beams_IFC2X3.ifc",
+      "stage": "02_Revisions",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC2X3 companion export (consistency-checked; not canonical)",
+      "size_bytes": 305537,
+      "sha256": "5e8db8e8774c0209ce329a21973c1f2f283d0a1163db219bd4f899a48f5618b8",
+      "in_transfer_package": false
+    },
+    {
+      "path": "02_Revisions/V4_Beams/PMI_Frame_V4_Beams_IFC4.ifc",
+      "stage": "02_Revisions",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Canonical frozen IFC4 model",
+      "size_bytes": 381801,
+      "sha256": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+      "in_transfer_package": true
+    },
+    {
+      "path": "04_Documentation/IFC_Validation_Report.md",
+      "stage": "04_Documentation",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "IFC validation report",
+      "size_bytes": 1498,
+      "sha256": "ba0da8d3c9646aa4805a3f3951cf27d340c6603aae36a4f31e86ef09549e7d93",
+      "in_transfer_package": true
+    },
+    {
+      "path": "05_Rhino_Optional/README.md",
+      "stage": "05_Rhino_Optional",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Empty optional placeholder",
+      "size_bytes": 62,
+      "sha256": "024b2f679a07ae177e818801c0f012df46ef77c4d7b5b25e92dd22c4afc29bab",
+      "in_transfer_package": false
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/a2_ifc_audit.py",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A2 IFC revision audit",
+      "size_bytes": 34609,
+      "sha256": "e2564f65009b89313c3253bbfb5252864cc4beb913b530984de6b259aa323e4a",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/a2_report.py",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A2 IFC revision audit",
+      "size_bytes": 21805,
+      "sha256": "5a08a22957fb906b2dffbe1fc991853046b713d405d9c715d211a151417d9485",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_Element_Change_Register.csv",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 184088,
+      "sha256": "d060b9e5d7c0809143ad4bcfa71149f2deb09a909001d1a2fade53afc5453e96",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_GlobalId_Comparison.csv",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 42222,
+      "sha256": "61e38c5f1245d6802c586667d0abd33c035124fcd1519ba752065b57cf51d022",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_IFC_Element_Inventory.csv",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 709124,
+      "sha256": "498a04b77e23df56c4a16c80aabc93732b786c48650e3fbef10c6810d8d1793e",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_IFC_Revision_Validation.md",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 17029,
+      "sha256": "ccff5a24d8b40ac383c5c558ffd45aa9451c214de84f54565c55d8ad9c6a6b22",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_Input_Manifest.json",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 5553,
+      "sha256": "8e080cb1b0742a23f32da2f34a9babdc4adc158fba4fdf81b51b16600b5ac0ba",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_Material_Audit.csv",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 92973,
+      "sha256": "bbc01f5829dd62ef93a69f41e2b184257ef438661379409b201753d39a2f263e",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/reports/A2_Quantity_Delta_Report.csv",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A2 revision/quantity audit output",
+      "size_bytes": 104645,
+      "sha256": "b892ded54a5d7585fd2947c461927477b2f1e1a1df6342bdd3be545cc4f38f5d",
+      "in_transfer_package": true
+    },
+    {
+      "path": "06_A2_IFC_Revision_Audit/tests/test_a2_ifc_audit.py",
+      "stage": "06_A2_IFC_Revision_Audit",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A2 IFC revision audit",
+      "size_bytes": 11280,
+      "sha256": "9d03d744b0758db69339208b9ff1082e0e79d5cd538a9e82539a9e40ab03888e",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Element_Spatial_Register.csv",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A3 handover / register (adapter input)",
+      "size_bytes": 250143,
+      "sha256": "aacd4dcfd0954e91bb990b75e570d9c04563d4f46f6b6ef00c337e941ae7d962",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Element_to_Work_Package_Map.csv",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A3 handover / register (adapter input)",
+      "size_bytes": 110885,
+      "sha256": "22db3e5240538fae5ab7e6a769ba976d6244c66924c73cb8d282b0f3176b3308",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Input_Manifest.json",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A3 handover / register (adapter input)",
+      "size_bytes": 6233,
+      "sha256": "97ac0f4bb3cbd0ff6528637860f33f8f83ef4e8906ba57b7c4c51e10cb71f410",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/a3_mapping.py",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A3 work-package mapping",
+      "size_bytes": 41648,
+      "sha256": "1044da2ec708a48ac66453af356c84061cbcaf09a0c2f911d5b4c60423addb00",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Mapping_Validation.md",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A3 validation report",
+      "size_bytes": 16778,
+      "sha256": "ce940da8241836690b9421b43b3dbeb2a9bf59838731cd3342b59f5a2139d015",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/a3_report.py",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A3 work-package mapping",
+      "size_bytes": 9801,
+      "sha256": "4368c0fbbfccb2c294740f28120d02a31d7fe1466c18e10b8b9d391cbe0e0d8d",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Revision_Impact_Register.csv",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A3 handover / register (adapter input)",
+      "size_bytes": 4378,
+      "sha256": "8b4fb32b6b5b2fc829755262bafd50cebe0fab46abdaef0a59d4761261f3f4d0",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Scheduling_Handover.json",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A3 handover / register (adapter input)",
+      "size_bytes": 172738,
+      "sha256": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/A3_Work_Package_Register.csv",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A3 handover / register (adapter input)",
+      "size_bytes": 33703,
+      "sha256": "fabc9680ded8c252bffc366b573087f63088ed6772e2debe09a265ccb8886d1e",
+      "in_transfer_package": true
+    },
+    {
+      "path": "07_A3_Work_Package_Mapping/tests/test_a3_mapping.py",
+      "stage": "07_A3_Work_Package_Mapping",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A3 work-package mapping",
+      "size_bytes": 10695,
+      "sha256": "c9ba182ed408a2e60ce9cfcf0e001fc722c0e0e4a706a422c67949bc27aaa3a1",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/A4_Engineering_Approval_Register.csv",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Pending engineering decisions EA/TX (adapter input)",
+      "size_bytes": 5356,
+      "sha256": "b6254e8295b1ba401c796ebafed22c6f27c624b28f85d5fdbaac793743a943ab",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/a4_handover.py",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A4 engineering handover",
+      "size_bytes": 38008,
+      "sha256": "5883d370e3020061610e645340c35addd0921376ee57cac724e5b32f20140404",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/A4_Handover_Manifest.json",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A4 reconciliation / Teammate B quantity handover / manifest",
+      "size_bytes": 6865,
+      "sha256": "073a549ad8020bd44d65419dbc068ef8f5e6ca37840b02ebf3c0189e9deb0b9c",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/A4_Integration_Gates.md",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Superseded by A5 matrix and A5/A6 gate status",
+      "size_bytes": 5975,
+      "sha256": "71c066b8d8501846de20f56494dea647300a28c9f98322511956675e7a6d4727",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/A4_Quantity_Reconciliation.md",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A4 reconciliation / Teammate B quantity handover / manifest",
+      "size_bytes": 1930,
+      "sha256": "73d2b4313aaa15a832999005b0391f14a595c962fa5e79a42695986717055534",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/A4_Scheduler_Compatibility_Matrix.csv",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Superseded by A5 matrix and A5/A6 gate status",
+      "size_bytes": 10132,
+      "sha256": "e04147c6694630eff05ddb4502f353c802dd4eefe4ca77ef28b5ca8f1daa84ed",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/A4_Teammate_B_Quantity_Handover.csv",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A4 reconciliation / Teammate B quantity handover / manifest",
+      "size_bytes": 32094,
+      "sha256": "921cbc714b38aa4232b8c8f705b27ee7cae42bebdd31dbb7e803e2f78c693e21",
+      "in_transfer_package": true
+    },
+    {
+      "path": "08_A4_Engineering_Handover/tests/test_a4_handover.py",
+      "stage": "08_A4_Engineering_Handover",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A4 engineering handover",
+      "size_bytes": 6497,
+      "sha256": "81837db095b9b0f33e9aa7915c8068a1b5391fbcc67943155331f5408e3b12be",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/A5_Activity_Mapping_Requirements.md",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 11907,
+      "sha256": "76345ad453fece8b769efaac167396f0cc4d14ba25268e5bf06f70a0c3d4da24",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/A5_Integration_Readiness_Report.md",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 11723,
+      "sha256": "d809c14e6799c0faa2015b0b38eed25b13c61ddc68a3b743d67765234190d55f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/A5_Missing_Engineering_Inputs.csv",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A5 contract matrix / missing inputs (adapter input)",
+      "size_bytes": 6656,
+      "sha256": "4c197bb441f226c77ee81803db498f1b60325e95d931ff708b46e69481462d6f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/A5_Repository_Provenance.json",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 12555,
+      "sha256": "dbc9b6aa827d48890fc0a8d84a5aafb9a9f202dfe50e6049f8bf861839cf406b",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/A5_Scheduler_Contract_Compatibility.csv",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A5 contract matrix / missing inputs (adapter input)",
+      "size_bytes": 15010,
+      "sha256": "2ef4ffcb54db9361c5b928cc6efa73af171a646debba8200d7d3ed875d329598",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/evidence/A5_construction_probe_summary.json",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 5643,
+      "sha256": "617b38de75bbf7b267de9ba7454babdd8b0a3edaa8bdbf2415903553f5dad295",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/evidence/A5_contract_probes.json",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 7400,
+      "sha256": "0169be9c72fdb48e36b9eff42ed1d1bd556b4e1d234accff8848ce4473c34a52",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/evidence/estimation_gate_V1.log",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 340,
+      "sha256": "5c0ae1ecd7cbe2fb04375f830151ecb415dc693196ec9f403f525267dc68ecc9",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/evidence/test_stage5_4b_integration_unittest.log",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 938,
+      "sha256": "4a344e5ec503f590a30daeecf648f6d0b310cbd4cb3e3db04ff34acee4f25447",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/evidence/test_stage5_4b_unittest.log",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A5 report / provenance / probe evidence",
+      "size_bytes": 132,
+      "sha256": "36a4720843d35318643e59f8185cfa2a6cc7a035f64b062f565be7684f9d0485",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/scripts/a5_build.py",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A5 probes (need an isolated scheduler snapshot)",
+      "size_bytes": 30209,
+      "sha256": "c8a7fdc94e64b416d9ef994127fbd51a12e3ff1875a9e8afbdf0e28ea2628043",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/scripts/a5_construction_probe.py",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A5 probes (need an isolated scheduler snapshot)",
+      "size_bytes": 4084,
+      "sha256": "fd90d2ab33619b3a4e4e189c19efc93992ea8b75c52f28eb707035cb4984aef7",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/scripts/a5_contract_probes.py",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A5 probes (need an isolated scheduler snapshot)",
+      "size_bytes": 8600,
+      "sha256": "e72cdcae305bd0923cbb9cf524418355e27515182ff7306be11d83d2b09cf4d1",
+      "in_transfer_package": true
+    },
+    {
+      "path": "09_A5_Scheduler_Contract_Compatibility/scripts/a5_eol_align.py",
+      "stage": "09_A5_Scheduler_Contract_Compatibility",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A5 probes (need an isolated scheduler snapshot)",
+      "size_bytes": 1257,
+      "sha256": "af4abd47bba2a0d778a18d41151f42ac5e90cfa20a168ccf8f9ccedac11fe419",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Adapter_Specification.md",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 9387,
+      "sha256": "fd87d02d5c05ebb8d32a9892c669890722efa611af4cce9d0ec0d426a3bbf33f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Candidate_Integration_Payload.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 1048822,
+      "sha256": "b75b6ad155ad762e0ffc6eacdb6748f1413ddb43efeb3f4549cdb0b45b437a19",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Cross_Version_Identity_Register.csv",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 229837,
+      "sha256": "4137eae4d4868ca5377280137987633f80d50b79184d4ada53cff0b6f24524c2",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Engineering_Input_Template.csv",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 938984,
+      "sha256": "7c0f859672001837117063fd7501fcfc9122677e20184081e15a385cda83a5cd",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Input_Manifest.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 21482,
+      "sha256": "12c2a44afeb0663e18b37c26236822d9f2ff1c8cd14018703935df47dc73f773",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Repository_Reproducibility_Report.md",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 3695,
+      "sha256": "b42ee591fecea4a900da5183032d1c3a2b8918a8a4be2db77d196091edbc3280",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Revit_Provenance_Report.md",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 3933,
+      "sha256": "5ee03a60b0000db44a4ca002c109c40f716c85dcb8c2037cf728bd9032eaf727",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Unsupported_Field_Sidecar.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 207030,
+      "sha256": "2479b8df69db6af7269944b530f6dfb31db82c58ba883b8d77d3e419b8614006",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Validation_Report.md",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 6310,
+      "sha256": "6e1d033ddf08715e47d3c9172684796aeee06bc8b54a0b67aadec8848b5589e6",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/A6_Work_Package_Crosswalk.csv",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter deliverable",
+      "size_bytes": 393586,
+      "sha256": "ef0946a95f3796c9c14dca255ad22cebe8ed4dc6a6ba13053567dfb9fbfbe4a5",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/adapter/a6_adapter.py",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter source / automated tests",
+      "size_bytes": 35510,
+      "sha256": "1b4d6a2292efd48590549630eee9c4fb47a335c73a9a1b9a58d4819bd05b3b21",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/adapter/a6_build.py",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter source / automated tests",
+      "size_bytes": 7125,
+      "sha256": "6ae4da7955f129ab3f7bc319d86574d274c383cc4c532fea134f46469f0b0d2b",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/adapter/a6_repo_eol_audit.py",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter source / automated tests",
+      "size_bytes": 3556,
+      "sha256": "f9ada8b21de69764428b0230f5c642ad17d14a28b74fbffa958716824169f67d",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/adapter/a6_revit_provenance.py",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter source / automated tests",
+      "size_bytes": 4550,
+      "sha256": "4713229dc7863b5650040fd04a0b1cd8c4489b9981c9ff0bfde5db1edb57feb9",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/evidence/A6_repository_eol_audit.csv",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 26032,
+      "sha256": "82b686f8715ef0bb37ea4e67782c6b3e82eaab5188c9c41007eea0ad5f7cf01d",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/evidence/A6_repository_eol_audit.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 40100,
+      "sha256": "442535c0a8e2495959fbf31f19f76b3b523fc18fadf2f0597663bad746b1a6e8",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/evidence/A6_revit_provenance_evidence.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 12817,
+      "sha256": "04053784f734fdb73810327d53833bc42c8eaba9b21502900e06d1891bc23c8f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/evidence/A6_test_run.log",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A6 report / evidence",
+      "size_bytes": 4604,
+      "sha256": "ce99fce801963a89ba98d24c0cf309fb4e46c1f10b0ae5aee9d61e228660fff6",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/evidence/rvt_preserved/PMI_Frame_V4_Beams.0003.rvt",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "FROZEN_RESEARCH_REFERENCE",
+      "role": "A6 preserved copy of frozen V4 RVT",
+      "size_bytes": 8187904,
+      "sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+      "in_transfer_package": false
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V1/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 3779918,
+      "sha256": "a095e537f8fee518e08211c2161b7dafd3f751e3b820a4d619253a0875a63811",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V1/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 1651238,
+      "sha256": "8c4d82caedc34362b81cf773db2274035b0a7934a2bab21d7d2626512e980a7b",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V2_Columns/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 3779918,
+      "sha256": "0fefbb0ce2e36ef5714fd82f7c2156715fdffb10fdc13427ee507dce6311c367",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V2_Columns/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 1677036,
+      "sha256": "c6f7f2ec6ec9a1293e2ccb5668d44c4653b0617efa694be7e4a590765becb882",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V3_Slab/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 3779918,
+      "sha256": "dbd6adb13571c54ce7dfd0e283b413e90b7a3be8cb2ac9044c34fdbd00c35f0f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V3_Slab/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 1666567,
+      "sha256": "b221dfbb9df0ccf2c972d8432186d6d60f29bb3cacc4a19093e054f0ae78977d",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V4_Beams/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 3779918,
+      "sha256": "294781782c2700ad31690be912d75ee9413b60d9b8eeab04e0c8b7d94517f582",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run1/V4_Beams/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Independent A5 scheduler run (determinism test input)",
+      "size_bytes": 1669750,
+      "sha256": "11e0d9b7540c5d868920e6e4388ea37f1c9eba32840bb2c37903fcf3aac92922",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V1/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 3779918,
+      "sha256": "a095e537f8fee518e08211c2161b7dafd3f751e3b820a4d619253a0875a63811",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V1/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 1651238,
+      "sha256": "8c4d82caedc34362b81cf773db2274035b0a7934a2bab21d7d2626512e980a7b",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V2_Columns/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 3779918,
+      "sha256": "0fefbb0ce2e36ef5714fd82f7c2156715fdffb10fdc13427ee507dce6311c367",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V2_Columns/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 1677036,
+      "sha256": "c6f7f2ec6ec9a1293e2ccb5668d44c4653b0617efa694be7e4a590765becb882",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V3_Slab/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 3779918,
+      "sha256": "dbd6adb13571c54ce7dfd0e283b413e90b7a3be8cb2ac9044c34fdbd00c35f0f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V3_Slab/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 1666567,
+      "sha256": "b221dfbb9df0ccf2c972d8432186d6d60f29bb3cacc4a19093e054f0ae78977d",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V4_Beams/construction.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 3779918,
+      "sha256": "294781782c2700ad31690be912d75ee9413b60d9b8eeab04e0c8b7d94517f582",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/inputs/scheduler_construction_run2/V4_Beams/import.json",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "Scheduler Stage 5.2A outputs captured in A5 (adapter input)",
+      "size_bytes": 1669750,
+      "sha256": "11e0d9b7540c5d868920e6e4388ea37f1c9eba32840bb2c37903fcf3aac92922",
+      "in_transfer_package": true
+    },
+    {
+      "path": "10_A6_Integration_Adapter_Design/tests/test_a6_adapter.py",
+      "stage": "10_A6_Integration_Adapter_Design",
+      "classification": "REQUIRED_FOR_INTEGRATION",
+      "role": "A6 adapter source / automated tests",
+      "size_bytes": 18174,
+      "sha256": "fbb613753ecaae64142dbeae6c7ca12c03f2002d5d13189a8f27aee7d641b7cb",
+      "in_transfer_package": true
+    },
+    {
+      "path": "README.md",
+      "stage": "README.md",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "Original folder README (lists workbooks/PDFs that do not exist)",
+      "size_bytes": 986,
+      "sha256": "e6acec6e0a2cacd7f749508429c83b561be00d7fee2ed293645494694ea40aa3",
+      "in_transfer_package": true
+    },
+    {
+      "path": "scripts/build_v1.py",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "NotImplementedError stub (never used)",
+      "size_bytes": 560,
+      "sha256": "55b5242852ce600301768dbd3587c1ec5e21781d957b7dc48f7cbc63b4000aec",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/build_workbooks.py",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "NotImplementedError stub (never used)",
+      "size_bytes": 563,
+      "sha256": "bad5f2e5c9c17d82fa8bc7654d8b9418b51db90a4d6a16059fe19379a9115e91",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/check_model.py",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "NotImplementedError stub (never used)",
+      "size_bytes": 559,
+      "sha256": "89b4e03f31c0e6ad91e629e80cfb6c99fc406b22a56baafd9683c01fa9b9c463",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/export_ifc.py",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "NotImplementedError stub (never used)",
+      "size_bytes": 540,
+      "sha256": "ddfcf353b6543c679347b537226994206cc26052ee66913da2cb63cd30a5f0fa",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/logs/revit_build_all.log",
+      "stage": "scripts",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A1 build/validation log",
+      "size_bytes": 5797,
+      "sha256": "1a2a86e76c92981c79dc6ebbc0ac7491e9211e1097d0638c37421984aa214da5",
+      "in_transfer_package": true
+    },
+    {
+      "path": "scripts/logs/validate_ifc.log",
+      "stage": "scripts",
+      "classification": "SUPPORTING_EVIDENCE",
+      "role": "A1 build/validation log",
+      "size_bytes": 3888,
+      "sha256": "d8eff6c98e29ba50838dc5fecd32258bbad5d59fecd407f09bc44c75dcf8891e",
+      "in_transfer_package": true
+    },
+    {
+      "path": "scripts/make_revision.py",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "NotImplementedError stub (never used)",
+      "size_bytes": 597,
+      "sha256": "6623228b581a245d821f94e784099d27d7501f94c6ad94987bea176c2ff1c6d0",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/revit_addin/bin/PmiBuild.dll",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Compiled add-in binary (regenerable with build_addin.ps1)",
+      "size_bytes": 16896,
+      "sha256": "f0486ffa42d5cfd34dda54a4334d4eb3cde9eceb1caf93f863eb2bd455aa15ac",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/revit_addin/bin/PmiBuildCore.dll",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Compiled add-in binary (regenerable with build_addin.ps1)",
+      "size_bytes": 18432,
+      "sha256": "930dac87545983d64c93100797c3cf58f651e4b30d09f39915ee7fabdfd9971c",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/revit_addin/bin/PmiBuildLoader.dll",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Compiled add-in binary (regenerable with build_addin.ps1)",
+      "size_bytes": 3072,
+      "sha256": "ab83c1a69b973c808292693725df4b4669ee1d9ed1200797488b3310def6b5f1",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/revit_addin/build_addin.ps1",
+      "stage": "scripts",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A1 Revit add-in that built V1-V4 ('PMI Build Frame V1-V4')",
+      "size_bytes": 3647,
+      "sha256": "a11ca9fbfda7178942c9df5c87d826f00e4a6825f4e44cdb25e0f9d55e286eca",
+      "in_transfer_package": true
+    },
+    {
+      "path": "scripts/revit_addin/Loader.cs",
+      "stage": "scripts",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A1 Revit add-in that built V1-V4 ('PMI Build Frame V1-V4')",
+      "size_bytes": 859,
+      "sha256": "94914ef957c0df78fdc0c3eeeffd8bab0ba3eae11415a5e3b07429b1afbb520f",
+      "in_transfer_package": true
+    },
+    {
+      "path": "scripts/revit_addin/PmiBuild.cs",
+      "stage": "scripts",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A1 Revit add-in that built V1-V4 ('PMI Build Frame V1-V4')",
+      "size_bytes": 18075,
+      "sha256": "80bea65e3db21192d14eecd2c27d39ae69c4871ffb9a20c5994950cb5733838b",
+      "in_transfer_package": true
+    },
+    {
+      "path": "scripts/revit_build_all.py",
+      "stage": "scripts",
+      "classification": "HISTORICAL_OR_REDUNDANT",
+      "role": "Superseded Dynamo build route (models were built by the C# add-in)",
+      "size_bytes": 12042,
+      "sha256": "c4a3bb45a97c407ce26535cabc692726208dd997c72440f9968e3da332a41025",
+      "in_transfer_package": false
+    },
+    {
+      "path": "scripts/validate_ifc.py",
+      "stage": "scripts",
+      "classification": "REPRODUCTION_CODE",
+      "role": "A1 IFC validation",
+      "size_bytes": 10761,
+      "sha256": "dd374316d4affea7e170b8e4b38fe824b6ab9e03c65a0eb3f3b2baebd7cb19e2",
+      "in_transfer_package": true
+    }
+  ],
+  "frozen_research_reference": {
+    "path": "11_A6_1_Final_Handover/frozen_research_reference/V4_Beams_original_rvt/PMI_Frame_V4_Beams.0003.rvt",
+    "sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+    "equals_a3_frozen_v4_rvt": true,
+    "read_only": true
+  },
+  "transfer_package": {
+    "path": "11_A6_1_Final_Handover/transfer_package/PMI_Architectural_Validation",
+    "files": 97,
+    "bytes": 50289792,
+    "excluded": "Revit models and backups, IFC2X3 companions, stubs, compiled binaries, caches, A6 preserved RVT copy, virtual environments, scratch files"
+  },
+  "handover_documents": {
+    "README.md": "e3d0d8286991e331671b8bd534d501b3adf01b5beed3efaff605a35791d0f7a0",
+    "Reproduction_Instructions.md": "236c5e859389bfaf484e48216499ff3425d474dc55474ea8852e83a120615f7e",
+    "Proposed_Repository_Integration.md": "680c2426b09cc0cbe27218f687d309f946a284e094bdf61a1f1732578d709d63",
+    "Final_Architectural_Readiness_Report.md": "e933fa25fea1440bc6f88a69c633f513e14dabda4496a86867a6261c79d52377",
+    "Canonical_IFC_Input_Register.csv": "da46a982e8c12af31d163d7bd106a713e69b026cf2d04b502750a5be0209ea5f",
+    "Engineering_Requirements_Summary.csv": "fa79627e798ce6dc9f7c34f32f5b8d2c3fc3707d63177300408811975cb12289",
+    "Outstanding_Decisions_Register.csv": "7061d3d69c519b9df195744601830638423b1fa4bb523ccbc8fcfacabdfa33cd"
+  },
+  "notes": [
+    "Original files were not deleted or modified; the transfer package is a copy.",
+    "Original manifests (A3, A5, A6, scheduler import.json) contain absolute local Windows paths; they are copied unchanged.",
+    "Original folder README lists 03_Reference_Quantities workbooks and 04_Documentation PDFs that do not exist."
+  ]
+}

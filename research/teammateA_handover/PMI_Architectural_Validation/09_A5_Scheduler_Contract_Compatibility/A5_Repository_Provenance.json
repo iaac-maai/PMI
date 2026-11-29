@@ -1,0 +1,245 @@
+{
+  "stage": "PMI Teammate A - A5 scheduler contract compatibility verification",
+  "generated_utc": "2026-11-26T09:20:02+00:00",
+  "repository": {
+    "remote": "https://github.com/iaac-maai/PMI.git",
+    "local_clone": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI ai",
+    "ref": "refs/remotes/origin/main",
+    "ref_last_updated": "2026-11-26T09:43:48+01:00 (fetch: fast-forward, from local reflog)",
+    "pinned_commit": "d05e284b2bcdb61dd0dd455c0925d20fe1288504",
+    "tree": "caca473269e43838bbdf091ee0ee3f8f8f0fa718",
+    "author": "Chloe Hraibeh",
+    "committed": "2026-11-22T15:11:37+01:00",
+    "subject": "verified 5.4c independent validation results and reports",
+    "pin_source": "Selected by A5: the A5 brief left [INSERT COMMIT HASH] unfilled; d05e284 is origin/main as fetched in this clone and contains research/implementation/stage5_4b/. Confirm or replace before relying on this report.",
+    "a4_reported_location": "C:\\Users\\Chloe\\PMI\\PMI (not present on this machine); same repository content is available via origin/main",
+    "stage5_4b_lineage": [
+      {
+        "commit": "cf8f4581e65e027cd843ed42c81384a5d60224ef",
+        "committed": "2026-11-20T15:46:33+01:00",
+        "subject": "complete Stage 5.4B CP-SAT construction optimizer with validated resource constraints, corrected benchmarks and input provenance"
+      },
+      {
+        "commit": "d72eda3a7da47ef3f7bdf7498e4c7cef2e9aaa75",
+        "committed": "2026-11-20T15:59:13+01:00",
+        "subject": "Independently verify all 84 mandatory Stage 5.4B scheduling criteria and record final integration condition"
+      },
+      {
+        "commit": "e14057e06149f60b66e2c44b2a3b84fba98d045b",
+        "committed": "2026-11-20T16:22:10+01:00",
+        "subject": "integrate PMI IFC-to-schedule application pipeline and resolve split-pour reporting condition"
+      },
+      {
+        "commit": "ee9676ad122fe8d8dc53efde41cbcb45baf9128f",
+        "committed": "2026-11-20T16:34:23+01:00",
+        "subject": "discrepancy register and final verification report for stage 5.4b independent validation"
+      },
+      {
+        "commit": "1342ca6f0c8c24fd87e6038bb90240b1de375bdc",
+        "committed": "2026-11-22T13:20:33+01:00",
+        "subject": "Complete controlled R0 IFC4D export and authenticate accepted schedules"
+      },
+      {
+        "commit": "d05e284b2bcdb61dd0dd455c0925d20fe1288504",
+        "committed": "2026-11-22T15:11:37+01:00",
+        "subject": "verified 5.4c independent validation results and reports"
+      }
+    ],
+    "commits_on_origin_main_not_in_local_main": 28
+  },
+  "access_method": {
+    "read": "git archive <commit> | tar -x into a session scratch directory (no checkout, no branch change, no write to the clone's working tree or refs)",
+    "scheduler_modified": false,
+    "frozen_fixtures_modified_in_repository": false,
+    "scratch_only_adjustments": [
+      "Line endings of 17 frozen files were aligned in the scratch copy to their recorded SHA-256 (content unchanged): see reproducibility_findings.",
+      "Directory junctions .venv and .venv-planning inside the scratch copy pointed to the IfcOpenShell interpreter and a scratch OR-Tools interpreter."
+    ]
+  },
+  "runtimes": {
+    "ifc": {
+      "python": "3.12.4 (Anaconda)",
+      "ifcopenshell": "0.9.0.post1",
+      "matches_scheduler_evidence": true
+    },
+    "planning": {
+      "python": "3.12.14 (uv-managed CPython, scratch venv)",
+      "ortools": "9.15.6755",
+      "matches_scheduler_evidence": true
+    },
+    "note": "OR-Tools 9.15.6755 under the Anaconda 3.12.4 interpreter crashed with a Windows access violation inside CpSolver.solve; the clean CPython interpreter did not. Environment issue, not a scheduler defect."
+  },
+  "contract_files": [
+    {
+      "path": "pmi_core/optimization/preparation.py",
+      "git_blob": "cc07704dd4272be630798e914c413c155fa4afe7",
+      "sha256_git_object_bytes": "c7297b76d8cecb72e786858320228923b1a2fcd5835e91d9325e3b7f887cfe1f"
+    },
+    {
+      "path": "pmi_core/optimization/input_states.py",
+      "git_blob": "e209362e8e2d42215f78a4578afd51028db28135",
+      "sha256_git_object_bytes": "5a4e7fc2772bd3d61348ed987024966faebd5ac7438710c4d3d53fee5ff3c697"
+    },
+    {
+      "path": "pmi_core/optimization/registry.py",
+      "git_blob": "34e7f2c597688ced0705b77ecfe9cca2649ee679",
+      "sha256_git_object_bytes": "a79ecdc4e73a1671263c12cee2e2c6fbe1317825a193083832c08621573808ac"
+    },
+    {
+      "path": "pmi_core/optimization/engine.py",
+      "git_blob": "58ab1127954bec5571f07b4bf141be0c49cf834b",
+      "sha256_git_object_bytes": "7c13755e28a61e889b6aa93526975de3a82dc18a239a6e35a6dec299db819e59"
+    },
+    {
+      "path": "pmi_core/optimization/results.py",
+      "git_blob": "ecb90afac28a81aa1b651b7fc057309e94d3b935",
+      "sha256_git_object_bytes": "3062bc9c0c4d720d498df81f79db14d4af64b9299379d6f70b544a4540541208"
+    },
+    {
+      "path": "pmi_core/schedule_result.py",
+      "git_blob": "937e9170cb14ce1cb215ec460d932836a76ef3f0",
+      "sha256_git_object_bytes": "b295479d1fd3de4fbbaff2323186ae4250d29ceded50e7a39e337855e53d7fb3"
+    },
+    {
+      "path": "pmi_core/construction/engine.py",
+      "git_blob": "aece48d9a3282262e8cc4d27869d27429a47c780",
+      "sha256_git_object_bytes": "3ddb2dd8f02afa281757c8c018e9d6527abb9d8a8599067cad53195f57e98b4a"
+    },
+    {
+      "path": "pmi_core/construction/dependencies.py",
+      "git_blob": "285d00c0406c07b2dbffa8c32b140882b1c4d0c5",
+      "sha256_git_object_bytes": "3122c6e58741a1e0e8ff00620088c658646a2cd7d8e4f97d43a5a4fd6736f857"
+    },
+    {
+      "path": "pmi_core/estimation/engine.py",
+      "git_blob": "d57ba2de236168934e0c5fff2a01a6d7da6d578f",
+      "sha256_git_object_bytes": "ad18158c85732b7a1a3841c308dd9ca9b1d59a0c93ed11b68d6489bf3364b1d5"
+    },
+    {
+      "path": "pmi_core/application.py",
+      "git_blob": "ef9f7a6d62854dfc55fa00cd56599ecc9360f0c4",
+      "sha256_git_object_bytes": "be6a9471b0482d7b5a507d23268c74c7b5b08195131e18b6e5970233c41bf512"
+    },
+    {
+      "path": "pmi_core/adapters/ifc.py",
+      "git_blob": "022b2b4ba8ead8b6ea841018a0f4eb0d45f99fd4",
+      "sha256_git_object_bytes": "933308bbbf6403070fdc227678df9493b13a7f0fc9fd1a97cea916f6593f016b"
+    },
+    {
+      "path": "pmi_core/scheduling/fixture.py",
+      "git_blob": "b100fd1b890ec980d44ed0aea35a4ddc45f5b68e",
+      "sha256_git_object_bytes": "ed27151619e86accb3b123fc4357fbf2f0a9da3b4b0801432e7d77959600f61a"
+    },
+    {
+      "path": "research/implementation/stage5_4b/controlled_metadata.py",
+      "git_blob": "088013ea3904c92be2729d334ba4d59cd199a4e1",
+      "sha256_git_object_bytes": "5dc969b181eae5e7ab32db467a2657ec42e10001db1a2a8137ceae507682cb1e"
+    },
+    {
+      "path": "research/implementation/stage5_4b/implementation_report.md",
+      "git_blob": "e9e7f60dcb2074ec417dab945d2ee5d3e971bf16",
+      "sha256_git_object_bytes": "435727b0c025a4fb7ed0647453e9b039f088a0ff28080ffb1a6537becb50bab1"
+    },
+    {
+      "path": "research/implementation/stage5_4b/acceptance_matrix.csv",
+      "git_blob": "032bbc645b2f1bd58fe553c2a290e09e3288d7d1",
+      "sha256_git_object_bytes": "53ae3a24a156de365e825748ad446cc6970a8f8aaade10a8b5675530fb9ed8ed"
+    },
+    {
+      "path": "research/implementation/stage5_4b_integration/integration_contract.json",
+      "git_blob": "61fb9be9f75b951575e51e8ba5029da540dd04f0",
+      "sha256_git_object_bytes": "20f12c4119d2678d7e83277e44e1893c210f00d9454a495ceb8186ab04fd1427"
+    },
+    {
+      "path": "research/implementation/stage5_4b_integration/implementation_report.md",
+      "git_blob": "f61ad80e6524ac8e3161d5100b4a5fea21bca89e",
+      "sha256_git_object_bytes": "3de6b335c419caf900cc0573318307d3b5dd1f26fe4d1b2a5ad50d39c919aa65"
+    },
+    {
+      "path": "research/implementation/stage5_4b_integration/resource_handover/resource_contract_fields.csv",
+      "git_blob": "701ca1a84f95d87bd00cb6eb0335ac63b60d4b05",
+      "sha256_git_object_bytes": "3494f0cdc5575a6dbd81ab9e56685398f0809dc74fac03d39ce2192fcd2a3183"
+    },
+    {
+      "path": "research/implementation/stage5_4b_integration/resource_handover/required_user_inputs_mapping.csv",
+      "git_blob": "b3424c5c8f85e0a458a19ed783329f14c79755f3",
+      "sha256_git_object_bytes": "53208543a734d23554e3b66f2c3a97edcc218b3084ddcd8c9e575d4a0eef4626"
+    },
+    {
+      "path": "research/implementation/stage5_4b_integration/resource_handover/csv_handover_structure.csv",
+      "git_blob": "6292add440a14d20c0c2bfb2c352bc57263a9ea5",
+      "sha256_git_object_bytes": "9d607fc32a0e2d9475152782703a2fd349ea99b73482e5d95e207a583b5532ae"
+    },
+    {
+      "path": "research/construction_knowledge/stage5_2_preparation/required_user_inputs.csv",
+      "git_blob": "789909130d43d05fd1e5e077f293ee775fc2adc9",
+      "sha256_git_object_bytes": "9ec46300de589ce9fba1875346696649ede53b03cb0e5204865eaed5133bea52"
+    }
+  ],
+  "a3_inputs": {
+    "handover": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\07_A3_Work_Package_Mapping\\A3_Scheduling_Handover.json",
+      "sha256": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433"
+    },
+    "a4_matrix": {
+      "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\08_A4_Engineering_Handover\\A4_Scheduler_Compatibility_Matrix.csv",
+      "sha256": "e04147c6694630eff05ddb4502f353c802dd4eefe4ca77ef28b5ca8f1daa84ed"
+    },
+    "ifc_sha256": {
+      "V1": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+      "V2_Columns": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+      "V3_Slab": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+      "V4_Beams": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa"
+    },
+    "ifc_unchanged_after_probes": true
+  },
+  "tests": {
+    "stage5_4b_unit": {
+      "command": "python -B -m unittest research.implementation.stage5_4b.test_engine research.implementation.stage5_4b.test_advanced research.implementation.stage5_4b.test_review research.implementation.stage5_4b.test_closure",
+      "result": "27 tests OK (after line-ending alignment)",
+      "log": "evidence/test_stage5_4b_unittest.log",
+      "raw_first_run": "Before alignment: 16 failures (deliverable_manifest hashes) and 4 errors (Stage 5.3A fixture hash)"
+    },
+    "stage5_4b_integration": {
+      "command": "python -B -m unittest research.implementation.stage5_4b_integration.test_integration",
+      "result": "5 tests OK, including end-to-end R0 IFC->CP-SAT",
+      "log": "evidence/test_stage5_4b_integration_unittest.log"
+    },
+    "contract_probes": {
+      "script": "scripts/a5_contract_probes.py",
+      "output": "evidence/A5_contract_probes.json",
+      "count": 16,
+      "as_expected": 16
+    },
+    "construction_probe": {
+      "script": "scripts/a5_construction_probe.py",
+      "output": "evidence/A5_construction_probe_summary.json",
+      "versions": [
+        "V1",
+        "V2_Columns",
+        "V3_Slab",
+        "V4_Beams"
+      ]
+    },
+    "estimation_gate": {
+      "log": "evidence/estimation_gate_V1.log",
+      "result": "exit 2: Fixture scope only. Real-project estimation and release are disabled."
+    }
+  },
+  "reproducibility_findings": [
+    "No .gitattributes; frozen manifests record SHA-256 of working-tree bytes. deliverable_manifest.json: 50 files hashed as CRLF, 16 as LF; C01 correction_manifest: 6/6 CRLF; Stage 5.3A fixture_inputs.json: LF. Content matches 67/67 after per-file line-ending normalisation, but no single core.autocrlf setting reproduces every recorded hash from a fresh clone."
+  ],
+  "matrix_counts": {
+    "DIRECTLY_COMPATIBLE": 1,
+    "COMPATIBLE_AFTER_DETERMINISTIC_TRANSFORMATION": 7,
+    "REQUIRES_TEAMMATE_B_ENGINEERING_INPUT": 3,
+    "REQUIRES_ENGINEERING_APPROVAL": 2,
+    "UNSUPPORTED": 13
+  },
+  "deliverables": {
+    "A5_Scheduler_Contract_Compatibility.csv": "2ef4ffcb54db9361c5b928cc6efa73af171a646debba8200d7d3ed875d329598",
+    "A5_Missing_Engineering_Inputs.csv": "4c197bb441f226c77ee81803db498f1b60325e95d931ff708b46e69481462d6f",
+    "A5_Activity_Mapping_Requirements.md": "76345ad453fece8b769efaac167396f0cc4d14ba25268e5bf06f70a0c3d4da24",
+    "A5_Integration_Readiness_Report.md": "d809c14e6799c0faa2015b0b38eed25b13c61ddc68a3b743d67765234190d55f"
+  }
+}

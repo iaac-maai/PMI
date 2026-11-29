@@ -1,0 +1,116 @@
+{
+  "stage": "PMI Teammate A - A3 IFC-to-construction work package mapping",
+  "generated_utc": "2026-11-20T15:35:15.511386+00:00",
+  "tool": "a3_mapping.py",
+  "python": "3.12.4",
+  "ifcopenshell": "0.9.0.post1",
+  "read_only_inputs": true,
+  "inputs_unchanged_after_run": true,
+  "ifc_hashes_match_a2_manifest": {
+    "V1": true,
+    "V2_Columns": true,
+    "V3_Slab": true,
+    "V4_Beams": true
+  },
+  "inputs": {
+    "ifc": {
+      "V1": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\01_Baseline_V1\\PMI_Frame_V1_IFC4.ifc",
+        "size_bytes": 387163,
+        "sha256": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881"
+      },
+      "V2_Columns": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V2_Columns\\PMI_Frame_V2_Columns_IFC4.ifc",
+        "size_bytes": 390765,
+        "sha256": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027"
+      },
+      "V3_Slab": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V3_Slab\\PMI_Frame_V3_Slab_IFC4.ifc",
+        "size_bytes": 390371,
+        "sha256": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1"
+      },
+      "V4_Beams": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams_IFC4.ifc",
+        "size_bytes": 381801,
+        "sha256": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa"
+      }
+    },
+    "rvt": {
+      "V1": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\01_Baseline_V1\\PMI_Frame_V1.rvt",
+        "size_bytes": 8187904,
+        "sha256": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8"
+      },
+      "V2_Columns": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V2_Columns\\PMI_Frame_V2_Columns.rvt",
+        "size_bytes": 8192000,
+        "sha256": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834"
+      },
+      "V3_Slab": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V3_Slab\\PMI_Frame_V3_Slab.rvt",
+        "size_bytes": 8183808,
+        "sha256": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c"
+      },
+      "V4_Beams": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt",
+        "size_bytes": 8187904,
+        "sha256": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378"
+      }
+    },
+    "a2": {
+      "A2_IFC_Element_Inventory.csv": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_IFC_Element_Inventory.csv",
+        "sha256": "498a04b77e23df56c4a16c80aabc93732b786c48650e3fbef10c6810d8d1793e"
+      },
+      "A2_GlobalId_Comparison.csv": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_GlobalId_Comparison.csv",
+        "sha256": "61e38c5f1245d6802c586667d0abd33c035124fcd1519ba752065b57cf51d022"
+      },
+      "A2_Element_Change_Register.csv": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_Element_Change_Register.csv",
+        "sha256": "d060b9e5d7c0809143ad4bcfa71149f2deb09a909001d1a2fade53afc5453e96"
+      },
+      "A2_Quantity_Delta_Report.csv": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_Quantity_Delta_Report.csv",
+        "sha256": "b892ded54a5d7585fd2947c461927477b2f1e1a1df6342bdd3be545cc4f38f5d"
+      },
+      "A2_Material_Audit.csv": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_Material_Audit.csv",
+        "sha256": "bbc01f5829dd62ef93a69f41e2b184257ef438661379409b201753d39a2f263e"
+      },
+      "A2_IFC_Revision_Validation.md": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_IFC_Revision_Validation.md",
+        "sha256": "ccff5a24d8b40ac383c5c558ffd45aa9451c214de84f54565c55d8ad9c6a6b22"
+      },
+      "A2_Input_Manifest.json": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\06_A2_IFC_Revision_Audit\\reports\\A2_Input_Manifest.json",
+        "sha256": "8e080cb1b0742a23f32da2f34a9babdc4adc158fba4fdf81b51b16600b5ac0ba"
+      }
+    },
+    "taxonomy": {
+      "default_config.yaml": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\DATA SETS\\pmi_synth\\pmi_synth\\default_config.yaml",
+        "sha256": "e6bc40991608bfab63fdacd1f95767ab63be70f3397e146e0b257a11df01d597"
+      },
+      "gnn_synthetic_generator_spec.md": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\DATA SETS\\pmi_synth\\gnn_synthetic_generator_spec.md",
+        "sha256": "486bef55907a81653a68882f0e358aa2711e9bc9be5e1800431b71556f615660"
+      }
+    }
+  },
+  "outputs": {
+    "A3_Element_Spatial_Register.csv": "aacd4dcfd0954e91bb990b75e570d9c04563d4f46f6b6ef00c337e941ae7d962",
+    "A3_Element_to_Work_Package_Map.csv": "22db3e5240538fae5ab7e6a769ba976d6244c66924c73cb8d282b0f3176b3308",
+    "A3_Mapping_Validation.md": "ce940da8241836690b9421b43b3dbeb2a9bf59838731cd3342b59f5a2139d015",
+    "A3_Revision_Impact_Register.csv": "8b4fb32b6b5b2fc829755262bafd50cebe0fab46abdaef0a59d4761261f3f4d0",
+    "A3_Scheduling_Handover.json": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433",
+    "A3_Work_Package_Register.csv": "fabc9680ded8c252bffc366b573087f63088ed6772e2debe09a265ccb8886d1e"
+  },
+  "tolerances": {
+    "grid_axis_m": 0.005,
+    "element_volume_m3": 1e-06,
+    "a2_class_total_m3": 0.0005
+  },
+  "checks_passed": 50,
+  "checks_total": 50
+}

@@ -1,0 +1,37 @@
+test_123_elements_per_version_in_crosswalk_and_register (test_a6_adapter.T1_Coverage.test_123_elements_per_version_in_crosswalk_and_register) ... ok
+test_every_element_maps_to_exactly_one_scheduler_package_and_its_activities (test_a6_adapter.T1_Coverage.test_every_element_maps_to_exactly_one_scheduler_package_and_its_activities) ... ok
+test_architectural_grouping_kept_distinct_from_scheduler_grouping (test_a6_adapter.T2_PackageIdentity.test_architectural_grouping_kept_distinct_from_scheduler_grouping) ... ok
+test_fingerprints_recompute_from_global_ids (test_a6_adapter.T2_PackageIdentity.test_fingerprints_recompute_from_global_ids) ... ok
+test_nine_packages_preserved_everywhere (test_a6_adapter.T2_PackageIdentity.test_nine_packages_preserved_everywhere) ... ok
+test_source_hash_is_direct_and_matches_frozen_ifc (test_a6_adapter.T2_PackageIdentity.test_source_hash_is_direct_and_matches_frozen_ifc) ... ok
+test_transformer_set_equals_a5_transformable_fields (test_a6_adapter.T2_PackageIdentity.test_transformer_set_equals_a5_transformable_fields) ... ok
+test_deltas_match_a3_revision_register (test_a6_adapter.T3_Quantities.test_deltas_match_a3_revision_register) ... ok
+test_element_volumes_reconcile_with_scheduler_import (test_a6_adapter.T3_Quantities.test_element_volumes_reconcile_with_scheduler_import) ... ok
+test_no_quantity_is_invented (test_a6_adapter.T3_Quantities.test_no_quantity_is_invented) ... ok
+test_package_totals_equal_sum_of_elements (test_a6_adapter.T3_Quantities.test_package_totals_equal_sum_of_elements) ... ok
+test_revision_classes_match_a3_element_map (test_a6_adapter.T4_CrossVersion.test_revision_classes_match_a3_element_map) ... ok
+test_same_global_ids_and_stable_a3_package_in_all_versions (test_a6_adapter.T4_CrossVersion.test_same_global_ids_and_stable_a3_package_in_all_versions) ... ok
+test_scheduler_ids_are_marked_and_are_not_permanent (test_a6_adapter.T4_CrossVersion.test_scheduler_ids_are_marked_and_are_not_permanent) ... ok
+test_unchanged_elements_have_zero_delta (test_a6_adapter.T4_CrossVersion.test_unchanged_elements_have_zero_delta) ... ok
+test_every_a5_missing_input_is_templated_or_explicitly_excluded (test_a6_adapter.T5_MissingInputs.test_every_a5_missing_input_is_templated_or_explicitly_excluded) ... ok
+test_quantity_rows_equal_scheduler_unavailable_requirements (test_a6_adapter.T5_MissingInputs.test_quantity_rows_equal_scheduler_unavailable_requirements) ... ok
+test_template_leaves_states_evidence_and_approvals_unset (test_a6_adapter.T5_MissingInputs.test_template_leaves_states_evidence_and_approvals_unset) ... ok
+test_all_26_fields_accounted_for (test_a6_adapter.T6_UnsupportedPreservation.test_all_26_fields_accounted_for) ... ok
+test_payload_references_sidecar_by_hash (test_a6_adapter.T6_UnsupportedPreservation.test_payload_references_sidecar_by_hash) ... ok
+test_sidecar_values_equal_raw_a3 (test_a6_adapter.T6_UnsupportedPreservation.test_sidecar_values_equal_raw_a3) ... ok
+test_independent_scheduler_run_gives_identical_outputs (test_a6_adapter.T7_Determinism.test_independent_scheduler_run_gives_identical_outputs) ... ok
+test_rebuild_is_byte_identical_and_matches_published_outputs (test_a6_adapter.T7_Determinism.test_rebuild_is_byte_identical_and_matches_published_outputs) ... ok
+test_adapter_does_not_import_scheduler (test_a6_adapter.T8_ExecutionRejected.test_adapter_does_not_import_scheduler) ... ok
+test_export_for_scheduler_always_raises (test_a6_adapter.T8_ExecutionRejected.test_export_for_scheduler_always_raises) ... ok
+test_no_pending_approval_converted (test_a6_adapter.T8_ExecutionRejected.test_no_pending_approval_converted) ... ok
+test_no_scheduler_execution_fields_or_fixture_flags (test_a6_adapter.T8_ExecutionRejected.test_no_scheduler_execution_fields_or_fixture_flags) ... ok
+test_payload_declares_not_authorized (test_a6_adapter.T8_ExecutionRejected.test_payload_declares_not_authorized) ... ok
+test_a3_a4_a5_outputs_match_their_own_manifests (test_a6_adapter.T9_FrozenSources.test_a3_a4_a5_outputs_match_their_own_manifests) ... ok
+test_frozen_snapshot_unchanged_since_build (test_a6_adapter.T9_FrozenSources.test_frozen_snapshot_unchanged_since_build) ... ok
+test_ifc_and_rvt_match_a3_manifest_except_documented_v4_rvt (test_a6_adapter.T9_FrozenSources.test_ifc_and_rvt_match_a3_manifest_except_documented_v4_rvt) ... ok
+test_preserved_v4_backup_copy_equals_frozen_hash (test_a6_adapter.T9_FrozenSources.test_preserved_v4_backup_copy_equals_frozen_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.909s
+
+OK

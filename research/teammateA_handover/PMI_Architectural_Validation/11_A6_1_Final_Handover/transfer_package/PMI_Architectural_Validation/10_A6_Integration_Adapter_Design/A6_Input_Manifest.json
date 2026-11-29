@@ -1,0 +1,231 @@
+{
+  "stage": "PMI Teammate A - A6 controlled integration adapter design",
+  "generated_utc": "2026-11-26T09:47:43+00:00",
+  "adapter_version": "a6-adapter/0.1.0",
+  "python": "3.12.4",
+  "scheduler_reference": {
+    "repository": "https://github.com/iaac-maai/PMI.git",
+    "commit": "d05e284b2bcdb61dd0dd455c0925d20fe1288504",
+    "short": "d05e284",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "scheduler_imported_or_executed_by_a6": false
+  },
+  "inputs": {
+    "a3": {
+      "A3_Element_Spatial_Register.csv": "aacd4dcfd0954e91bb990b75e570d9c04563d4f46f6b6ef00c337e941ae7d962",
+      "A3_Element_to_Work_Package_Map.csv": "22db3e5240538fae5ab7e6a769ba976d6244c66924c73cb8d282b0f3176b3308",
+      "A3_Input_Manifest.json": "97ac0f4bb3cbd0ff6528637860f33f8f83ef4e8906ba57b7c4c51e10cb71f410",
+      "a3_mapping.py": "1044da2ec708a48ac66453af356c84061cbcaf09a0c2f911d5b4c60423addb00",
+      "A3_Mapping_Validation.md": "ce940da8241836690b9421b43b3dbeb2a9bf59838731cd3342b59f5a2139d015",
+      "a3_report.py": "4368c0fbbfccb2c294740f28120d02a31d7fe1466c18e10b8b9d391cbe0e0d8d",
+      "A3_Revision_Impact_Register.csv": "8b4fb32b6b5b2fc829755262bafd50cebe0fab46abdaef0a59d4761261f3f4d0",
+      "A3_Scheduling_Handover.json": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433",
+      "A3_Work_Package_Register.csv": "fabc9680ded8c252bffc366b573087f63088ed6772e2debe09a265ccb8886d1e"
+    },
+    "a4": {
+      "A4_Engineering_Approval_Register.csv": "b6254e8295b1ba401c796ebafed22c6f27c624b28f85d5fdbaac793743a943ab",
+      "a4_handover.py": "5883d370e3020061610e645340c35addd0921376ee57cac724e5b32f20140404",
+      "A4_Handover_Manifest.json": "073a549ad8020bd44d65419dbc068ef8f5e6ca37840b02ebf3c0189e9deb0b9c",
+      "A4_Integration_Gates.md": "71c066b8d8501846de20f56494dea647300a28c9f98322511956675e7a6d4727",
+      "A4_Quantity_Reconciliation.md": "73d2b4313aaa15a832999005b0391f14a595c962fa5e79a42695986717055534",
+      "A4_Scheduler_Compatibility_Matrix.csv": "e04147c6694630eff05ddb4502f353c802dd4eefe4ca77ef28b5ca8f1daa84ed",
+      "A4_Teammate_B_Quantity_Handover.csv": "921cbc714b38aa4232b8c8f705b27ee7cae42bebdd31dbb7e803e2f78c693e21"
+    },
+    "a5": {
+      "A5_Activity_Mapping_Requirements.md": "76345ad453fece8b769efaac167396f0cc4d14ba25268e5bf06f70a0c3d4da24",
+      "A5_Integration_Readiness_Report.md": "d809c14e6799c0faa2015b0b38eed25b13c61ddc68a3b743d67765234190d55f",
+      "A5_Missing_Engineering_Inputs.csv": "4c197bb441f226c77ee81803db498f1b60325e95d931ff708b46e69481462d6f",
+      "A5_Repository_Provenance.json": "dbc9b6aa827d48890fc0a8d84a5aafb9a9f202dfe50e6049f8bf861839cf406b",
+      "A5_Scheduler_Contract_Compatibility.csv": "2ef4ffcb54db9361c5b928cc6efa73af171a646debba8200d7d3ed875d329598"
+    },
+    "ifc": {
+      "V1": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\01_Baseline_V1\\PMI_Frame_V1_IFC4.ifc",
+        "sha256_a3": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881"
+      },
+      "V2_Columns": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V2_Columns\\PMI_Frame_V2_Columns_IFC4.ifc",
+        "sha256_a3": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027"
+      },
+      "V3_Slab": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V3_Slab\\PMI_Frame_V3_Slab_IFC4.ifc",
+        "sha256_a3": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1"
+      },
+      "V4_Beams": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams_IFC4.ifc",
+        "sha256_a3": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa"
+      }
+    },
+    "rvt": {
+      "V1": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\01_Baseline_V1\\PMI_Frame_V1.rvt",
+        "sha256_a3": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8"
+      },
+      "V2_Columns": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V2_Columns\\PMI_Frame_V2_Columns.rvt",
+        "sha256_a3": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834"
+      },
+      "V3_Slab": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V3_Slab\\PMI_Frame_V3_Slab.rvt",
+        "sha256_a3": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c"
+      },
+      "V4_Beams": {
+        "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\02_Revisions\\V4_Beams\\PMI_Frame_V4_Beams.rvt",
+        "sha256_a3": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378"
+      }
+    },
+    "scheduler_construction_outputs": {
+      "origin": "Produced in A5 by 09_A5_Scheduler_Contract_Compatibility/scripts/a5_construction_probe.py (run2) and an equivalent earlier A5 run (run1), Stage 5.2A builder at d05e284, project_id A5-PROBE. Reused unchanged; A6 does not run the scheduler.",
+      "run1": {
+        "inputs/scheduler_construction_run1/V1/construction.json": "a095e537f8fee518e08211c2161b7dafd3f751e3b820a4d619253a0875a63811",
+        "inputs/scheduler_construction_run1/V1/import.json": "8c4d82caedc34362b81cf773db2274035b0a7934a2bab21d7d2626512e980a7b",
+        "inputs/scheduler_construction_run1/V2_Columns/construction.json": "0fefbb0ce2e36ef5714fd82f7c2156715fdffb10fdc13427ee507dce6311c367",
+        "inputs/scheduler_construction_run1/V2_Columns/import.json": "c6f7f2ec6ec9a1293e2ccb5668d44c4653b0617efa694be7e4a590765becb882",
+        "inputs/scheduler_construction_run1/V3_Slab/construction.json": "dbd6adb13571c54ce7dfd0e283b413e90b7a3be8cb2ac9044c34fdbd00c35f0f",
+        "inputs/scheduler_construction_run1/V3_Slab/import.json": "b221dfbb9df0ccf2c972d8432186d6d60f29bb3cacc4a19093e054f0ae78977d",
+        "inputs/scheduler_construction_run1/V4_Beams/construction.json": "294781782c2700ad31690be912d75ee9413b60d9b8eeab04e0c8b7d94517f582",
+        "inputs/scheduler_construction_run1/V4_Beams/import.json": "11e0d9b7540c5d868920e6e4388ea37f1c9eba32840bb2c37903fcf3aac92922"
+      },
+      "run2": {
+        "inputs/scheduler_construction_run2/V1/construction.json": "a095e537f8fee518e08211c2161b7dafd3f751e3b820a4d619253a0875a63811",
+        "inputs/scheduler_construction_run2/V1/import.json": "8c4d82caedc34362b81cf773db2274035b0a7934a2bab21d7d2626512e980a7b",
+        "inputs/scheduler_construction_run2/V2_Columns/construction.json": "0fefbb0ce2e36ef5714fd82f7c2156715fdffb10fdc13427ee507dce6311c367",
+        "inputs/scheduler_construction_run2/V2_Columns/import.json": "c6f7f2ec6ec9a1293e2ccb5668d44c4653b0617efa694be7e4a590765becb882",
+        "inputs/scheduler_construction_run2/V3_Slab/construction.json": "dbd6adb13571c54ce7dfd0e283b413e90b7a3be8cb2ac9044c34fdbd00c35f0f",
+        "inputs/scheduler_construction_run2/V3_Slab/import.json": "b221dfbb9df0ccf2c972d8432186d6d60f29bb3cacc4a19093e054f0ae78977d",
+        "inputs/scheduler_construction_run2/V4_Beams/construction.json": "294781782c2700ad31690be912d75ee9413b60d9b8eeab04e0c8b7d94517f582",
+        "inputs/scheduler_construction_run2/V4_Beams/import.json": "11e0d9b7540c5d868920e6e4388ea37f1c9eba32840bb2c37903fcf3aac92922"
+      }
+    },
+    "revit_journal": {
+      "path": "C:\\Users\\ahmed\\AppData\\Local\\Autodesk\\Revit\\Autodesk Revit 2027\\Journals\\journal.0004.txt",
+      "sha256": "e277548d2eaf1de9b43787dca7a04a1cb8101fa143ca8e6805f235cf36ce1819"
+    }
+  },
+  "frozen_references": {
+    "a3_manifest_outputs": {
+      "A3_Element_Spatial_Register.csv": "aacd4dcfd0954e91bb990b75e570d9c04563d4f46f6b6ef00c337e941ae7d962",
+      "A3_Element_to_Work_Package_Map.csv": "22db3e5240538fae5ab7e6a769ba976d6244c66924c73cb8d282b0f3176b3308",
+      "A3_Mapping_Validation.md": "ce940da8241836690b9421b43b3dbeb2a9bf59838731cd3342b59f5a2139d015",
+      "A3_Revision_Impact_Register.csv": "8b4fb32b6b5b2fc829755262bafd50cebe0fab46abdaef0a59d4761261f3f4d0",
+      "A3_Scheduling_Handover.json": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433",
+      "A3_Work_Package_Register.csv": "fabc9680ded8c252bffc366b573087f63088ed6772e2debe09a265ccb8886d1e"
+    },
+    "a4_manifest_outputs": {
+      "A4_Engineering_Approval_Register.csv": "b6254e8295b1ba401c796ebafed22c6f27c624b28f85d5fdbaac793743a943ab",
+      "A4_Integration_Gates.md": "71c066b8d8501846de20f56494dea647300a28c9f98322511956675e7a6d4727",
+      "A4_Quantity_Reconciliation.md": "73d2b4313aaa15a832999005b0391f14a595c962fa5e79a42695986717055534",
+      "A4_Scheduler_Compatibility_Matrix.csv": "e04147c6694630eff05ddb4502f353c802dd4eefe4ca77ef28b5ca8f1daa84ed",
+      "A4_Teammate_B_Quantity_Handover.csv": "921cbc714b38aa4232b8c8f705b27ee7cae42bebdd31dbb7e803e2f78c693e21"
+    },
+    "a5_provenance_deliverables": {
+      "A5_Scheduler_Contract_Compatibility.csv": "2ef4ffcb54db9361c5b928cc6efa73af171a646debba8200d7d3ed875d329598",
+      "A5_Missing_Engineering_Inputs.csv": "4c197bb441f226c77ee81803db498f1b60325e95d931ff708b46e69481462d6f",
+      "A5_Activity_Mapping_Requirements.md": "76345ad453fece8b769efaac167396f0cc4d14ba25268e5bf06f70a0c3d4da24",
+      "A5_Integration_Readiness_Report.md": "d809c14e6799c0faa2015b0b38eed25b13c61ddc68a3b743d67765234190d55f"
+    }
+  },
+  "frozen_snapshot_sha256": {
+    "01_Baseline_V1/evidence/PMI_Frame_V1_IFC2X3_validation.json": "1bb286dd88c08832cea281d82df3a0238b48bb42b4891cf70e11d504c572f2b5",
+    "01_Baseline_V1/evidence/PMI_Frame_V1_IFC4_validation.json": "d9dd6e19ce5b57958884092beea19e338baf86fda111fcdb13f85f33b591b694",
+    "01_Baseline_V1/PMI_Frame_V1.0001.rvt": "d78d6e0d197267bef5486ba7d5b014b347c76a04eb54c16c0f664fdec88ec3f2",
+    "01_Baseline_V1/PMI_Frame_V1.0002.rvt": "4b66fde3005828c15ad3e5cf3c073b19ee13aa9841b986d5b55232adff949de9",
+    "01_Baseline_V1/PMI_Frame_V1.rvt": "6a23ff16252493d20e875c26bd987eb6b5e62846eb829fd1e68121490bf934a8",
+    "01_Baseline_V1/PMI_Frame_V1_IFC2X3.ifc": "414a7b79257bdc9ebea48f724840727ad0cf948d34f283ea560e2d7b88861c36",
+    "01_Baseline_V1/PMI_Frame_V1_IFC4.ifc": "86fd13efb113e923566c4db143cacf328d997c63571ea20aab1fdf7f3d616881",
+    "02_Revisions/V2_Columns/evidence/PMI_Frame_V2_Columns_IFC2X3_validation.json": "2a0e58f137424287a2e27ed4c2b7c47f9d161103981b5d27036b6129168b8d92",
+    "02_Revisions/V2_Columns/evidence/PMI_Frame_V2_Columns_IFC4_validation.json": "a708a67ff02533444c8c28aee43df027019a7c986b1cbb258c188e86be0cbcf0",
+    "02_Revisions/V2_Columns/PMI_Frame_V2_Columns.0001.rvt": "05e149516617d450d1caef2dd19b5c86122842be3ab53157433bce7ea74841f6",
+    "02_Revisions/V2_Columns/PMI_Frame_V2_Columns.0002.rvt": "6df6406f6054d40c9e3bc21b00c229d7ce62ef1247fbd9aba79d25b583f56501",
+    "02_Revisions/V2_Columns/PMI_Frame_V2_Columns.rvt": "23b6b31d7ee34dd2e010afb5098a15030c89cdee74c721ab2fb55c2cafb55834",
+    "02_Revisions/V2_Columns/PMI_Frame_V2_Columns_IFC2X3.ifc": "30581a14d13343774b895b4ee5bf132016e1fdae6686a316a7c2cc51d963b911",
+    "02_Revisions/V2_Columns/PMI_Frame_V2_Columns_IFC4.ifc": "de1e172e9580b54c6ba5b038dfb4829b92febda2c9229839eb18b57e4cf7e027",
+    "02_Revisions/V3_Slab/evidence/PMI_Frame_V3_Slab_IFC2X3_validation.json": "8dfe014d45e08bddb50a33ff391f82b03cc86f7ccecd7550f02ce7916bbac370",
+    "02_Revisions/V3_Slab/evidence/PMI_Frame_V3_Slab_IFC4_validation.json": "41b21c5042a24027e38aede4beba2658aa6cf05e44ebf99a5787a5b9397f0ea9",
+    "02_Revisions/V3_Slab/PMI_Frame_V3_Slab.0001.rvt": "270f4f7e392390ab4cdf86eb2e306415fb0ad6e776d7cc008231c10d5e0f2005",
+    "02_Revisions/V3_Slab/PMI_Frame_V3_Slab.0002.rvt": "08ef920def3d797d06ab5ff1ac79e40aa091025aee5975b16f2e638965a44fd4",
+    "02_Revisions/V3_Slab/PMI_Frame_V3_Slab.rvt": "34dc6bbd6c3906c37245534e0b890e681ea74182bf42b2d51a2e71a732d12d3c",
+    "02_Revisions/V3_Slab/PMI_Frame_V3_Slab_IFC2X3.ifc": "526b73859d1618c151cd774a4c931daca99bc2f0caa16fb51e6432e52f3e4e24",
+    "02_Revisions/V3_Slab/PMI_Frame_V3_Slab_IFC4.ifc": "4e90937fdef09668706871e5ae0168fdfc3d3081ee513c92b3a11ca46f23b8d1",
+    "02_Revisions/V4_Beams/evidence/PMI_Frame_V4_Beams_IFC2X3_validation.json": "4f204185e016c85e96bf77a8e83582cb317e9c53955adcc806d0cd2a1de20ab0",
+    "02_Revisions/V4_Beams/evidence/PMI_Frame_V4_Beams_IFC4_validation.json": "827783b3ba4c76792c0f5566879ed8db4b2de334f043a1ad767e3e7ed9b134a4",
+    "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.0001.rvt": "ad9712a96919a187a6f3e6babbcdfb8ca3f25c180a1a837ea4700ed8868b1904",
+    "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.0002.rvt": "2bd3695a7f081a737616539e0a99544615bd1711d394eee53f3a4ff6b8a493eb",
+    "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.0003.rvt": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378",
+    "02_Revisions/V4_Beams/PMI_Frame_V4_Beams.rvt": "84aee23e22602cdafc150473dcadb4600bfbbf68922b1c126fb46291d49266a3",
+    "02_Revisions/V4_Beams/PMI_Frame_V4_Beams_IFC2X3.ifc": "5e8db8e8774c0209ce329a21973c1f2f283d0a1163db219bd4f899a48f5618b8",
+    "02_Revisions/V4_Beams/PMI_Frame_V4_Beams_IFC4.ifc": "a9b8f2f6c1c07fb75ceb2b97b8aaf0ba7d74f93039dead5e4e476ab636caf7fa",
+    "04_Documentation/IFC_Validation_Report.md": "ba0da8d3c9646aa4805a3f3951cf27d340c6603aae36a4f31e86ef09549e7d93",
+    "05_Rhino_Optional/README.md": "024b2f679a07ae177e818801c0f012df46ef77c4d7b5b25e92dd22c4afc29bab",
+    "06_A2_IFC_Revision_Audit/a2_ifc_audit.py": "e2564f65009b89313c3253bbfb5252864cc4beb913b530984de6b259aa323e4a",
+    "06_A2_IFC_Revision_Audit/a2_report.py": "5a08a22957fb906b2dffbe1fc991853046b713d405d9c715d211a151417d9485",
+    "06_A2_IFC_Revision_Audit/reports/A2_Element_Change_Register.csv": "d060b9e5d7c0809143ad4bcfa71149f2deb09a909001d1a2fade53afc5453e96",
+    "06_A2_IFC_Revision_Audit/reports/A2_GlobalId_Comparison.csv": "61e38c5f1245d6802c586667d0abd33c035124fcd1519ba752065b57cf51d022",
+    "06_A2_IFC_Revision_Audit/reports/A2_IFC_Element_Inventory.csv": "498a04b77e23df56c4a16c80aabc93732b786c48650e3fbef10c6810d8d1793e",
+    "06_A2_IFC_Revision_Audit/reports/A2_IFC_Revision_Validation.md": "ccff5a24d8b40ac383c5c558ffd45aa9451c214de84f54565c55d8ad9c6a6b22",
+    "06_A2_IFC_Revision_Audit/reports/A2_Input_Manifest.json": "8e080cb1b0742a23f32da2f34a9babdc4adc158fba4fdf81b51b16600b5ac0ba",
+    "06_A2_IFC_Revision_Audit/reports/A2_Material_Audit.csv": "bbc01f5829dd62ef93a69f41e2b184257ef438661379409b201753d39a2f263e",
+    "06_A2_IFC_Revision_Audit/reports/A2_Quantity_Delta_Report.csv": "b892ded54a5d7585fd2947c461927477b2f1e1a1df6342bdd3be545cc4f38f5d",
+    "06_A2_IFC_Revision_Audit/tests/test_a2_ifc_audit.py": "9d03d744b0758db69339208b9ff1082e0e79d5cd538a9e82539a9e40ab03888e",
+    "07_A3_Work_Package_Mapping/A3_Element_Spatial_Register.csv": "aacd4dcfd0954e91bb990b75e570d9c04563d4f46f6b6ef00c337e941ae7d962",
+    "07_A3_Work_Package_Mapping/A3_Element_to_Work_Package_Map.csv": "22db3e5240538fae5ab7e6a769ba976d6244c66924c73cb8d282b0f3176b3308",
+    "07_A3_Work_Package_Mapping/A3_Input_Manifest.json": "97ac0f4bb3cbd0ff6528637860f33f8f83ef4e8906ba57b7c4c51e10cb71f410",
+    "07_A3_Work_Package_Mapping/a3_mapping.py": "1044da2ec708a48ac66453af356c84061cbcaf09a0c2f911d5b4c60423addb00",
+    "07_A3_Work_Package_Mapping/A3_Mapping_Validation.md": "ce940da8241836690b9421b43b3dbeb2a9bf59838731cd3342b59f5a2139d015",
+    "07_A3_Work_Package_Mapping/a3_report.py": "4368c0fbbfccb2c294740f28120d02a31d7fe1466c18e10b8b9d391cbe0e0d8d",
+    "07_A3_Work_Package_Mapping/A3_Revision_Impact_Register.csv": "8b4fb32b6b5b2fc829755262bafd50cebe0fab46abdaef0a59d4761261f3f4d0",
+    "07_A3_Work_Package_Mapping/A3_Scheduling_Handover.json": "7e6e249c39a1f4be350be09e120b36a843391e98edca6ee62cd9d6e926399433",
+    "07_A3_Work_Package_Mapping/A3_Work_Package_Register.csv": "fabc9680ded8c252bffc366b573087f63088ed6772e2debe09a265ccb8886d1e",
+    "07_A3_Work_Package_Mapping/tests/test_a3_mapping.py": "c9ba182ed408a2e60ce9cfcf0e001fc722c0e0e4a706a422c67949bc27aaa3a1",
+    "08_A4_Engineering_Handover/A4_Engineering_Approval_Register.csv": "b6254e8295b1ba401c796ebafed22c6f27c624b28f85d5fdbaac793743a943ab",
+    "08_A4_Engineering_Handover/a4_handover.py": "5883d370e3020061610e645340c35addd0921376ee57cac724e5b32f20140404",
+    "08_A4_Engineering_Handover/A4_Handover_Manifest.json": "073a549ad8020bd44d65419dbc068ef8f5e6ca37840b02ebf3c0189e9deb0b9c",
+    "08_A4_Engineering_Handover/A4_Integration_Gates.md": "71c066b8d8501846de20f56494dea647300a28c9f98322511956675e7a6d4727",
+    "08_A4_Engineering_Handover/A4_Quantity_Reconciliation.md": "73d2b4313aaa15a832999005b0391f14a595c962fa5e79a42695986717055534",
+    "08_A4_Engineering_Handover/A4_Scheduler_Compatibility_Matrix.csv": "e04147c6694630eff05ddb4502f353c802dd4eefe4ca77ef28b5ca8f1daa84ed",
+    "08_A4_Engineering_Handover/A4_Teammate_B_Quantity_Handover.csv": "921cbc714b38aa4232b8c8f705b27ee7cae42bebdd31dbb7e803e2f78c693e21",
+    "08_A4_Engineering_Handover/tests/test_a4_handover.py": "81837db095b9b0f33e9aa7915c8068a1b5391fbcc67943155331f5408e3b12be",
+    "09_A5_Scheduler_Contract_Compatibility/A5_Activity_Mapping_Requirements.md": "76345ad453fece8b769efaac167396f0cc4d14ba25268e5bf06f70a0c3d4da24",
+    "09_A5_Scheduler_Contract_Compatibility/A5_Integration_Readiness_Report.md": "d809c14e6799c0faa2015b0b38eed25b13c61ddc68a3b743d67765234190d55f",
+    "09_A5_Scheduler_Contract_Compatibility/A5_Missing_Engineering_Inputs.csv": "4c197bb441f226c77ee81803db498f1b60325e95d931ff708b46e69481462d6f",
+    "09_A5_Scheduler_Contract_Compatibility/A5_Repository_Provenance.json": "dbc9b6aa827d48890fc0a8d84a5aafb9a9f202dfe50e6049f8bf861839cf406b",
+    "09_A5_Scheduler_Contract_Compatibility/A5_Scheduler_Contract_Compatibility.csv": "2ef4ffcb54db9361c5b928cc6efa73af171a646debba8200d7d3ed875d329598",
+    "09_A5_Scheduler_Contract_Compatibility/evidence/A5_construction_probe_summary.json": "617b38de75bbf7b267de9ba7454babdd8b0a3edaa8bdbf2415903553f5dad295",
+    "09_A5_Scheduler_Contract_Compatibility/evidence/A5_contract_probes.json": "0169be9c72fdb48e36b9eff42ed1d1bd556b4e1d234accff8848ce4473c34a52",
+    "09_A5_Scheduler_Contract_Compatibility/evidence/estimation_gate_V1.log": "5c0ae1ecd7cbe2fb04375f830151ecb415dc693196ec9f403f525267dc68ecc9",
+    "09_A5_Scheduler_Contract_Compatibility/evidence/test_stage5_4b_integration_unittest.log": "4a344e5ec503f590a30daeecf648f6d0b310cbd4cb3e3db04ff34acee4f25447",
+    "09_A5_Scheduler_Contract_Compatibility/evidence/test_stage5_4b_unittest.log": "36a4720843d35318643e59f8185cfa2a6cc7a035f64b062f565be7684f9d0485",
+    "09_A5_Scheduler_Contract_Compatibility/scripts/a5_build.py": "c8a7fdc94e64b416d9ef994127fbd51a12e3ff1875a9e8afbdf0e28ea2628043",
+    "09_A5_Scheduler_Contract_Compatibility/scripts/a5_construction_probe.py": "fd90d2ab33619b3a4e4e189c19efc93992ea8b75c52f28eb707035cb4984aef7",
+    "09_A5_Scheduler_Contract_Compatibility/scripts/a5_contract_probes.py": "e72cdcae305bd0923cbb9cf524418355e27515182ff7306be11d83d2b09cf4d1",
+    "09_A5_Scheduler_Contract_Compatibility/scripts/a5_eol_align.py": "af4abd47bba2a0d778a18d41151f42ac5e90cfa20a168ccf8f9ccedac11fe419"
+  },
+  "frozen_snapshot_unchanged_during_build": true,
+  "outputs": {
+    "A6_Candidate_Integration_Payload.json": "b75b6ad155ad762e0ffc6eacdb6748f1413ddb43efeb3f4549cdb0b45b437a19",
+    "A6_Cross_Version_Identity_Register.csv": "4137eae4d4868ca5377280137987633f80d50b79184d4ada53cff0b6f24524c2",
+    "A6_Engineering_Input_Template.csv": "7c0f859672001837117063fd7501fcfc9122677e20184081e15a385cda83a5cd",
+    "A6_Unsupported_Field_Sidecar.json": "2479b8df69db6af7269944b530f6dfb31db82c58ba883b8d77d3e419b8614006",
+    "A6_Work_Package_Crosswalk.csv": "ef0946a95f3796c9c14dca255ad22cebe8ed4dc6a6ba13053567dfb9fbfbe4a5"
+  },
+  "evidence": {
+    "A6_repository_eol_audit.csv": "82b686f8715ef0bb37ea4e67782c6b3e82eaab5188c9c41007eea0ad5f7cf01d",
+    "A6_repository_eol_audit.json": "442535c0a8e2495959fbf31f19f76b3b523fc18fadf2f0597663bad746b1a6e8",
+    "A6_revit_provenance_evidence.json": "04053784f734fdb73810327d53833bc42c8eaba9b21502900e06d1891bc23c8f",
+    "A6_test_run.log": "ce99fce801963a89ba98d24c0cf309fb4e46c1f10b0ae5aee9d61e228660fff6",
+    "rvt_preserved/PMI_Frame_V4_Beams.0003.rvt": "908758bac0070c07751a3117010ee288ed9adb2f7233536943087f0a26142378"
+  },
+  "documents": {
+    "A6_Adapter_Specification.md": "fd87d02d5c05ebb8d32a9892c669890722efa611af4cce9d0ec0d426a3bbf33f",
+    "A6_Repository_Reproducibility_Report.md": "b42ee591fecea4a900da5183032d1c3a2b8918a8a4be2db77d196091edbc3280",
+    "A6_Revit_Provenance_Report.md": "5ee03a60b0000db44a4ca002c109c40f716c85dcb8c2037cf728bd9032eaf727",
+    "A6_Validation_Report.md": "6e1d033ddf08715e47d3c9172684796aeee06bc8b54a0b67aadec8848b5589e6"
+  },
+  "code": {
+    "adapter/a6_adapter.py": "1b4d6a2292efd48590549630eee9c4fb47a335c73a9a1b9a58d4819bd05b3b21",
+    "adapter/a6_build.py": "6ae4da7955f129ab3f7bc319d86574d274c383cc4c532fea134f46469f0b0d2b",
+    "adapter/a6_repo_eol_audit.py": "f9ada8b21de69764428b0230f5c642ad17d14a28b74fbffa958716824169f67d",
+    "adapter/a6_revit_provenance.py": "4713229dc7863b5650040fd04a0b1cd8c4489b9981c9ff0bfde5db1edb57feb9",
+    "tests/test_a6_adapter.py": "fbb613753ecaae64142dbeae6c7ca12c03f2002d5d13189a8f27aee7d641b7cb"
+  }
+}

@@ -185,7 +185,7 @@ Sources: `docs/proposals/T09_geometry_assessment_and_proposal.md` and `docs/prop
   - OpenCASCADE booleans miss overlaps up to 1e-4 m deep.
   - CGAL reports touching faces as overlaps.
   - The other two kernels fail many cases.
-  - A **scratch prototype** of a PMI-owned narrow phase (numpy and shapely, both already installed) matched the expected classification on all listed controls, and the OpenCASCADE volumes to within 1.1e-14 m³ above OpenCASCADE's blind depth. It detected overlaps from 2e-6 m deep and took 2 s or less per model. It is **not production code**: it emits only CONTACT (the face versus edge/point split is not implemented), and its behaviour at a depth exactly equal to the tolerance is still inconsistent between fixtures (verifier finding C2) and must be fixed in implementation.
+  - A **scratch prototype** of a PMI-owned narrow phase (numpy and shapely, both already installed) matched the expected classification on all listed controls **except** the face versus edge/point contact split (not implemented) and the case at a depth exactly equal to the tolerance (N7b, undefined). It matched the OpenCASCADE volumes to within 1.1e-14 m³ above OpenCASCADE's blind depth. It detected overlaps from 2e-6 m deep and took 2 s or less per model. It is **not production code**: it emits only CONTACT (the face versus edge/point split is not implemented), and its behaviour at a depth exactly equal to the tolerance is still inconsistent between fixtures (verifier finding C2) and must be fixed in implementation.
 - **Engine (T12, code reading):**
   - One hard storey gate (`engineering.py:64`); no storey GlobalId is preserved.
   - "C30/37" always classifies as CR06, so no package is created.

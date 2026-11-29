@@ -40,14 +40,18 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 - **Acceptance:** a link table is built from `viewer.json` `activity_ids_by_element_global_id`. The validator rejects unknown GUIDs, duplicate IDs and any status above what the evidence supports. Offline output is always `local_only`.
 - **Verification:** unit tests including rejection cases, the 83/83 baseline, and a verifier review.
 
-### T04 · P1 · M4-B/C selection-adapter interface and Edge tests
+### T04′ · P0 (priority 3) · S4 output-contract conformance (replaces T04)
 
-- **Status:** re-scope required (lead decision 2026-11-29). Before any work, compare this scope with Ahmed's S3/S4 deliverables in `research/teammateA_handover/latest_speckle_transfer/` (S4 viewer verification protocol and results, programmatic viewer capability assessment, S4 app, identity crosswalk) and remove anything that duplicates his visualization or identity-mapping work.
-- **Owner:** frontend engineer.
-- **Dependencies:** T03.
-- **Scope:** `select`, `isolate` and `onSelect`, with a local adapter over the existing Plotly view, in new files. `app.js`, `fallback.py` and the 5.4D assets are not modified.
-- **Acceptance:** both selection directions work through the interface in Edge on a fresh bundle, and the fallback demo still passes.
-- **Verification:** new Edge tests, regression suite 4, the 83/83 baseline, and a verifier review.
+- **Status:** approved 2026-11-29; after T09 and T12. The old T04 (a Plotly selection adapter, M4-B/C/D) is **dropped**: Ahmed's S4 renderer and PMI's fallback viewer already provide selection in both directions.
+- **Owner:** lead developer, with the data/backend engineer.
+- **Dependencies:** T03. D6 (Ahmed's adapter runs unmodified in an isolated PMI test environment after a review of its source and dependencies).
+- **Reuse, do not duplicate:** Ahmed's `app/src/s4_schedule_adapter.py`, renderer, crosswalk, self-tests and integration contract §4 (cite them; teammate files stay unmodified).
+- **Acceptance:**
+  1. An independent PMI-side check, built from the S4 contract, confirms that PMI output carries every field the S4 adapter reads, with UTC-offset timestamps and `real_project_eligible: false`.
+  2. Ahmed's adapter, run unmodified on PMI output, is checked for timezone fields, `capacity_checks`, cost totals, source hashes and approval-state handling. An empty approval list is never treated as approval.
+  3. The 3-element frame is shown to be **rejected** on its source hash, as expected behaviour; nothing is spoofed.
+  4. Gaps are listed, and fixed on the PMI side where they belong to PMI.
+  5. The 83/83 baseline holds; separate verifier review.
 
 ### T05 · P1 · M3 offline receive harness (no network)
 
@@ -58,14 +62,13 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 - **Acceptance:** the mock-based tests pass. The script refuses to run without explicit identifiers and the token variable, and never prints them. No network call happens in the tests.
 - **Verification:** unit tests, a secret-leak review by the verifier, and the 83/83 baseline.
 
-### T06 · P1 · M4-E viewer architecture decision record
+### T06′ · P1 (priority 5) · Viewer architecture decision record (re-scoped)
 
-- **Status:** re-scope required (lead decision 2026-11-29). Ahmed's S4 `viewer/S4_Programmatic_Viewer_Capability_Assessment.md` may already cover much of this; start from it rather than duplicating it.
+- **Status:** approved 2026-11-29. D8 has already chosen the path: Ahmed's S4 renderer is the primary target for 3 December, subject to acceptance; the PMI fallback is the backup; official Speckle viewer integration is secondary research.
 - **Owner:** research specialist.
-- **Dependencies:** none.
-- **Scope:** compare the hosted Speckle embed with the `@speckle/viewer` package, covering two-way programmatic selection, the need for Node.js, licensing and offline behaviour. Public documentation only; no project data is sent anywhere.
-- **Acceptance:** a cited ADR in `docs/`, with a recommendation and the lead decisions it needs. No Node.js install.
-- **Verification:** the verifier checks citations and overclaims, and the lead decides.
+- **Scope:** adopt `S4/viewer/S4_Programmatic_Viewer_Capability_Assessment.md` by reference and add only what it lacks: licences (`@speckle/viewer`, three.js), the Node.js requirement, offline behaviour, and citations re-checked against official documentation with access dates (web access authorized). No project data is sent anywhere; no Node.js install.
+- **Acceptance:** a cited ADR in `docs/` that maps the options (fallback, S4 renderer, future official viewer) and states what remains for the official route.
+- **Verification:** the verifier checks citations and overclaims.
 
 ### T07 · P2 · Option (b) verification package
 
@@ -88,14 +91,13 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 - **Acceptance:** Agent 1 accepts the proposed changes, or they are delegated with named files.
 - **Verification:** the 83/83 baseline and a verifier review.
 
-### T09 · P1 · Investigate S4 V2 non-convex geometry and solid-intersection validation requirements
+### T09 · P0 (priority 1) · Geometry assessment and implementation proposal
 
-- **Status:** ready (lead decision 2026-11-29); analysis only, after the consolidated T01–T03 report.
-- **Owner:** BIM/Speckle specialist, with the construction-planning specialist.
-- **Dependencies:** Ahmed's S4 package (read-only).
-- **Scope:** from Ahmed's S4 readiness and geometry reports, establish what blocks V2 (non-convex columns, bbox guard) and what real solid-intersection validation would require. Teammate files and safeguards are not changed; Option A is used for compatibility testing only.
-- **Acceptance:** a findings document that separates what is verified from what is not, and lists the decisions the lead and Ahmed need to make.
-- **Verification:** verifier review for overclaims.
+- **Status:** in progress (approved 2026-11-29; D1 and D12).
+- **Owner:** BIM/Speckle specialist (assessment); lead developer (implementation).
+- **Dependencies:** Ahmed's S4 package (read only).
+- **Scope:** reproduce, independently, the V1/V2 geometry facts (non-convex V2 columns, the 50 mm projection, the bbox guard). Propose a qualified non-convex volume and solid-intersection method behind a **new** entry point (R0 behaviour unchanged), with the computational tolerance of D12 (units, numerical precision, kernel; separate from AP-TOL), bboxes as the broad phase, and negative controls. Ahmed's envelope and geometry are not modified.
+- **Acceptance (assessment):** a findings and proposal document separating verified from claimed facts, with a test plan. **Acceptance (implementation, later):** V1 and V2 qualify through the new entry point; negative controls (the 20 original overlaps, a touching-face pair, a small true overlap) behave as specified; R0 and the 3-element outputs are unchanged; 83/83; separate verifier review.
 
 ### T10 · P2 · Observation O-T01-1: only one CPM-critical activity
 
@@ -104,14 +106,42 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 - **Scope:** explain why the controlled frame marks only 1 of 21 activities CPM-critical (one hypothesis: the weekend calendar gap). No change to the frozen R0 path or accepted schedules.
 - **Acceptance:** a reproduced explanation, or a defect report for the owner.
 
+### T11 · P1 (priority 4) · Offline-derived identity evidence proposal (link table v2)
+
+- **Status:** approved 2026-11-29 (D7, D9).
+- **Owner:** data/backend engineer.
+- **Scope:** a proposal for `pmi-m4-link-table/2` with a distinct offline-derived evidence kind (Ahmed's crosswalk) and a separate **PMI renderer** selection status. `/1` statuses are never raised by offline evidence, and offline identity, PMI-renderer selection and official Speckle viewer selection stay distinct.
+- **Acceptance:** a reviewed proposal; implementation only after lead approval.
+
+### T12 · P0 (priority 2) · Multi-storey, support, material and construction-method requirements
+
+- **Status:** in progress (approved 2026-11-29; D2, D3, D4).
+- **Owner:** construction-planning specialist (assessment); lead developer (implementation).
+- **Scope:** specify the controlled generalization behind new entry points:
+  - more than one storey, with storey identities preserved;
+  - explicit engineering support links, never inferred from contact;
+  - the construction method as a separate explicit engineering input, with C30/37 kept as the strength designation;
+  - C30/37 as a distinct concrete specification whose parameters come from Nandini, never fabricated or substituted.
+- **Acceptance (assessment):** a requirements and design document with the data-contract changes and a test plan. **Acceptance (implementation, later):** the new entry points pass their tests; R0 and the 3-element outputs are unchanged; 83/83; separate verifier review.
+
+### T13 · P1 (priority 6) · Intake of Nandini's engineering configuration
+
+- **Status:** blocked until Nandini delivers.
+- **Owner:** data/backend engineer.
+- **Scope:** an intake check of her configuration against the fields the engine needs (see the queue assessment), without duplicating Ahmed's `s2_engineering.py`. Missing values are reported, never filled.
+
 ## Blocked: waiting on others
 
 | ID | Item | Waiting for | Owner |
 |---|---|---|---|
 | B1 | M3 live Speckle receive on a pinned version | The lead's credentials, project/model/version IDs and explicit authorization (no upload or access before then) | Lead → BIM/Speckle specialist |
 | B2 | M4 live selection proof in the hosted viewer | B1, plus the T06 decision | Frontend engineer |
-| B3 | Ahmed's model: computational qualification and scheduling | Option A was authorized 2026-11-29 for compatibility testing only. Computational qualification and scheduling execution are not authorized (lead decision needed). | Ahmed / lead |
-| B4 | G2 committed `speckle_frame.ifc` bytes | Agent 1 ([handover](handover/G2_speckle_frame_line_endings.md)) | Agent 1 |
+| B3a | Engine generalization for V2 geometry and multiple storeys (D1, D2) | T09 and T12 assessments, then implementation behind new entry points | Lead developer |
+| B3b | Nandini's engineering inputs: method statement, C30/37 parameters, curing and release conditions, productivity, catalogue references, per-element inputs, support links, M6 inspection-hours basis | Nandini's delivery | Nandini |
+| B3c | Nine-element scheduling execution | **Not authorized** (D13). The lead authorizes separately after geometry qualification, configuration intake and scheduling-readiness verification. | Lead |
+| B4 | G2 committed `speckle_frame.ifc` bytes | The fix proven in a disposable clone ([handover](handover/G2_speckle_frame_line_endings.md)); now implemented by the lead developer when scheduled (roles decision 2026-11-29) | Lead developer |
+| B5 | Ahmed's manual S3 and S4 viewer verification protocols | Not run (claimed in his reports) | Ahmed |
+| B6 | Registration of the S4 V1/V2 computational IFC hashes (D5) | G2 resolved and byte-exact reproducibility verified | Lead developer |
 
 ## Done
 

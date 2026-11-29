@@ -1,0 +1,288 @@
+{
+  "version": "V2",
+  "rhino_version": "8.37.26307.15001",
+  "units": "Meters",
+  "absolute_tolerance": 0.0001,
+  "document": "C:\\Users\\ahmed\\OneDrive\\Desktop\\researchstudio\\PMI_Architectural_Validation\\12_S1_Speckle_Interoperability\\model\\PMI-Speckle-Structural-Test-01_V1.3dm",
+  "elements": [
+    {
+      "pmi_id": "B01",
+      "rhino_object_id": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+      "name": "B01",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 01::Beams",
+      "user_text": {
+        "PMI_ID": "B01",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.900000000000001,
+      "bbox_min": [
+        0.0,
+        -0.15,
+        3.0
+      ],
+      "bbox_max": [
+        6.0,
+        0.15,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "B02",
+      "rhino_object_id": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+      "name": "B02",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 01::Beams",
+      "user_text": {
+        "PMI_ID": "B02",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.900000000000005,
+      "bbox_min": [
+        5.85,
+        0.0,
+        3.0
+      ],
+      "bbox_max": [
+        6.15,
+        6.0,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "B03",
+      "rhino_object_id": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+      "name": "B03",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 01::Beams",
+      "user_text": {
+        "PMI_ID": "B03",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.9000000000000046,
+      "bbox_min": [
+        0.0,
+        5.85,
+        3.0
+      ],
+      "bbox_max": [
+        6.0,
+        6.15,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "B04",
+      "rhino_object_id": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+      "name": "B04",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 01::Beams",
+      "user_text": {
+        "PMI_ID": "B04",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.9000000000000012,
+      "bbox_min": [
+        -0.15,
+        0.0,
+        3.0
+      ],
+      "bbox_max": [
+        0.15,
+        6.0,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "C01",
+      "rhino_object_id": "7427a242-f154-4284-9cd4-147df7dec293",
+      "name": "C01",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 00::Columns",
+      "user_text": {
+        "PMI_ID": "C01",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V2",
+        "PMI_SECTION": "500x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.8750000000000006,
+      "bbox_min": [
+        -0.25,
+        -0.25,
+        0.0
+      ],
+      "bbox_max": [
+        0.25,
+        0.25,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "C02",
+      "rhino_object_id": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+      "name": "C02",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 00::Columns",
+      "user_text": {
+        "PMI_ID": "C02",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V2",
+        "PMI_SECTION": "500x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.8750000000000026,
+      "bbox_min": [
+        5.75,
+        -0.25,
+        0.0
+      ],
+      "bbox_max": [
+        6.25,
+        0.25,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "C03",
+      "rhino_object_id": "ec912597-33f2-49f7-a89c-39d496d034cb",
+      "name": "C03",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 00::Columns",
+      "user_text": {
+        "PMI_ID": "C03",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V2",
+        "PMI_SECTION": "500x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.8750000000000049,
+      "bbox_min": [
+        5.75,
+        5.75,
+        0.0
+      ],
+      "bbox_max": [
+        6.25,
+        6.25,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "C04",
+      "rhino_object_id": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+      "name": "C04",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 00::Columns",
+      "user_text": {
+        "PMI_ID": "C04",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V2",
+        "PMI_SECTION": "500x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 0.8750000000000026,
+      "bbox_min": [
+        -0.25,
+        5.75,
+        0.0
+      ],
+      "bbox_max": [
+        0.25,
+        6.25,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    },
+    {
+      "pmi_id": "S01",
+      "rhino_object_id": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+      "name": "S01",
+      "layer": "PMI-Speckle-Structural-Test-01::Level 01::Slab",
+      "user_text": {
+        "PMI_ID": "S01",
+        "PMI_CLASS": "SLAB",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "200 mm",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "geometry_type": "Brep",
+      "is_solid": true,
+      "faces": 6,
+      "volume_m3": 8.192000000000014,
+      "bbox_min": [
+        -0.2,
+        -0.2,
+        3.3
+      ],
+      "bbox_max": [
+        6.2,
+        6.2,
+        3.5
+      ],
+      "material": "Concrete C30/37"
+    }
+  ]
+}

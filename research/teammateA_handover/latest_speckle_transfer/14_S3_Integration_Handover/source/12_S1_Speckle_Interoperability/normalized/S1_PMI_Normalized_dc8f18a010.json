@@ -1,0 +1,668 @@
+{
+  "authorization": "NOT_AUTHORIZED_FOR_SCHEDULING_EXECUTION",
+  "baseline_version_id": null,
+  "contract": "pmi-s1-speckle-normalized/0.1",
+  "elements": [
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          6.0,
+          0.15,
+          3.5
+        ],
+        "bbox_min": [
+          0.0,
+          -0.15,
+          3.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "a804f920b8017eeb",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "18c639f1864d8e7abe84c6755ce0f51a0c5087357383af0649120e311e429663"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "B01",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L01-BEAM-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.900000036,
+        "gross_volume_m3": 0.900000000000001,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.504,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "300x500",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+      "source_platform": "speckle",
+      "storey": "Level 01",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 01/Beams",
+      "structural_class": "BEAM",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          6.15,
+          6.0,
+          3.5
+        ],
+        "bbox_min": [
+          5.85,
+          0.0,
+          3.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "41583f45120b8f72",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "cfd43f76608910e0594792ba29e5d03c3458bd715384e614f99c3472fce71f81"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "B02",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L01-BEAM-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.90000057,
+        "gross_volume_m3": 0.900000000000005,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.504,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "300x500",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+      "source_platform": "speckle",
+      "storey": "Level 01",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 01/Beams",
+      "structural_class": "BEAM",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:9e7185c0-20c6-4a8f-8376-5d9322406c28",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          6.0,
+          6.15,
+          3.5
+        ],
+        "bbox_min": [
+          0.0,
+          5.85,
+          3.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "3b38d0fc009e4b23",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "71f459d85fde18146c90c07d52759c415faad3957066bffce48c527ce7c7a05b"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "B03",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L01-BEAM-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.90000057,
+        "gross_volume_m3": 0.9000000000000046,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.504,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "300x500",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+      "source_platform": "speckle",
+      "storey": "Level 01",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 01/Beams",
+      "structural_class": "BEAM",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:5da5c00f-0a96-4625-9f96-aabaefdd397c",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          0.15,
+          6.0,
+          3.5
+        ],
+        "bbox_min": [
+          -0.15,
+          0.0,
+          3.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "074b479a1b11c83e",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "e589c7c140473c8c76700cf81b7b29204937ff27413793402a59d3596adeb572"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "B04",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L01-BEAM-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.900000036,
+        "gross_volume_m3": 0.9000000000000012,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.504,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "300x500",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+      "source_platform": "speckle",
+      "storey": "Level 01",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 01/Beams",
+      "structural_class": "BEAM",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          0.2,
+          0.2,
+          3.5
+        ],
+        "bbox_min": [
+          -0.2,
+          -0.2,
+          0.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "b1e0b14d303a9aae",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "f9df3496606152762850d8d543afb99b0e16ccc9f359659d5df42f2a38f27249"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "C01",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L00-COL-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.560000017,
+        "gross_volume_m3": 0.5600000000000014,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.528,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "400x400",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "7427a242-f154-4284-9cd4-147df7dec293",
+      "source_platform": "speckle",
+      "storey": "Level 00",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 00/Columns",
+      "structural_class": "COLUMN",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:7427a242-f154-4284-9cd4-147df7dec293",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          6.2,
+          0.2,
+          3.5
+        ],
+        "bbox_min": [
+          5.8,
+          -0.2,
+          0.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "97f7a2267a9d82f1",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "1655f33977e296f4e000547645efbf5c74c46b0fe892e3338a35a85f7792b9ca"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "C02",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L00-COL-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.559999474,
+        "gross_volume_m3": 0.5600000000000045,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.528,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "400x400",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+      "source_platform": "speckle",
+      "storey": "Level 00",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 00/Columns",
+      "structural_class": "COLUMN",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:c3000047-1fb9-4b0d-914a-616b97a3afff",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "bbox_min": [
+          5.8,
+          5.8,
+          0.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "5a75fabbbc4abc9f",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "00ce36ea94883bbf079f41ab37716f55018656fa7ce314130bf8cd7bff06f09d"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "C03",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L00-COL-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.55999893,
+        "gross_volume_m3": 0.5600000000000106,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.528,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "400x400",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "ec912597-33f2-49f7-a89c-39d496d034cb",
+      "source_platform": "speckle",
+      "storey": "Level 00",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 00/Columns",
+      "structural_class": "COLUMN",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:ec912597-33f2-49f7-a89c-39d496d034cb",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          0.2,
+          6.2,
+          3.5
+        ],
+        "bbox_min": [
+          -0.2,
+          5.8,
+          0.0
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "ebc7edb4d90992b7",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "f7395aee5fd6d0865f1bd564c3b0fa1c74c05ab0d354d117751ccf0c4fc3b814"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "C04",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L00-COL-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 0.559999474,
+        "gross_volume_m3": 0.5600000000000046,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 0.528,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "400x400",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+      "source_platform": "speckle",
+      "storey": "Level 00",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 00/Columns",
+      "structural_class": "COLUMN",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "geometry": {
+        "axis_aligned_box": true,
+        "bbox_max": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "bbox_min": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "display_mesh_closed": true,
+        "geometry_fingerprint": "ca35fb7b6ae9c3fa",
+        "is_solid": true,
+        "solid_encoding": "embedded .3dm Brep",
+        "solid_sha256": "80d674045c24a4e25477b1ddf58ea1a7bf7be46aa01214f26e6c05d6d783cfc7"
+      },
+      "ifc_global_id": null,
+      "ifc_global_id_note": "Not available on the direct Speckle route; not fabricated.",
+      "material": {
+        "designation": "C30/37",
+        "designation_provenance": "CUSTOM_METADATA (PMI_MATERIAL)",
+        "render_material": "Concrete C30/37",
+        "render_material_provenance": "TRANSFORMED: Rhino object material carried on the display geometry; element material field empty"
+      },
+      "missing_engineering_inputs": [
+        "construction method (UI06)",
+        "concrete class confirmation beyond name-only C30/37 (UI08)",
+        "reinforcement mass (UI09)",
+        "formwork system and contact area (UI10)",
+        "finish requirement (UI11)",
+        "curing criterion (UI12)",
+        "striking criterion (UI13)",
+        "crew composition and productivity (UI14)",
+        "project calendar (UI15)",
+        "work zones (UI16)",
+        "inspection holds (UI17)",
+        "inter-element dependencies and lags",
+        "acceptance of the net-volume allocation convention"
+      ],
+      "model_id": "a23d927f70",
+      "pmi_element_id": "S01",
+      "pmi_id_matches_object_name": true,
+      "project_id": "ee5d87be2f",
+      "proposed_work_package": "S1-WP-L01-SLAB-Z01",
+      "quantities": {
+        "display_mesh_volume_m3": 8.192001485,
+        "gross_volume_m3": 8.192000000000014,
+        "gross_volume_provenance": "DERIVED by Speckle Rhino connector from the Brep",
+        "net_volume_m3": 8.192,
+        "net_volume_provenance": "DERIVED by PMI from retrieved solids; HYPOTHETICAL allocation SLAB > COLUMN > BEAM; not engineering-approved"
+      },
+      "representation": "BUNDLE",
+      "revision_status": "REFERENCE",
+      "section": "200 mm",
+      "server_url": "https://app.speckle.systems",
+      "source_application": "rhino",
+      "source_application_id": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+      "source_platform": "speckle",
+      "storey": "Level 01",
+      "storey_provenance": "CUSTOM_METADATA (PMI_STOREY); layer/collection path PMI-Speckle-Structural-Test-01/Level 01/Slab",
+      "structural_class": "SLAB",
+      "structural_class_provenance": "CUSTOM_METADATA (Rhino user text PMI_CLASS)",
+      "version_id": "dc8f18a010",
+      "version_specific_source_ref": "dc8f18a010:7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+      "work_package_status": "PROPOSED_NOT_APPROVED"
+    }
+  ],
+  "net_total_m3": 12.32,
+  "proposed_work_packages": [
+    {
+      "membership_fingerprint_application_ids": "b4161f94dd041398",
+      "membership_fingerprint_pmi_ids": "fd1b28f10ae8f2e0",
+      "pmi_element_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "proposed_work_package": "S1-WP-L00-COL-Z01",
+      "status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "membership_fingerprint_application_ids": "db12175ba8376b54",
+      "membership_fingerprint_pmi_ids": "46227498b8e75443",
+      "pmi_element_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "proposed_work_package": "S1-WP-L01-BEAM-Z01",
+      "status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "membership_fingerprint_application_ids": "2eb466f9cbcb92b4",
+      "membership_fingerprint_pmi_ids": "ac7438e86cb85ebd",
+      "pmi_element_ids": [
+        "S01"
+      ],
+      "proposed_work_package": "S1-WP-L01-SLAB-Z01",
+      "status": "PROPOSED_NOT_APPROVED"
+    }
+  ],
+  "scheduling_execution_authorized": false,
+  "source_platform": "speckle",
+  "units": "m",
+  "version_id": "dc8f18a010"
+}

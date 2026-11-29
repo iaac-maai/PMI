@@ -1,0 +1,589 @@
+{
+  "model_name": "PMI-Speckle-Structural-Test-01",
+  "status": "HYPOTHETICAL_RESEARCH_INPUT_NOT_APPROVED_DESIGN",
+  "coordinate_system": {
+    "units": "metres",
+    "handedness": "right-handed, Z up",
+    "origin": "centre of column C01 at Level 00 (z = 0)",
+    "x_axis": "from C01 towards C02 (grid A -> B)",
+    "y_axis": "from C01 towards C04 (grid 1 -> 2)",
+    "levels": {
+      "Level 00": 0.0,
+      "Level 01": 3.5
+    },
+    "grid": {
+      "A": "x = 0",
+      "B": "x = 6",
+      "1": "y = 0",
+      "2": "y = 6"
+    },
+    "geo_reference": "none (local project coordinates)"
+  },
+  "conventions": {
+    "column": "Vertical prism centred on the grid intersection, from Level 00 (z=0) to Level 01 (z=3.5), i.e. through the slab to its top face.",
+    "beam": "Horizontal prism on the grid line between the two column centres (6.0 m solid length), top face flush with Level 01 (z 3.0-3.5), centred on the grid line.",
+    "slab": "Prism with top face at Level 01 (z 3.3-3.5), plan edges flush with the outer faces of the V1 400x400 columns: x,y in [-0.2, 6.2]. Unchanged in V2.",
+    "gross_volume": "Volume of each authored solid on its own. Overlapping solids are counted in every element, so the gross total exceeds the built concrete volume.",
+    "net_volume": "Union of all solids, each overlapping region allocated to exactly one element by priority SLAB > COLUMN > BEAM (hypothetical PMI convention, analogous to but NOT claimed to reproduce Revit join behaviour). Sum of net volumes = volume of the union.",
+    "beam_beam_overlap": "Beam ends overlap each other only inside the column cores; with COLUMN priority this region belongs to the column.",
+    "v2_revision": "Only the four column sections change (400x400 -> 500x500), same centres and heights. Beams and slab are not edited; their net volumes change indirectly through the allocation rule."
+  },
+  "material": "C30/37",
+  "versions": {
+    "V1": [
+      {
+        "pmi_id": "C01",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "400x400",
+        "axis_start": [
+          0,
+          0,
+          0.0
+        ],
+        "axis_end": [
+          0,
+          0,
+          3.5
+        ],
+        "box_min": [
+          -0.2,
+          -0.2,
+          0.0
+        ],
+        "box_max": [
+          0.2,
+          0.2,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "C02",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "400x400",
+        "axis_start": [
+          6,
+          0,
+          0.0
+        ],
+        "axis_end": [
+          6,
+          0,
+          3.5
+        ],
+        "box_min": [
+          5.8,
+          -0.2,
+          0.0
+        ],
+        "box_max": [
+          6.2,
+          0.2,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "C03",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "400x400",
+        "axis_start": [
+          6,
+          6,
+          0.0
+        ],
+        "axis_end": [
+          6,
+          6,
+          3.5
+        ],
+        "box_min": [
+          5.8,
+          5.8,
+          0.0
+        ],
+        "box_max": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "C04",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "400x400",
+        "axis_start": [
+          0,
+          6,
+          0.0
+        ],
+        "axis_end": [
+          0,
+          6,
+          3.5
+        ],
+        "box_min": [
+          -0.2,
+          5.8,
+          0.0
+        ],
+        "box_max": [
+          0.2,
+          6.2,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B01",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C01",
+          "C02"
+        ],
+        "axis_start": [
+          0,
+          0,
+          3.25
+        ],
+        "axis_end": [
+          6,
+          0,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          0,
+          -0.15,
+          3.0
+        ],
+        "box_max": [
+          6,
+          0.15,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B02",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C02",
+          "C03"
+        ],
+        "axis_start": [
+          6,
+          0,
+          3.25
+        ],
+        "axis_end": [
+          6,
+          6,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          5.85,
+          0,
+          3.0
+        ],
+        "box_max": [
+          6.15,
+          6,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B03",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C03",
+          "C04"
+        ],
+        "axis_start": [
+          6,
+          6,
+          3.25
+        ],
+        "axis_end": [
+          0,
+          6,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          0,
+          5.85,
+          3.0
+        ],
+        "box_max": [
+          6,
+          6.15,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B04",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C04",
+          "C01"
+        ],
+        "axis_start": [
+          0,
+          6,
+          3.25
+        ],
+        "axis_end": [
+          0,
+          0,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          -0.15,
+          0,
+          3.0
+        ],
+        "box_max": [
+          0.15,
+          6,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "S01",
+        "structural_class": "SLAB",
+        "storey": "Level 01",
+        "thickness_mm": 200,
+        "outline": [
+          [
+            -0.2,
+            -0.2,
+            3.5
+          ],
+          [
+            6.2,
+            -0.2,
+            3.5
+          ],
+          [
+            6.2,
+            6.2,
+            3.5
+          ],
+          [
+            -0.2,
+            6.2,
+            3.5
+          ]
+        ],
+        "box_min": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "box_max": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "material": "C30/37"
+      }
+    ],
+    "V2": [
+      {
+        "pmi_id": "C01",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "500x500",
+        "axis_start": [
+          0,
+          0,
+          0.0
+        ],
+        "axis_end": [
+          0,
+          0,
+          3.5
+        ],
+        "box_min": [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        "box_max": [
+          0.25,
+          0.25,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "C02",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "500x500",
+        "axis_start": [
+          6,
+          0,
+          0.0
+        ],
+        "axis_end": [
+          6,
+          0,
+          3.5
+        ],
+        "box_min": [
+          5.75,
+          -0.25,
+          0.0
+        ],
+        "box_max": [
+          6.25,
+          0.25,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "C03",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "500x500",
+        "axis_start": [
+          6,
+          6,
+          0.0
+        ],
+        "axis_end": [
+          6,
+          6,
+          3.5
+        ],
+        "box_min": [
+          5.75,
+          5.75,
+          0.0
+        ],
+        "box_max": [
+          6.25,
+          6.25,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "C04",
+        "structural_class": "COLUMN",
+        "storey": "Level 00",
+        "section_mm": "500x500",
+        "axis_start": [
+          0,
+          6,
+          0.0
+        ],
+        "axis_end": [
+          0,
+          6,
+          3.5
+        ],
+        "box_min": [
+          -0.25,
+          5.75,
+          0.0
+        ],
+        "box_max": [
+          0.25,
+          6.25,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B01",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C01",
+          "C02"
+        ],
+        "axis_start": [
+          0,
+          0,
+          3.25
+        ],
+        "axis_end": [
+          6,
+          0,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          0,
+          -0.15,
+          3.0
+        ],
+        "box_max": [
+          6,
+          0.15,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B02",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C02",
+          "C03"
+        ],
+        "axis_start": [
+          6,
+          0,
+          3.25
+        ],
+        "axis_end": [
+          6,
+          6,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          5.85,
+          0,
+          3.0
+        ],
+        "box_max": [
+          6.15,
+          6,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B03",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C03",
+          "C04"
+        ],
+        "axis_start": [
+          6,
+          6,
+          3.25
+        ],
+        "axis_end": [
+          0,
+          6,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          0,
+          5.85,
+          3.0
+        ],
+        "box_max": [
+          6,
+          6.15,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "B04",
+        "structural_class": "BEAM",
+        "storey": "Level 01",
+        "section_mm": "300x500",
+        "supports": [
+          "C04",
+          "C01"
+        ],
+        "axis_start": [
+          0,
+          6,
+          3.25
+        ],
+        "axis_end": [
+          0,
+          0,
+          3.25
+        ],
+        "axis_convention": "centroid line of the section (top of beam at 3.5)",
+        "box_min": [
+          -0.15,
+          0,
+          3.0
+        ],
+        "box_max": [
+          0.15,
+          6,
+          3.5
+        ],
+        "material": "C30/37"
+      },
+      {
+        "pmi_id": "S01",
+        "structural_class": "SLAB",
+        "storey": "Level 01",
+        "thickness_mm": 200,
+        "outline": [
+          [
+            -0.2,
+            -0.2,
+            3.5
+          ],
+          [
+            6.2,
+            -0.2,
+            3.5
+          ],
+          [
+            6.2,
+            6.2,
+            3.5
+          ],
+          [
+            -0.2,
+            6.2,
+            3.5
+          ]
+        ],
+        "box_min": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "box_max": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "material": "C30/37"
+      }
+    ]
+  },
+  "intended_v2_change": "C01-C04 section 400x400 -> 500x500 only"
+}

@@ -1,0 +1,5 @@
+# Teammate deliveries: byte-exact.
+# Lead decision 2026-11-29.
+# -text = no line-ending conversion.
+research/teammateA_handover/latest_speckle_transfer/** -text
+research/teammateB_handover/speckle_structural_test_01/** -text

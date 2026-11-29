@@ -1,0 +1,169 @@
+version,element,orientation,normal_axis,plane_coordinate_m,neighbour,kind,area_m2,Y_range_m,Z_range_m,patch_shape,geometric_role,formwork_requirement,face_id,X_range_m
+V1,B01,+X,X,5.8,C02,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B01-F01,
+V1,B01,+Z,Z,3.3,S01,CONTACT,1.68,"[-0.15, 0.15]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-B01-F02,"[0.2, 5.8]"
+V1,B01,-X,X,0.2,C01,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B01-F03,
+V1,B01,+Y,Y,0.15,EXTERNAL,EXTERNAL,1.68,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B01-F04,"[0.2, 5.8]"
+V1,B01,-Y,Y,-0.15,EXTERNAL,EXTERNAL,1.68,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B01-F05,"[0.2, 5.8]"
+V1,B01,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.68,"[-0.15, 0.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-B01-F06,"[0.2, 5.8]"
+V1,B02,+Y,Y,5.8,C03,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B02-F01,"[5.85, 6.15]"
+V1,B02,+Z,Z,3.3,S01,CONTACT,1.68,"[0.2, 5.8]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-B02-F02,"[5.85, 6.15]"
+V1,B02,-Y,Y,0.2,C02,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B02-F03,"[5.85, 6.15]"
+V1,B02,+X,X,6.15,EXTERNAL,EXTERNAL,1.68,"[0.2, 5.8]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B02-F04,
+V1,B02,-X,X,5.85,EXTERNAL,EXTERNAL,1.68,"[0.2, 5.8]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B02-F05,
+V1,B02,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.68,"[0.2, 5.8]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-B02-F06,"[5.85, 6.15]"
+V1,B03,+X,X,5.8,C03,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B03-F01,
+V1,B03,+Z,Z,3.3,S01,CONTACT,1.68,"[5.85, 6.15]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-B03-F02,"[0.2, 5.8]"
+V1,B03,-X,X,0.2,C04,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B03-F03,
+V1,B03,+Y,Y,6.15,EXTERNAL,EXTERNAL,1.68,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B03-F04,"[0.2, 5.8]"
+V1,B03,-Y,Y,5.85,EXTERNAL,EXTERNAL,1.68,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B03-F05,"[0.2, 5.8]"
+V1,B03,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.68,"[5.85, 6.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-B03-F06,"[0.2, 5.8]"
+V1,B04,+Y,Y,5.8,C04,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B04-F01,"[-0.15, 0.15]"
+V1,B04,+Z,Z,3.3,S01,CONTACT,1.68,"[0.2, 5.8]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-B04-F02,"[-0.15, 0.15]"
+V1,B04,-Y,Y,0.2,C01,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B04-F03,"[-0.15, 0.15]"
+V1,B04,+X,X,0.15,EXTERNAL,EXTERNAL,1.68,"[0.2, 5.8]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B04-F04,
+V1,B04,-X,X,-0.15,EXTERNAL,EXTERNAL,1.68,"[0.2, 5.8]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-B04-F05,
+V1,B04,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.68,"[0.2, 5.8]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-B04-F06,"[-0.15, 0.15]"
+V1,C01,+X,X,0.2,B01,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C01-F01,
+V1,C01,+Y,Y,0.2,B04,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C01-F02,"[-0.15, 0.15]"
+V1,C01,+Z,Z,3.3,S01,CONTACT,0.16,"[-0.2, 0.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-C01-F03,"[-0.2, 0.2]"
+V1,C01,+X,X,0.2,EXTERNAL,EXTERNAL,1.23,"[-0.2, 0.2]","[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C01-F04,
+V1,C01,+Y,Y,0.2,EXTERNAL,EXTERNAL,1.23,,"[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C01-F05,"[-0.2, 0.2]"
+V1,C01,-X,X,-0.2,EXTERNAL,EXTERNAL,1.32,"[-0.2, 0.2]","[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C01-F06,
+V1,C01,-Y,Y,-0.2,EXTERNAL,EXTERNAL,1.32,,"[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C01-F07,"[-0.2, 0.2]"
+V1,C01,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.16,"[-0.2, 0.2]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V1-C01-F08,"[-0.2, 0.2]"
+V1,C02,+Y,Y,0.2,B02,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C02-F01,"[5.85, 6.15]"
+V1,C02,+Z,Z,3.3,S01,CONTACT,0.16,"[-0.2, 0.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-C02-F02,"[5.8, 6.2]"
+V1,C02,-X,X,5.8,B01,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C02-F03,
+V1,C02,+X,X,6.2,EXTERNAL,EXTERNAL,1.32,"[-0.2, 0.2]","[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C02-F04,
+V1,C02,+Y,Y,0.2,EXTERNAL,EXTERNAL,1.23,,"[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C02-F05,"[5.8, 6.2]"
+V1,C02,-X,X,5.8,EXTERNAL,EXTERNAL,1.23,"[-0.2, 0.2]","[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C02-F06,
+V1,C02,-Y,Y,-0.2,EXTERNAL,EXTERNAL,1.32,,"[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C02-F07,"[5.8, 6.2]"
+V1,C02,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.16,"[-0.2, 0.2]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V1-C02-F08,"[5.8, 6.2]"
+V1,C03,+Z,Z,3.3,S01,CONTACT,0.16,"[5.8, 6.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-C03-F01,"[5.8, 6.2]"
+V1,C03,-X,X,5.8,B03,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C03-F02,
+V1,C03,-Y,Y,5.8,B02,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C03-F03,"[5.85, 6.15]"
+V1,C03,+X,X,6.2,EXTERNAL,EXTERNAL,1.32,"[5.8, 6.2]","[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C03-F04,
+V1,C03,+Y,Y,6.2,EXTERNAL,EXTERNAL,1.32,,"[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C03-F05,"[5.8, 6.2]"
+V1,C03,-X,X,5.8,EXTERNAL,EXTERNAL,1.23,"[5.8, 6.2]","[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C03-F06,
+V1,C03,-Y,Y,5.8,EXTERNAL,EXTERNAL,1.23,,"[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C03-F07,"[5.8, 6.2]"
+V1,C03,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.16,"[5.8, 6.2]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V1-C03-F08,"[5.8, 6.2]"
+V1,C04,+X,X,0.2,B03,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C04-F01,
+V1,C04,+Z,Z,3.3,S01,CONTACT,0.16,"[5.8, 6.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-C04-F02,"[-0.2, 0.2]"
+V1,C04,-Y,Y,5.8,B04,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C04-F03,"[-0.15, 0.15]"
+V1,C04,+X,X,0.2,EXTERNAL,EXTERNAL,1.23,"[5.8, 6.2]","[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C04-F04,
+V1,C04,+Y,Y,6.2,EXTERNAL,EXTERNAL,1.32,,"[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C04-F05,"[-0.2, 0.2]"
+V1,C04,-X,X,-0.2,EXTERNAL,EXTERNAL,1.32,"[5.8, 6.2]","[0.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-C04-F06,
+V1,C04,-Y,Y,5.8,EXTERNAL,EXTERNAL,1.23,,"[0.0, 3.3]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V1-C04-F07,"[-0.2, 0.2]"
+V1,C04,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.16,"[5.8, 6.2]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V1-C04-F08,"[-0.2, 0.2]"
+V1,S01,-Z,Z,3.3,B01,CONTACT,1.68,"[-0.15, 0.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F01,"[0.2, 5.8]"
+V1,S01,-Z,Z,3.3,B02,CONTACT,1.68,"[0.2, 5.8]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F02,"[5.85, 6.15]"
+V1,S01,-Z,Z,3.3,B03,CONTACT,1.68,"[5.85, 6.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F03,"[0.2, 5.8]"
+V1,S01,-Z,Z,3.3,B04,CONTACT,1.68,"[0.2, 5.8]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F04,"[-0.15, 0.15]"
+V1,S01,-Z,Z,3.3,C01,CONTACT,0.16,"[-0.2, 0.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F05,"[-0.2, 0.2]"
+V1,S01,-Z,Z,3.3,C02,CONTACT,0.16,"[-0.2, 0.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F06,"[5.8, 6.2]"
+V1,S01,-Z,Z,3.3,C03,CONTACT,0.16,"[5.8, 6.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F07,"[5.8, 6.2]"
+V1,S01,-Z,Z,3.3,C04,CONTACT,0.16,"[5.8, 6.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F08,"[-0.2, 0.2]"
+V1,S01,+X,X,6.2,EXTERNAL,EXTERNAL,1.28,"[-0.2, 6.2]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-S01-F09,
+V1,S01,+Y,Y,6.2,EXTERNAL,EXTERNAL,1.28,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-S01-F10,"[-0.2, 6.2]"
+V1,S01,+Z,Z,3.5,EXTERNAL,EXTERNAL,40.96,"[-0.2, 6.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V1-S01-F11,"[-0.2, 6.2]"
+V1,S01,-X,X,-0.2,EXTERNAL,EXTERNAL,1.28,"[-0.2, 6.2]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-S01-F12,
+V1,S01,-Y,Y,-0.2,EXTERNAL,EXTERNAL,1.28,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V1-S01-F13,"[-0.2, 6.2]"
+V1,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,32.48,"[0.15, 5.85]",,non-rectangular (union of rectangles),downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F14,"[0.15, 5.85]"
+V1,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.28,"[0.2, 5.8]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F15,"[-0.2, -0.15]"
+V1,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.28,"[-0.2, -0.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F16,"[0.2, 5.8]"
+V1,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.28,"[6.15, 6.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F17,"[0.2, 5.8]"
+V1,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.28,"[0.2, 5.8]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V1-S01-F18,"[6.15, 6.2]"
+V2,B01,+X,X,5.75,C02,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B01-F01,
+V2,B01,+Z,Z,3.3,S01,CONTACT,1.65,"[-0.15, 0.15]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-B01-F02,"[0.25, 5.75]"
+V2,B01,-X,X,0.25,C01,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B01-F03,
+V2,B01,+Y,Y,0.15,EXTERNAL,EXTERNAL,1.65,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B01-F04,"[0.25, 5.75]"
+V2,B01,-Y,Y,-0.15,EXTERNAL,EXTERNAL,1.65,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B01-F05,"[0.25, 5.75]"
+V2,B01,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.65,"[-0.15, 0.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-B01-F06,"[0.25, 5.75]"
+V2,B02,+Y,Y,5.75,C03,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B02-F01,"[5.85, 6.15]"
+V2,B02,+Z,Z,3.3,S01,CONTACT,1.65,"[0.25, 5.75]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-B02-F02,"[5.85, 6.15]"
+V2,B02,-Y,Y,0.25,C02,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B02-F03,"[5.85, 6.15]"
+V2,B02,+X,X,6.15,EXTERNAL,EXTERNAL,1.65,"[0.25, 5.75]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B02-F04,
+V2,B02,-X,X,5.85,EXTERNAL,EXTERNAL,1.65,"[0.25, 5.75]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B02-F05,
+V2,B02,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.65,"[0.25, 5.75]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-B02-F06,"[5.85, 6.15]"
+V2,B03,+X,X,5.75,C03,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B03-F01,
+V2,B03,+Z,Z,3.3,S01,CONTACT,1.65,"[5.85, 6.15]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-B03-F02,"[0.25, 5.75]"
+V2,B03,-X,X,0.25,C04,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B03-F03,
+V2,B03,+Y,Y,6.15,EXTERNAL,EXTERNAL,1.65,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B03-F04,"[0.25, 5.75]"
+V2,B03,-Y,Y,5.85,EXTERNAL,EXTERNAL,1.65,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B03-F05,"[0.25, 5.75]"
+V2,B03,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.65,"[5.85, 6.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-B03-F06,"[0.25, 5.75]"
+V2,B04,+Y,Y,5.75,C04,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B04-F01,"[-0.15, 0.15]"
+V2,B04,+Z,Z,3.3,S01,CONTACT,1.65,"[0.25, 5.75]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-B04-F02,"[-0.15, 0.15]"
+V2,B04,-Y,Y,0.25,C01,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B04-F03,"[-0.15, 0.15]"
+V2,B04,+X,X,0.15,EXTERNAL,EXTERNAL,1.65,"[0.25, 5.75]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B04-F04,
+V2,B04,-X,X,-0.15,EXTERNAL,EXTERNAL,1.65,"[0.25, 5.75]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-B04-F05,
+V2,B04,-Z,Z,3.0,EXTERNAL,EXTERNAL,1.65,"[0.25, 5.75]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-B04-F06,"[-0.15, 0.15]"
+V2,C01,+X,X,-0.2,S01,CONTACT,0.09,"[-0.2, 0.25]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C01-F01,
+V2,C01,+X,X,0.25,B01,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C01-F02,
+V2,C01,+Y,Y,-0.2,S01,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C01-F03,"[-0.2, 0.25]"
+V2,C01,+Y,Y,0.25,B04,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C01-F04,"[-0.15, 0.15]"
+V2,C01,+Z,Z,3.3,S01,CONTACT,0.2025,"[-0.2, 0.25]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-C01-F05,"[-0.2, 0.25]"
+V2,C01,+X,X,0.25,EXTERNAL,EXTERNAL,1.57,"[-0.25, 0.25]","[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C01-F06,
+V2,C01,+Y,Y,0.25,EXTERNAL,EXTERNAL,1.57,,"[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C01-F07,"[-0.25, 0.25]"
+V2,C01,+Z,Z,3.5,EXTERNAL,EXTERNAL,0.0475,"[-0.25, 0.25]",,non-rectangular (union of rectangles),upward-facing (top),NOT_DETERMINED (Nandini),V2-C01-F08,"[-0.25, 0.25]"
+V2,C01,-X,X,-0.25,EXTERNAL,EXTERNAL,1.75,"[-0.25, 0.25]","[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C01-F09,
+V2,C01,-Y,Y,-0.25,EXTERNAL,EXTERNAL,1.75,,"[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C01-F10,"[-0.25, 0.25]"
+V2,C01,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.25,"[-0.25, 0.25]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V2-C01-F11,"[-0.25, 0.25]"
+V2,C02,+Y,Y,-0.2,S01,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C02-F01,"[5.75, 6.2]"
+V2,C02,+Y,Y,0.25,B02,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C02-F02,"[5.85, 6.15]"
+V2,C02,+Z,Z,3.3,S01,CONTACT,0.2025,"[-0.2, 0.25]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-C02-F03,"[5.75, 6.2]"
+V2,C02,-X,X,5.75,B01,CONTACT,0.09,"[-0.15, 0.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C02-F04,
+V2,C02,-X,X,6.2,S01,CONTACT,0.09,"[-0.2, 0.25]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C02-F05,
+V2,C02,+X,X,6.25,EXTERNAL,EXTERNAL,1.75,"[-0.25, 0.25]","[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C02-F06,
+V2,C02,+Y,Y,0.25,EXTERNAL,EXTERNAL,1.57,,"[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C02-F07,"[5.75, 6.25]"
+V2,C02,+Z,Z,3.5,EXTERNAL,EXTERNAL,0.0475,"[-0.25, 0.25]",,non-rectangular (union of rectangles),upward-facing (top),NOT_DETERMINED (Nandini),V2-C02-F08,"[5.75, 6.25]"
+V2,C02,-X,X,5.75,EXTERNAL,EXTERNAL,1.57,"[-0.25, 0.25]","[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C02-F09,
+V2,C02,-Y,Y,-0.25,EXTERNAL,EXTERNAL,1.75,,"[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C02-F10,"[5.75, 6.25]"
+V2,C02,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.25,"[-0.25, 0.25]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V2-C02-F11,"[5.75, 6.25]"
+V2,C03,+Z,Z,3.3,S01,CONTACT,0.2025,"[5.75, 6.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-C03-F01,"[5.75, 6.2]"
+V2,C03,-X,X,5.75,B03,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C03-F02,
+V2,C03,-X,X,6.2,S01,CONTACT,0.09,"[5.75, 6.2]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C03-F03,
+V2,C03,-Y,Y,5.75,B02,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C03-F04,"[5.85, 6.15]"
+V2,C03,-Y,Y,6.2,S01,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C03-F05,"[5.75, 6.2]"
+V2,C03,+X,X,6.25,EXTERNAL,EXTERNAL,1.75,"[5.75, 6.25]","[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C03-F06,
+V2,C03,+Y,Y,6.25,EXTERNAL,EXTERNAL,1.75,,"[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C03-F07,"[5.75, 6.25]"
+V2,C03,+Z,Z,3.5,EXTERNAL,EXTERNAL,0.0475,"[5.75, 6.25]",,non-rectangular (union of rectangles),upward-facing (top),NOT_DETERMINED (Nandini),V2-C03-F08,"[5.75, 6.25]"
+V2,C03,-X,X,5.75,EXTERNAL,EXTERNAL,1.57,"[5.75, 6.25]","[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C03-F09,
+V2,C03,-Y,Y,5.75,EXTERNAL,EXTERNAL,1.57,,"[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C03-F10,"[5.75, 6.25]"
+V2,C03,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.25,"[5.75, 6.25]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V2-C03-F11,"[5.75, 6.25]"
+V2,C04,+X,X,-0.2,S01,CONTACT,0.09,"[5.75, 6.2]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C04-F01,
+V2,C04,+X,X,0.25,B03,CONTACT,0.09,"[5.85, 6.15]","[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C04-F02,
+V2,C04,+Z,Z,3.3,S01,CONTACT,0.2025,"[5.75, 6.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-C04-F03,"[-0.2, 0.25]"
+V2,C04,-Y,Y,5.75,B04,CONTACT,0.09,,"[3.0, 3.3]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C04-F04,"[-0.15, 0.15]"
+V2,C04,-Y,Y,6.2,S01,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C04-F05,"[-0.2, 0.25]"
+V2,C04,+X,X,0.25,EXTERNAL,EXTERNAL,1.57,"[5.75, 6.25]","[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C04-F06,
+V2,C04,+Y,Y,6.25,EXTERNAL,EXTERNAL,1.75,,"[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C04-F07,"[-0.25, 0.25]"
+V2,C04,+Z,Z,3.5,EXTERNAL,EXTERNAL,0.0475,"[5.75, 6.25]",,non-rectangular (union of rectangles),upward-facing (top),NOT_DETERMINED (Nandini),V2-C04-F08,"[-0.25, 0.25]"
+V2,C04,-X,X,-0.25,EXTERNAL,EXTERNAL,1.75,"[5.75, 6.25]","[0.0, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-C04-F09,
+V2,C04,-Y,Y,5.75,EXTERNAL,EXTERNAL,1.57,,"[0.0, 3.5]",non-rectangular (union of rectangles),vertical side,NOT_DETERMINED (Nandini),V2-C04-F10,"[-0.25, 0.25]"
+V2,C04,-Z,Z,0.0,EXTERNAL,EXTERNAL,0.25,"[5.75, 6.25]",,rectangle,downward-facing (soffit/underside) at z=0 base (no foundation element modelled),NOT_DETERMINED (Nandini),V2-C04-F11,"[-0.25, 0.25]"
+V2,S01,+X,X,6.2,C02,CONTACT,0.09,"[-0.2, 0.25]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F01,
+V2,S01,+X,X,6.2,C03,CONTACT,0.09,"[5.75, 6.2]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F02,
+V2,S01,+Y,Y,6.2,C03,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F03,"[5.75, 6.2]"
+V2,S01,+Y,Y,6.2,C04,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F04,"[-0.2, 0.25]"
+V2,S01,-X,X,-0.2,C01,CONTACT,0.09,"[-0.2, 0.25]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F05,
+V2,S01,-X,X,-0.2,C04,CONTACT,0.09,"[5.75, 6.2]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F06,
+V2,S01,-Y,Y,-0.2,C01,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F07,"[-0.2, 0.25]"
+V2,S01,-Y,Y,-0.2,C02,CONTACT,0.09,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F08,"[5.75, 6.2]"
+V2,S01,-Z,Z,3.3,B01,CONTACT,1.65,"[-0.15, 0.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F09,"[0.25, 5.75]"
+V2,S01,-Z,Z,3.3,B02,CONTACT,1.65,"[0.25, 5.75]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F10,"[5.85, 6.15]"
+V2,S01,-Z,Z,3.3,B03,CONTACT,1.65,"[5.85, 6.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F11,"[0.25, 5.75]"
+V2,S01,-Z,Z,3.3,B04,CONTACT,1.65,"[0.25, 5.75]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F12,"[-0.15, 0.15]"
+V2,S01,-Z,Z,3.3,C01,CONTACT,0.2025,"[-0.2, 0.25]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F13,"[-0.2, 0.25]"
+V2,S01,-Z,Z,3.3,C02,CONTACT,0.2025,"[-0.2, 0.25]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F14,"[5.75, 6.2]"
+V2,S01,-Z,Z,3.3,C03,CONTACT,0.2025,"[5.75, 6.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F15,"[5.75, 6.2]"
+V2,S01,-Z,Z,3.3,C04,CONTACT,0.2025,"[5.75, 6.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F16,"[-0.2, 0.25]"
+V2,S01,+X,X,6.2,EXTERNAL,EXTERNAL,1.1,"[0.25, 5.75]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F17,
+V2,S01,+Y,Y,6.2,EXTERNAL,EXTERNAL,1.1,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F18,"[0.25, 5.75]"
+V2,S01,+Z,Z,3.5,EXTERNAL,EXTERNAL,40.96,"[-0.2, 6.2]",,rectangle,upward-facing (top),NOT_DETERMINED (Nandini),V2-S01-F19,"[-0.2, 6.2]"
+V2,S01,-X,X,-0.2,EXTERNAL,EXTERNAL,1.1,"[0.25, 5.75]","[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F20,
+V2,S01,-Y,Y,-0.2,EXTERNAL,EXTERNAL,1.1,,"[3.3, 3.5]",rectangle,vertical side,NOT_DETERMINED (Nandini),V2-S01-F21,"[0.25, 5.75]"
+V2,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,32.45,"[0.15, 5.85]",,non-rectangular (union of rectangles),downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F22,"[0.15, 5.85]"
+V2,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.275,"[0.25, 5.75]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F23,"[-0.2, -0.15]"
+V2,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.275,"[-0.2, -0.15]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F24,"[0.25, 5.75]"
+V2,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.275,"[0.25, 5.75]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F25,"[6.15, 6.2]"
+V2,S01,-Z,Z,3.3,EXTERNAL,EXTERNAL,0.275,"[6.15, 6.2]",,rectangle,downward-facing (soffit/underside),NOT_DETERMINED (Nandini),V2-S01-F26,"[0.25, 5.75]"

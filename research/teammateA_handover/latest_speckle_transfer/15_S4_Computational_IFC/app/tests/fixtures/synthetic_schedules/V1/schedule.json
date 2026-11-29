@@ -1,0 +1,277 @@
+{
+ "contract_version": "pmi-schedule/1",
+ "project_id": "SYNTHETIC-PROJECT",
+ "model_version_id": "SYNTHETIC-MV-V1",
+ "source_ifc_sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+ "activities": [
+  {
+   "activity_id": "SYNTHETIC-A1",
+   "reference_id": "SYNTHETIC-FORM-COLS",
+   "ifc_global_id": null,
+   "canonical_element_id": null,
+   "work_package_id": "SYNTHETIC-PKG-COLS",
+   "kind": "productive",
+   "baseline": {
+    "start": "2099-01-05T08:00+01:00",
+    "finish": "2099-01-05T16:00+01:00",
+    "late_start": "2099-01-05T08:00+01:00",
+    "late_finish": "2099-01-05T16:00+01:00",
+    "working_minutes": 60,
+    "elapsed_minutes": 60,
+    "cpm_critical": true
+   },
+   "optimized": {
+    "start": "2099-01-05T08:00+01:00",
+    "finish": "2099-01-05T16:00+01:00",
+    "segments": [
+     [
+      "2099-01-05T08:00+01:00",
+      "2099-01-05T16:00+01:00"
+     ]
+    ],
+    "working_minutes": 60,
+    "elapsed_minutes": 60
+   },
+   "input_state": "hypothetical_fixture",
+   "approval_ids": [
+    "SYNTHETIC-AP"
+   ],
+   "direct_reference_cost_eur": 1.0,
+   "engineering_quantity": null,
+   "evidence_ref": "SYNTHETIC",
+   "selected_mode": null
+  },
+  {
+   "activity_id": "SYNTHETIC-A2",
+   "reference_id": "SYNTHETIC-CONC-C01",
+   "ifc_global_id": "1q9w92yLH2X9pK57tttiAJ",
+   "canonical_element_id": null,
+   "work_package_id": "SYNTHETIC-PKG-COLS",
+   "kind": "productive",
+   "baseline": {
+    "start": "2099-01-06T08:00+01:00",
+    "finish": "2099-01-06T12:00+01:00",
+    "late_start": "2099-01-06T08:00+01:00",
+    "late_finish": "2099-01-06T12:00+01:00",
+    "working_minutes": 60,
+    "elapsed_minutes": 60,
+    "cpm_critical": true
+   },
+   "optimized": {
+    "start": "2099-01-06T08:00+01:00",
+    "finish": "2099-01-06T12:00+01:00",
+    "segments": [
+     [
+      "2099-01-06T08:00+01:00",
+      "2099-01-06T12:00+01:00"
+     ]
+    ],
+    "working_minutes": 60,
+    "elapsed_minutes": 60
+   },
+   "input_state": "hypothetical_fixture",
+   "approval_ids": [
+    "SYNTHETIC-AP"
+   ],
+   "direct_reference_cost_eur": 1.0,
+   "engineering_quantity": null,
+   "evidence_ref": "SYNTHETIC",
+   "selected_mode": null
+  },
+  {
+   "activity_id": "SYNTHETIC-A3",
+   "reference_id": "SYNTHETIC-HOLD-C01",
+   "ifc_global_id": "1q9w92yLH2X9pK57tttiAJ",
+   "canonical_element_id": null,
+   "work_package_id": "SYNTHETIC-PKG-COLS",
+   "kind": "elapsed_hold",
+   "baseline": {
+    "start": "2099-01-06T12:00+01:00",
+    "finish": "2099-01-07T12:00+01:00",
+    "late_start": "2099-01-06T12:00+01:00",
+    "late_finish": "2099-01-07T12:00+01:00",
+    "working_minutes": 60,
+    "elapsed_minutes": 60,
+    "cpm_critical": false
+   },
+   "optimized": {
+    "start": "2099-01-06T12:00+01:00",
+    "finish": "2099-01-07T12:00+01:00",
+    "segments": [
+     [
+      "2099-01-06T12:00+01:00",
+      "2099-01-07T12:00+01:00"
+     ]
+    ],
+    "working_minutes": 60,
+    "elapsed_minutes": 60
+   },
+   "input_state": "hypothetical_fixture",
+   "approval_ids": [
+    "SYNTHETIC-AP"
+   ],
+   "direct_reference_cost_eur": 1.0,
+   "engineering_quantity": null,
+   "evidence_ref": "SYNTHETIC",
+   "selected_mode": null
+  },
+  {
+   "activity_id": "SYNTHETIC-A5",
+   "reference_id": "SYNTHETIC-FORM-B01",
+   "ifc_global_id": "0zxRDM5ED8AxdTswzzoyhG",
+   "canonical_element_id": null,
+   "work_package_id": "SYNTHETIC-PKG-B01",
+   "kind": "productive",
+   "baseline": {
+    "start": "2099-01-07T12:00+01:00",
+    "finish": "2099-01-08T16:00+01:00",
+    "late_start": "2099-01-07T12:00+01:00",
+    "late_finish": "2099-01-08T16:00+01:00",
+    "working_minutes": 60,
+    "elapsed_minutes": 60,
+    "cpm_critical": true
+   },
+   "optimized": {
+    "start": "2099-01-07T12:00+01:00",
+    "finish": "2099-01-08T16:00+01:00",
+    "segments": [
+     [
+      "2099-01-07T12:00+01:00",
+      "2099-01-08T16:00+01:00"
+     ]
+    ],
+    "working_minutes": 60,
+    "elapsed_minutes": 60
+   },
+   "input_state": "hypothetical_fixture",
+   "approval_ids": [
+    "SYNTHETIC-AP"
+   ],
+   "direct_reference_cost_eur": 1.0,
+   "engineering_quantity": null,
+   "evidence_ref": "SYNTHETIC",
+   "selected_mode": null
+  },
+  {
+   "activity_id": "SYNTHETIC-A4",
+   "reference_id": "SYNTHETIC-INSP-B02-B03",
+   "ifc_global_id": null,
+   "canonical_element_id": null,
+   "work_package_id": null,
+   "kind": "inspection",
+   "baseline": {
+    "start": "2099-01-08T08:00+01:00",
+    "finish": "2099-01-09T10:00+01:00",
+    "late_start": "2099-01-08T08:00+01:00",
+    "late_finish": "2099-01-09T10:00+01:00",
+    "working_minutes": 60,
+    "elapsed_minutes": 60,
+    "cpm_critical": false
+   },
+   "optimized": {
+    "start": "2099-01-08T08:00+01:00",
+    "finish": "2099-01-09T10:00+01:00",
+    "segments": [
+     [
+      "2099-01-08T08:00+01:00",
+      "2099-01-09T10:00+01:00"
+     ]
+    ],
+    "working_minutes": 60,
+    "elapsed_minutes": 60
+   },
+   "input_state": "hypothetical_fixture",
+   "approval_ids": [
+    "SYNTHETIC-AP"
+   ],
+   "direct_reference_cost_eur": 1.0,
+   "engineering_quantity": null,
+   "evidence_ref": "SYNTHETIC",
+   "selected_mode": null
+  }
+ ],
+ "work_packages": [
+  {
+   "id": "SYNTHETIC-PKG-COLS",
+   "family": "COL",
+   "global_ids": [
+    "1q9w92yLH2X9pK57tttiAJ",
+    "3300177xbB3P5AOMkNew$$",
+    "3iaIMNC$99zwYSETIMq3JB",
+    "0FdNrAFPL18BaX$wvtF$nG"
+   ],
+   "activity_ids": [
+    "SYNTHETIC-A1",
+    "SYNTHETIC-A2",
+    "SYNTHETIC-A3"
+   ]
+  },
+  {
+   "id": "SYNTHETIC-PKG-B01",
+   "family": "BEAM",
+   "global_ids": [
+    "0zxRDM5ED8AxdTswzzoyhG"
+   ],
+   "activity_ids": [
+    "SYNTHETIC-A5"
+   ]
+  }
+ ],
+ "element_quantities": [],
+ "dependencies": [],
+ "cpm": {
+  "critical_activity_ids": [
+   "SYNTHETIC-A1",
+   "SYNTHETIC-A2",
+   "SYNTHETIC-A5"
+  ],
+  "critical_edges": [],
+  "makespan_minutes": 1000
+ },
+ "proof": {
+  "status": "OPTIMAL",
+  "schedule_scope": "complete_project",
+  "project_makespan_minutes": 1000,
+  "lower_bound_minutes": 1000,
+  "optimality_gap": 0.0
+ },
+ "internal_timestamp_validated": true,
+ "cost": {
+  "scope": "direct_reference_only",
+  "currency": "EUR",
+  "total_direct_reference_eur": 5.0
+ },
+ "pending_approvals": [
+  {
+   "approval_id": "SYNTHETIC-AP",
+   "status": "PENDING"
+  }
+ ],
+ "resource_input": {
+  "SYNTHETIC-CREW": {
+   "resource_id": "SYNTHETIC-CREW",
+   "capacity": 2
+  }
+ },
+ "resource_occupancy": [
+  {
+   "resource_id": "SYNTHETIC-CREW",
+   "holder_id": "SYNTHETIC-A2",
+   "occupancy_basis": "SYNTHETIC",
+   "demand": 1,
+   "unit": "SYNTHETIC-unit",
+   "start": "2099-01-06T08:00+01:00",
+   "finish": "2099-01-06T12:00+01:00"
+  },
+  {
+   "resource_id": "SYNTHETIC-CREW",
+   "holder_id": "SYNTHETIC-A5",
+   "occupancy_basis": "SYNTHETIC",
+   "demand": 1,
+   "unit": "SYNTHETIC-unit",
+   "start": "2099-01-07T12:00+01:00",
+   "finish": "2099-01-08T16:00+01:00"
+  }
+ ],
+ "real_project_eligible": false
+}

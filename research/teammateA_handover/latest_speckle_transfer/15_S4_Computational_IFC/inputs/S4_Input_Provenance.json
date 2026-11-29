@@ -1,0 +1,66 @@
+{
+  "description": "Accepted S1 IFC4 prototypes, copied byte-exact. They are inputs only and are never modified.",
+  "speckle": {
+    "server": "https://app.speckle.systems",
+    "project": "ee5d87be2f",
+    "model": "a23d927f70",
+    "versions": {
+      "V1": "dc8f18a010",
+      "V2": "42e005c4d4"
+    }
+  },
+  "files": {
+    "V1": {
+      "file": "inputs/accepted_prototypes/S1_V1_prototype_IFC4.ifc",
+      "original": "12_S1_Speckle_Interoperability/ifc_prototype/S1_V1_prototype_IFC4.ifc",
+      "sha256_original": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+      "sha256_copy": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+      "accepted_sha256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+      "match": true,
+      "registered_in": [
+        "12_S1_Speckle_Interoperability/ifc_prototype/S1_IFC_Prototype_Audit.json",
+        "14_S3_Integration_Handover/S3_IFC_Prototype_Register.json",
+        "14_S3_Integration_Handover/S3_SHA256_Manifest.json"
+      ]
+    },
+    "V2": {
+      "file": "inputs/accepted_prototypes/S1_V2_prototype_IFC4.ifc",
+      "original": "12_S1_Speckle_Interoperability/ifc_prototype/S1_V2_prototype_IFC4.ifc",
+      "sha256_original": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+      "sha256_copy": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+      "accepted_sha256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+      "match": true,
+      "registered_in": [
+        "12_S1_Speckle_Interoperability/ifc_prototype/S1_IFC_Prototype_Audit.json",
+        "14_S3_Integration_Handover/S3_IFC_Prototype_Register.json",
+        "14_S3_Integration_Handover/S3_SHA256_Manifest.json"
+      ]
+    }
+  },
+  "reference_files": {
+    "S1_PMI_Normalized_dc8f18a010.json": {
+      "original": "12_S1_Speckle_Interoperability/normalized/S1_PMI_Normalized_dc8f18a010.json",
+      "sha256_original": "425a35bb55c5ed9eadca5c41bc5a6453eaf08d1ae78b6db529d1bd86dabf7d5f",
+      "sha256_copy": "425a35bb55c5ed9eadca5c41bc5a6453eaf08d1ae78b6db529d1bd86dabf7d5f",
+      "match": true
+    },
+    "S1_PMI_Normalized_42e005c4d4.json": {
+      "original": "12_S1_Speckle_Interoperability/normalized/S1_PMI_Normalized_42e005c4d4.json",
+      "sha256_original": "3b0517d6aea3a416bc21398171f4d0ccde0c54f8faef819b687829dc34c369e6",
+      "sha256_copy": "3b0517d6aea3a416bc21398171f4d0ccde0c54f8faef819b687829dc34c369e6",
+      "match": true
+    },
+    "S1_Quantity_Reconciliation.csv": {
+      "original": "12_S1_Speckle_Interoperability/handover/S1_Quantity_Reconciliation.csv",
+      "sha256_original": "511e8e537d24d48f0997bad8a9bae83a7824f7a13abe37feed3d29ff428c40f1",
+      "sha256_copy": "511e8e537d24d48f0997bad8a9bae83a7824f7a13abe37feed3d29ff428c40f1",
+      "match": true
+    },
+    "S3_Identity_Crosswalk.csv": {
+      "original": "14_S3_Integration_Handover/S3_Identity_Crosswalk.csv",
+      "sha256_original": "6ebd69ad2c629ef077118692da99ad29e39aa313e0e371e6dc7b46f584248a51",
+      "sha256_copy": "6ebd69ad2c629ef077118692da99ad29e39aa313e0e371e6dc7b46f584248a51",
+      "match": true
+    }
+  }
+}

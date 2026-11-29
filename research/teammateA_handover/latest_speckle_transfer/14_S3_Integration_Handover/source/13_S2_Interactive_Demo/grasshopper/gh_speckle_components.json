@@ -1,0 +1,1410 @@
+{
+  "rhino": "8.37.26307.15001",
+  "steps": [
+    "Grasshopper loaded via GetPlugInObject('Grasshopper').LoadEditor()"
+  ],
+  "components": [
+    {
+      "name": "Load",
+      "nickname": "L",
+      "category": "Speckle",
+      "subcategory": "    Models",
+      "guid": "9ca2f082-b706-4cb0-922f-356ae339e434",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Load a model from Speckle",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Speckle Collection"
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Receive.ReceiveArtefactAsyncComponent"
+    },
+    {
+      "name": "Load (legacy)",
+      "nickname": "L",
+      "category": "Speckle",
+      "subcategory": "    Models",
+      "guid": "1587df34-83e5-4afe-b42e-f7c5c37ecd68",
+      "kind": "CompiledObject",
+      "obsolete": true,
+      "description": "Load a model from Speckle. Deprecated - use the new Load component.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Speckle Collection"
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo"
+        },
+        {
+          "name": "Proxies",
+          "nick": "proxies",
+          "type": "Speckle property group goo"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Receive.ReceiveAsyncComponent"
+    },
+    {
+      "name": "Publish",
+      "nickname": "P",
+      "category": "Speckle",
+      "subcategory": "    Models",
+      "guid": "5d0069ff-827e-4d43-8087-6f7f5c70812f",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Publish a collection to Speckle",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": false
+        },
+        {
+          "name": "Version Message",
+          "nick": "versionMessage",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource"
+        },
+        {
+          "name": "Version ID",
+          "nick": "V",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Send.SendArtefactAsyncComponent"
+    },
+    {
+      "name": "Publish (legacy)",
+      "nickname": "P",
+      "category": "Speckle",
+      "subcategory": "    Models",
+      "guid": "52481972-7867-404f-8d9f-e1481183f355",
+      "kind": "CompiledObject",
+      "obsolete": true,
+      "description": "Publish a collection to Speckle. Deprecated - use the new Publish component.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": false
+        },
+        {
+          "name": "Version Message",
+          "nick": "versionMessage",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource"
+        },
+        {
+          "name": "Version ID",
+          "nick": "V",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Send.SendAsyncComponent"
+    },
+    {
+      "name": "Sign In",
+      "nickname": "SI",
+      "category": "Speckle",
+      "subcategory": "    Models",
+      "guid": "c8ede281-acdf-49bf-8611-e9579be1bd41",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Sign in to a Speckle Account",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Server Url",
+          "nick": "Url",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Accounts",
+          "nick": "Accounts",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.AccountManagerComponent"
+    },
+    {
+      "name": "Speckle Model",
+      "nickname": "SM",
+      "category": "Speckle",
+      "subcategory": "    Models",
+      "guid": "9638b3b5-c469-4570-b69f-686d8da5c48d",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "User selectable model from Speckle",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Url",
+          "nick": "Url",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.SpeckleSelectModelComponent"
+    },
+    {
+      "name": "Collection Selector",
+      "nickname": "cSelect",
+      "category": "Speckle",
+      "subcategory": "   Collections",
+      "guid": "65fc4d58-2209-41b6-9b22-be51c8b28604",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Allows you to select a set of collection paths for querying. Right-click for 'Auto-select all items' option.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Collections.CollectionPathsSelector"
+    },
+    {
+      "name": "Collections by Name",
+      "nickname": "CbN",
+      "category": "Speckle",
+      "subcategory": "   Collections",
+      "guid": "7e8f9a1b-2c3d-4e5f-6a7b-8c9d0e1f2a3b",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Creates collections by matching name tree structure to objects tree structure. Each branch in the names tree corresponds to the same-path branch in the objects tree.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Names",
+          "nick": "N",
+          "type": "Text",
+          "access": "tree",
+          "optional": false
+        },
+        {
+          "name": "Objects",
+          "nick": "O",
+          "type": "Generic Data",
+          "access": "tree",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Collection",
+          "nick": "C",
+          "type": "Speckle Collection"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Collections.CollectionsByName"
+    },
+    {
+      "name": "Create Collection",
+      "nickname": "cC",
+      "category": "Speckle",
+      "subcategory": "   Collections",
+      "guid": "bdce743e-7bdb-479b-aa81-19854ab5a254",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Creates a new Collection",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Sub-Collection 1",
+          "nick": "Sub-Collection 1",
+          "type": "Generic Data",
+          "access": "tree",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Collection",
+          "nick": "C",
+          "type": "Speckle Collection"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Collections.CreateCollection"
+    },
+    {
+      "name": "Expand Collection",
+      "nickname": "eC",
+      "category": "Speckle",
+      "subcategory": "   Collections",
+      "guid": "69bc8cfb-a72f-4a83-9263-f3399dda2e5e",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Expands a Collection into its children",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Collection",
+          "nick": "C",
+          "type": "Speckle Collection",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Collections.ExpandCollection"
+    },
+    {
+      "name": "Create Properties",
+      "nickname": "CP",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "a3fd5cbf-dfb0-44df-9988-04466eb8e5e6",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Creates a set of properties for Speckle objects",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Property 1",
+          "nick": "Property 1",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.CreateSpeckleProperties"
+    },
+    {
+      "name": "Expand Properties",
+      "nickname": "eP",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "474f4699-d641-444f-bc78-e22aaf40b240",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Expands Speckle Properties into their individual outputs with correct access types",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.ExpandSpeckleProperties"
+    },
+    {
+      "name": "Explore",
+      "nickname": "Ex",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "92a14fc0-6725-47f7-9cdf-11d528fbb5b5",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Discovers what the model graph knows about an object or collection",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Object",
+          "nick": "O",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.ExploreComponent"
+    },
+    {
+      "name": "Filter Objects",
+      "nickname": "fO",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "26aea046-4dd4-4f61-8251-e92a6d2ac880",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Filters a list of Speckle Objects according to inputs. Filter methods: Equals (default), StartsWith(<), EndsWith(>) , Contains(?), Regex(;)",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Objects",
+          "nick": "O",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": false
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Property Key",
+          "nick": "K",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Property Value",
+          "nick": "V",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Material Name",
+          "nick": "M",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Objects",
+          "nick": "O",
+          "type": "Generic Data"
+        },
+        {
+          "name": "Culled Objects",
+          "nick": "co",
+          "type": "Generic Data"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.FilterSpeckleObjects"
+    },
+    {
+      "name": "Property Selector",
+      "nickname": "pSelect",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "8882be3a-81f1-4416-b420-58d69e4cc8f1",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Allows you to select a set of property keys for querying. Right-click for 'Auto-select all items' option.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.PropertyGroupPathsSelector"
+    },
+    {
+      "name": "Query Properties",
+      "nickname": "qP",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "116f08a5-baa7-45b3-b6c8-469e452c9ac7",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Retrieves the values of the Properties at the specified keys",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Keys",
+          "nick": "K",
+          "type": "Text",
+          "access": "list",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Values",
+          "nick": "V",
+          "type": "Generic Data"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.QueryProperties"
+    },
+    {
+      "name": "Query Speckle Objects",
+      "nickname": "qO",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "77caee94-f0b9-4611-897c-71f2a22ba311",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Retrieves the Speckle objects inside a Speckle collection satisfying the input conditions",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Collection",
+          "nick": "C",
+          "type": "Speckle Collection",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Path",
+          "nick": "P",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Objects",
+          "nick": "O",
+          "type": "Generic Data"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.QuerySpeckleObjects"
+    },
+    {
+      "name": "Speckle Block Definition",
+      "nickname": "SBD",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "8d2e3f4a-1b5c-4e7f-9a8b-3c6d9e2f1a4b",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Create or modify a Speckle Block Definition",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Block Definition",
+          "nick": "BD",
+          "type": "Speckle Block Definition",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Geometry",
+          "nick": "G",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Block Definition",
+          "nick": "BD",
+          "type": "Speckle Block Definition"
+        },
+        {
+          "name": "Geometry",
+          "nick": "G",
+          "type": "Generic Data"
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpeckleBlockDefinitionPassthrough"
+    },
+    {
+      "name": "Speckle Block Instance",
+      "nickname": "SBI",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "2f8a9b1c-3d4e-5f6a-7b8c-9d0e1f2a3b4c",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Create or modify a Speckle Block Instance",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Block Instance",
+          "nick": "BI",
+          "type": "Speckle Block Instance",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Definition",
+          "nick": "D",
+          "type": "Speckle Block Definition",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Transform",
+          "nick": "T",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Color",
+          "nick": "c",
+          "type": "Colour",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Material",
+          "nick": "m",
+          "type": "Speckle Material",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Block Instance",
+          "nick": "BI",
+          "type": "Speckle Block Instance"
+        },
+        {
+          "name": "Definition",
+          "nick": "D",
+          "type": "Speckle Block Definition"
+        },
+        {
+          "name": "Transform",
+          "nick": "T",
+          "type": "Generic Data"
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text"
+        },
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo"
+        },
+        {
+          "name": "Color",
+          "nick": "c",
+          "type": "Colour"
+        },
+        {
+          "name": "Material",
+          "nick": "M",
+          "type": "Speckle Material"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpeckleBlockInstancePassthrough"
+    },
+    {
+      "name": "Speckle Geometry",
+      "nickname": "SG",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "6b4e1d07-9a83-4f2c-b5d1-7e0c3a9f4128",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Create or modify a Speckle Geometry. Name and properties live on the Speckle Object that contains it.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Geometry",
+          "nick": "SG",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Geometry",
+          "nick": "G",
+          "type": "Geometry",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Color",
+          "nick": "c",
+          "type": "Colour",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Material",
+          "nick": "m",
+          "type": "Speckle Material",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Geometry",
+          "nick": "SG",
+          "type": "Generic Data"
+        },
+        {
+          "name": "Geometry",
+          "nick": "G",
+          "type": "Geometry"
+        },
+        {
+          "name": "Color",
+          "nick": "c",
+          "type": "Colour"
+        },
+        {
+          "name": "Material",
+          "nick": "M",
+          "type": "Speckle Material"
+        },
+        {
+          "name": "Path",
+          "nick": "p",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpeckleGeometryPassthrough"
+    },
+    {
+      "name": "Speckle Geometry (legacy)",
+      "nickname": "SG",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "f9418610-acae-4417-b010-19ebea6a121f",
+      "kind": "CompiledObject",
+      "obsolete": true,
+      "description": "Create or modify a Speckle Geometry. Deprecated - use the new Speckle Geometry component.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Geometry",
+          "nick": "SG",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Geometry",
+          "nick": "G",
+          "type": "Geometry",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Color",
+          "nick": "c",
+          "type": "Colour",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Material",
+          "nick": "m",
+          "type": "Speckle Material",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Geometry",
+          "nick": "SG",
+          "type": "Generic Data"
+        },
+        {
+          "name": "Geometry",
+          "nick": "G",
+          "type": "Geometry"
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text"
+        },
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo"
+        },
+        {
+          "name": "Color",
+          "nick": "c",
+          "type": "Colour"
+        },
+        {
+          "name": "Material",
+          "nick": "M",
+          "type": "Speckle Material"
+        },
+        {
+          "name": "Path",
+          "nick": "p",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpeckleGeometryPassthroughLegacy"
+    },
+    {
+      "name": "Speckle Object",
+      "nickname": "SO",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "5ce8aa40-7706-4893-853d-4c77604548fa",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Create or modify a Speckle Object",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Object",
+          "nick": "SO",
+          "type": "Speckle Object",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Geometries",
+          "nick": "G",
+          "type": "Speckle Geometry",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Object",
+          "nick": "SO",
+          "type": "Speckle Object"
+        },
+        {
+          "name": "Geometries",
+          "nick": "G",
+          "type": "Speckle Geometry"
+        },
+        {
+          "name": "Name",
+          "nick": "N",
+          "type": "Text"
+        },
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo"
+        },
+        {
+          "name": "Path",
+          "nick": "p",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpeckleDataObjectPassthrough"
+    },
+    {
+      "name": "Speckle Properties",
+      "nickname": "SP",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "fed2298c-0d2b-4868-94b5-b8d17f9385a5",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Creates or modifies a set of properties for Speckle objects by keyvalue",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Keys",
+          "nick": "k",
+          "type": "Text",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Values",
+          "nick": "v",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Properties",
+          "nick": "P",
+          "type": "Speckle property group goo"
+        },
+        {
+          "name": "Keys",
+          "nick": "k",
+          "type": "Text"
+        },
+        {
+          "name": "Values",
+          "nick": "v",
+          "type": "Generic Data"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpecklePropertiesPassthrough"
+    },
+    {
+      "name": "Speckle Relation",
+      "nickname": "SR",
+      "category": "Speckle",
+      "subcategory": "  Objects",
+      "guid": "3b7c9e2d-5a41-4f8e-9d6c-1e0f2a8b7c54",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Relate a Speckle object to others. The object comes out as Related with the relations attached - publish that, not the original. Explore reads them back after a load.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Hosted",
+          "nick": "Hosted",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Host",
+          "nick": "Host",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Related Object",
+          "nick": "Related",
+          "type": "Generic Data"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Objects.SpeckleRelationComponent"
+    },
+    {
+      "name": "Speckle Block Definition",
+      "nickname": "SBD",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "c71be6ad-e27b-4e7f-87da-569d4dee77be",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Returns a Speckle Block definition.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleBlockDefinitionWrapperParam"
+    },
+    {
+      "name": "Speckle Block Instance",
+      "nickname": "SBI",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "938ccd6e-b202-4a0c-9d68-abd7683b0ede",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Represents a Speckle block instance",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleBlockInstanceParam"
+    },
+    {
+      "name": "Speckle Collection",
+      "nickname": "SCO",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "6e871d5b-b221-4992-882a-efe6796f3010",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "A Speckle collection, corresponding to layers in Rhino",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleCollectionParam"
+    },
+    {
+      "name": "Speckle Geometry",
+      "nickname": "SG",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "22fd5510-d5d3-4101-8727-153ffd329e4f",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Represents a Speckle Geometry",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleGeometryWrapperParam"
+    },
+    {
+      "name": "Speckle Material",
+      "nickname": "SM",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "1a08cf79-2072-4b14-9430-e4465ff0c0fe",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Represents a Speckle material",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleMaterialParam"
+    },
+    {
+      "name": "Speckle Model",
+      "nickname": "SM",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "e5421fc2-f10d-447f-bf23-5c934abdb2d3",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "A resource link to a Speckle Model",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleUrlModelResourceParam"
+    },
+    {
+      "name": "Speckle Object",
+      "nickname": "SO",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "47b930f9-587b-4a88-8ceb-19986e60ba61",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "A Speckle object with structured properties and one or more geometries",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleDataObjectParam"
+    },
+    {
+      "name": "Speckle Properties",
+      "nickname": "SP",
+      "category": "Speckle",
+      "subcategory": " Params",
+      "guid": "af4757c3-ba33-4acd-a92b-c80356043129",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Represents a set of Speckle Properties",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpecklePropertyGroupParam"
+    },
+    {
+      "name": "(Sync) Load",
+      "nickname": "sL",
+      "category": "Speckle",
+      "subcategory": "Dev",
+      "guid": "d0e35b24-d1f8-484b-b2b4-afb4ca3cee92",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Load a model from Speckle, synchronously",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Run",
+          "nick": "r",
+          "type": "Boolean",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Speckle Collection"
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Receive.ReceiveArtefactComponent"
+    },
+    {
+      "name": "(Sync) Load (legacy)",
+      "nickname": "sL",
+      "category": "Speckle",
+      "subcategory": "Dev",
+      "guid": "74954f59-b1b7-41fd-97de-4c6b005f2801",
+      "kind": "CompiledObject",
+      "obsolete": true,
+      "description": "Load a model from Speckle, synchronously. Deprecated - use the new (Sync) Load component.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Run",
+          "nick": "r",
+          "type": "Boolean",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Speckle Collection"
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo"
+        },
+        {
+          "name": "Proxies",
+          "nick": "proxies",
+          "type": "Speckle property group goo"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Receive.ReceiveComponent"
+    },
+    {
+      "name": "(Sync) Publish",
+      "nickname": "sP",
+      "category": "Speckle",
+      "subcategory": "Dev",
+      "guid": "d69e558e-fcd2-45b4-ab34-ee15f58d0b58",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Publish a collection to Speckle, synchronously",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": false
+        },
+        {
+          "name": "Version Message",
+          "nick": "versionMessage",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Run",
+          "nick": "r",
+          "type": "Boolean",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource"
+        },
+        {
+          "name": "Version ID",
+          "nick": "V",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Send.SendArtefactComponent"
+    },
+    {
+      "name": "(Sync) Publish (legacy)",
+      "nickname": "sP",
+      "category": "Speckle",
+      "subcategory": "Dev",
+      "guid": "0cf0d173-bdf0-4ac2-9157-02822b90e9fb",
+      "kind": "CompiledObject",
+      "obsolete": true,
+      "description": "Publish a collection to Speckle, synchronously. Deprecated - use the new (Sync) Publish component.",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Collection",
+          "nick": "collection",
+          "type": "Generic Data",
+          "access": "list",
+          "optional": false
+        },
+        {
+          "name": "Version Message",
+          "nick": "versionMessage",
+          "type": "Text",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Properties",
+          "nick": "properties",
+          "type": "Speckle property group goo",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Run",
+          "nick": "r",
+          "type": "Boolean",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource"
+        },
+        {
+          "name": "Version ID",
+          "nick": "V",
+          "type": "Text"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Operations.Send.SendComponent"
+    },
+    {
+      "name": "Deconstruct",
+      "nickname": "D",
+      "category": "Speckle",
+      "subcategory": "Dev",
+      "guid": "c491d26c-84cb-4684-8bd2-aa78d0f2fe53",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Deconstructs any Speckle param into its atomic parts",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Param",
+          "nick": "SP",
+          "type": "Generic Data",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Dev.DeconstructSpeckleParam"
+    },
+    {
+      "name": "Speckle Model URL with Token",
+      "nickname": "URL",
+      "category": "Speckle",
+      "subcategory": "Dev",
+      "guid": "18152ae4-4be7-46f0-9826-09061897a5cc",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Create a Speckle model link using URL and developer token",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "inputs": [
+        {
+          "name": "Speckle Url",
+          "nick": "Url",
+          "type": "Text",
+          "access": "item",
+          "optional": false
+        },
+        {
+          "name": "Speckle Token",
+          "nick": "Token",
+          "type": "Text",
+          "access": "item",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Speckle Model",
+          "nick": "SM",
+          "type": "SpeckleUrlModelResource"
+        }
+      ],
+      "class": "Speckle.Connectors.GrasshopperShared.Components.Dev.TokenUrlComponent"
+    },
+    {
+      "name": "Data",
+      "nickname": "Data",
+      "category": "Params",
+      "subcategory": "Primitive",
+      "guid": "a1b2c3d4-e5f6-7890-abcd-123456789abc",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Contains a collection of generic data",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleVariableParam"
+    },
+    {
+      "name": "Data",
+      "nickname": "Data",
+      "category": "Params",
+      "subcategory": "Primitive",
+      "guid": "d2b4713d-fe8b-4ef0-8445-b6096db15b24",
+      "kind": "CompiledObject",
+      "obsolete": false,
+      "description": "Contains a collection of generic data",
+      "assembly": "Speckle.Connectors.Grasshopper8.gha",
+      "class": "Speckle.Connectors.GrasshopperShared.Parameters.SpeckleOutputParam"
+    }
+  ],
+  "count": 40
+}

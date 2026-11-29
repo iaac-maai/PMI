@@ -1,0 +1,884 @@
+{
+  "version_id": "dc8f18a010",
+  "representation": "BUNDLE",
+  "receive_method": "operations.receive3",
+  "units": "m",
+  "bundle_meta": {
+    "schema_version": "1.2.0",
+    "produced_by": "rhino",
+    "producer_version": "8",
+    "sdk_name": "Speckle.Sdk (.NET)",
+    "sdk_version": "2026.9.0-beta.7",
+    "migrated_from_schema_version": null
+  },
+  "counts": {
+    "objects": 9,
+    "collections": 6,
+    "definitions": 0,
+    "levels": 0,
+    "materials": 1,
+    "geometries": 18
+  },
+  "collections": [
+    "PMI-Speckle-Structural-Test-01",
+    "Level 01",
+    "Slab",
+    "Beams",
+    "Level 00",
+    "Columns"
+  ],
+  "materials": [
+    "Concrete C30/37"
+  ],
+  "property_paths": [
+    "PMI_ID",
+    "PMI_CLASS",
+    "PMI_STOREY",
+    "PMI_MATERIAL",
+    "PMI_MODEL",
+    "PMI_AUTHORED_VERSION",
+    "PMI_SECTION",
+    "PMI_STATUS",
+    "area",
+    "volume"
+  ],
+  "elements": [
+    {
+      "application_id": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+      "name": "B01",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 01",
+        "Beams"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "B01",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 9.90000000000001,
+        "volume": 0.900000000000001
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "B01",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.900000036,
+            "volume_valid": true,
+            "bbox_min": [
+              0.0,
+              -0.150000006,
+              3.0
+            ],
+            "bbox_max": [
+              6.0,
+              0.150000006,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "18c639f1864d8e7abe84c6755ce0f51a0c5087357383af0649120e311e429663",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "431a9e37-6f6e-4312-905d-2664c0ed97f7",
+            "bbox_min": [
+              0.0,
+              -0.15,
+              3.0
+            ],
+            "bbox_max": [
+              6.0,
+              0.15,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+      "name": "B02",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:9e7185c0-20c6-4a8f-8376-5d9322406c28",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 01",
+        "Beams"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "B02",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 9.900000000000013,
+        "volume": 0.900000000000005
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "B02",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.90000057,
+            "volume_valid": true,
+            "bbox_min": [
+              5.849999905,
+              0.0,
+              3.0
+            ],
+            "bbox_max": [
+              6.150000095,
+              6.0,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "cfd43f76608910e0594792ba29e5d03c3458bd715384e614f99c3472fce71f81",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "cae4919d-970e-4508-8d03-7885800e4069",
+            "bbox_min": [
+              5.85,
+              0.0,
+              3.0
+            ],
+            "bbox_max": [
+              6.15,
+              6.0,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+      "name": "B03",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:5da5c00f-0a96-4625-9f96-aabaefdd397c",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 01",
+        "Beams"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "B03",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 9.900000000000013,
+        "volume": 0.9000000000000046
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "B03",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.90000057,
+            "volume_valid": true,
+            "bbox_min": [
+              0.0,
+              5.849999905,
+              3.0
+            ],
+            "bbox_max": [
+              6.0,
+              6.150000095,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "71f459d85fde18146c90c07d52759c415faad3957066bffce48c527ce7c7a05b",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "2d6b939c-208f-446a-a900-3dc41bbc9406",
+            "bbox_min": [
+              0.0,
+              5.85,
+              3.0
+            ],
+            "bbox_max": [
+              6.0,
+              6.15,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+      "name": "B04",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 01",
+        "Beams"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "B04",
+        "PMI_CLASS": "BEAM",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "300x500",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 9.90000000000001,
+        "volume": 0.9000000000000012
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "B04",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.900000036,
+            "volume_valid": true,
+            "bbox_min": [
+              -0.150000006,
+              0.0,
+              3.0
+            ],
+            "bbox_max": [
+              0.150000006,
+              6.0,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "e589c7c140473c8c76700cf81b7b29204937ff27413793402a59d3596adeb572",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "39937566-b0eb-41e1-9a0c-69fa0a4fe59d",
+            "bbox_min": [
+              -0.15,
+              0.0,
+              3.0
+            ],
+            "bbox_max": [
+              0.15,
+              6.0,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "7427a242-f154-4284-9cd4-147df7dec293",
+      "name": "C01",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:7427a242-f154-4284-9cd4-147df7dec293",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 00",
+        "Columns"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "C01",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "400x400",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 5.920000000000002,
+        "volume": 0.5600000000000014
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "C01",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.560000017,
+            "volume_valid": true,
+            "bbox_min": [
+              -0.200000003,
+              -0.200000003,
+              0.0
+            ],
+            "bbox_max": [
+              0.200000003,
+              0.200000003,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "f9df3496606152762850d8d543afb99b0e16ccc9f359659d5df42f2a38f27249",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "66f6ca82-5aba-4de2-a4b2-87adf6ddf1b7",
+            "bbox_min": [
+              -0.2,
+              -0.2,
+              0.0
+            ],
+            "bbox_max": [
+              0.2,
+              0.2,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+      "name": "C02",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:c3000047-1fb9-4b0d-914a-616b97a3afff",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 00",
+        "Columns"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "C02",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "400x400",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 5.919999999999999,
+        "volume": 0.5600000000000045
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "C02",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.559999474,
+            "volume_valid": true,
+            "bbox_min": [
+              5.800000191,
+              -0.200000003,
+              0.0
+            ],
+            "bbox_max": [
+              6.199999809,
+              0.200000003,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "1655f33977e296f4e000547645efbf5c74c46b0fe892e3338a35a85f7792b9ca",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "71faa1fd-941e-44d0-9542-d8889ed0756b",
+            "bbox_min": [
+              5.8,
+              -0.2,
+              0.0
+            ],
+            "bbox_max": [
+              6.2,
+              0.2,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "ec912597-33f2-49f7-a89c-39d496d034cb",
+      "name": "C03",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:ec912597-33f2-49f7-a89c-39d496d034cb",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 00",
+        "Columns"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "C03",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "400x400",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 5.919999999999994,
+        "volume": 0.5600000000000106
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "C03",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.55999893,
+            "volume_valid": true,
+            "bbox_min": [
+              5.800000191,
+              5.800000191,
+              0.0
+            ],
+            "bbox_max": [
+              6.199999809,
+              6.199999809,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "00ce36ea94883bbf079f41ab37716f55018656fa7ce314130bf8cd7bff06f09d",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "9bb6971a-81dd-40e1-b093-4fd8fef93d01",
+            "bbox_min": [
+              5.8,
+              5.8,
+              0.0
+            ],
+            "bbox_max": [
+              6.2,
+              6.2,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+      "name": "C04",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 00",
+        "Columns"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "C04",
+        "PMI_CLASS": "COLUMN",
+        "PMI_STOREY": "Level 00",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "400x400",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 5.919999999999999,
+        "volume": 0.5600000000000046
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "C04",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 0.559999474,
+            "volume_valid": true,
+            "bbox_min": [
+              -0.200000003,
+              5.800000191,
+              0.0
+            ],
+            "bbox_max": [
+              0.200000003,
+              6.199999809,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "f7395aee5fd6d0865f1bd564c3b0fa1c74c05ab0d354d117751ccf0c4fc3b814",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "84b34cfa-66ee-48d8-96cc-b6bf77bbf659",
+            "bbox_min": [
+              -0.2,
+              5.8,
+              0.0
+            ],
+            "bbox_max": [
+              0.2,
+              6.2,
+              3.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_id": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+      "name": "S01",
+      "speckle_type": "Objects.Geometry.BrepX",
+      "speckle_reference": "dc8f18a010:7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+      "collection_path": [
+        "PMI-Speckle-Structural-Test-01",
+        "Level 01",
+        "Slab"
+      ],
+      "level": null,
+      "object_material": null,
+      "definition": null,
+      "placements": 0,
+      "parent": null,
+      "custom_properties": {
+        "PMI_ID": "S01",
+        "PMI_CLASS": "SLAB",
+        "PMI_STOREY": "Level 01",
+        "PMI_MATERIAL": "C30/37",
+        "PMI_MODEL": "PMI-Speckle-Structural-Test-01",
+        "PMI_AUTHORED_VERSION": "V1",
+        "PMI_SECTION": "200 mm",
+        "PMI_STATUS": "HYPOTHETICAL_RESEARCH_INPUT"
+      },
+      "connector_properties": {
+        "area": 87.04000000000002,
+        "volume": 8.192000000000014
+      },
+      "root_properties": {
+        "speckle_type": "Objects.Geometry.BrepX",
+        "name": "S01",
+        "units": "m",
+        "type": "Brep"
+      },
+      "geometries": [
+        {
+          "role": "DISPLAY",
+          "type": "mesh",
+          "transform": null,
+          "placement": null,
+          "material": "Concrete C30/37",
+          "mesh": {
+            "vertices_raw": 24,
+            "vertices_welded": 8,
+            "faces_raw": 12,
+            "triangles": 12,
+            "closed_and_consistently_oriented": true,
+            "euler_characteristic": 2,
+            "signed_volume_m3": 8.192001485,
+            "volume_valid": true,
+            "bbox_min": [
+              -0.200000003,
+              -0.200000003,
+              3.299999952
+            ],
+            "bbox_max": [
+              6.199999809,
+              6.199999809,
+              3.5
+            ],
+            "units": "m"
+          }
+        },
+        {
+          "role": "SOLID",
+          "type": "3dm",
+          "transform": null,
+          "placement": null,
+          "material": null,
+          "solid": {
+            "encoding": "embedded .3dm",
+            "sha256": "80d674045c24a4e25477b1ddf58ea1a7bf7be46aa01214f26e6c05d6d783cfc7",
+            "objects": 1,
+            "units": "UnitSystem.Meters",
+            "geometry_type": "Brep",
+            "is_solid": true,
+            "faces": 6,
+            "embedded_object_id": "ef2d6e98-9dfe-46c7-94e6-9c8c12e7e3af",
+            "bbox_min": [
+              -0.2,
+              -0.2,
+              3.3
+            ],
+            "bbox_max": [
+              6.2,
+              6.2,
+              3.5
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

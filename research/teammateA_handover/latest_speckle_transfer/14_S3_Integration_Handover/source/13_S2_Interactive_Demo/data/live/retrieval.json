@@ -1,0 +1,11 @@
+{
+  "retrieved_at_utc": "2026-11-26T14:29:28+00:00",
+  "method": "operations.receive3",
+  "server": "https://app.speckle.systems",
+  "project": "ee5d87be2f",
+  "model": "a23d927f70",
+  "versions": {
+    "V1": "dc8f18a010",
+    "V2": "42e005c4d4"
+  }
+}

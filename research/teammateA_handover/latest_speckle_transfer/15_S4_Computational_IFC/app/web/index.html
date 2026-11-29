@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMI · S4 Speckle-to-PMI revision and schedule view</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three-0.170.0/three.module.min.js" } }</script>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>PMI-Speckle-Structural-Test-01</h1>
+    <span class="sub">Rhino → Speckle → PMI · project <code id="pid"></code> · model <code id="mid"></code></span>
+  </div>
+  <div class="controls">
+    <div class="seg" role="radiogroup" aria-label="Version">
+      <button data-v="V1" role="radio">V1 <code id="v1id"></code></button>
+      <button data-v="V2" role="radio">V2 <code id="v2id"></code></button>
+    </div>
+    <label class="chk"><input type="checkbox" id="ghost"> V1 outline</label>
+    <button id="isolate" class="btn" disabled title="Show only the selected elements">Isolate</button>
+    <button id="reset" class="btn" title="Clear selection and isolation">Reset</button>
+    <button id="refresh" title="operations.receive3 with the explicit V1/V2 version ids">Refresh live from Speckle</button>
+    <a id="speckle" target="_blank" rel="noopener">Open version in Speckle ↗</a>
+  </div>
+</header>
+<div id="sourcebar"></div>
+<main>
+  <section id="viewport" aria-label="3D view">
+    <canvas id="c"></canvas>
+    <div class="legend">
+      <span><i class="sw DIRECT"></i>Direct change</span>
+      <span><i class="sw INDIRECT"></i>Indirect (net volume only)</span>
+      <span><i class="sw UNCHANGED"></i>Unchanged</span>
+      <span><i class="sw REFERENCE"></i>Baseline (V1)</span>
+    </div>
+    <div class="note">PMI renderer of Speckle display meshes (original Rhino geometry) retrieved with specklepy <code>receive3</code> — <b>not</b> the official Speckle viewer.</div>
+  </section>
+  <aside>
+    <table id="tbl">
+      <thead><tr><th>ID</th><th>Class</th><th>Section</th><th>Revision</th>
+        <th class="n">Gross m³</th><th class="n">Net m³</th><th class="n">Δ gross</th><th class="n">Δ net</th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+    <div id="props"><p class="muted">Select an element in the 3D view or the table.</p></div>
+    <div id="eng"></div>
+    <div class="boundary">Scheduling execution: <b>not authorized by this tool</b>; schedules are only displayed when supplied by the authorized PMI engine. All 88 approvals and AP-TOL remain PENDING. Engineering values are <b>hypothetical and unapproved</b>; the net-volume rule SLAB &gt; COLUMN &gt; BEAM is a PMI convention, not an engineering decision.</div>
+  </aside>
+</main>
+<section id="schedule" aria-label="Construction schedule">
+  <div id="schedbanner"></div>
+  <div class="playbar">
+    <button id="play" class="btn" disabled>▶ Play</button>
+    <button id="reset-play" class="btn" disabled>⏮ Reset</button>
+    <input id="slider" type="range" min="0" max="1000" value="0" disabled aria-label="Timeline">
+    <span id="playdate">—</span>
+    <label>Speed <select id="speed" disabled><option value="1">1 h/s</option><option value="6">6 h/s</option><option value="24" selected>24 h/s</option><option value="72">72 h/s</option></select></label>
+    <label class="chk"><input type="checkbox" id="playcolors" checked> Playback colours</label>
+    <span class="legend2"><i class="sw ns"></i>not started <i class="sw ip"></i>in progress <i class="sw done"></i>completed <i class="sw ul"></i>no schedule link</span>
+  </div>
+  <div class="schedgrid"><div id="gantt"></div><div class="side"><div id="compare"></div><div id="resources"></div></div></div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>

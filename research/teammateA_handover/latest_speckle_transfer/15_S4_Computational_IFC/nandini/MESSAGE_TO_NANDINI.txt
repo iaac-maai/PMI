@@ -1,0 +1,29 @@
+Subject: PMI S4 - computational geometry for your engineering inputs (V1/V2)
+
+Hi Nandini,
+
+The non-overlapping computational geometry for the nine-element model is ready. It uses the SLAB > COLUMN > BEAM split that Chloe authorized for compatibility testing (Option A). This is hypothetical; it is not an engineering approval.
+
+Totals: V1 12.320 m3 and V2 13.510 m3. The overall concrete envelope is unchanged, and there are no overlaps or gaps. In V2 the 500x500 columns keep a small L-shaped cap at z 3.3-3.5, outside the slab edge.
+
+Please start with S4_Nandini_Geometry_Handover.md. It has face areas, orientations and element-to-element contact areas for every element in both versions.
+
+These are geometric surfaces only. Which of them need formwork is your call, based on sequence and temporary works. I have not assumed any engineering values.
+
+Your inputs can keep going into the S3 template (S3_Nandini_Engineering_Input_Request.csv). The IFC GlobalIds are unchanged.
+
+Could you confirm that you received the files? If anything is unclear or missing for your formwork and rebar work, let me know.
+
+Thanks,
+Ahmed
+
+Attach (from 15_S4_Computational_IFC/):
+  nandini/S4_Nandini_Geometry_Handover.md
+  nandini/S4_Element_Geometry_Summary.csv
+  nandini/S4_Face_Register.csv
+  nandini/S4_Contact_Surface_Register.csv
+  nandini/S4_Face_Contact_Register.json
+  nandini/diagrams/  (4 SVG files)
+  ifc/S4_V1_computational_IFC4.ifc
+  ifc/S4_V2_computational_IFC4.ifc
+  (or simply the S4 ZIP, once built)

@@ -1,0 +1,26 @@
+{
+  "server_url": "https://app.speckle.systems",
+  "project": {
+    "id": "ee5d87be2f",
+    "name": "IAAC RESEARCH STUDIO TRIAL",
+    "visibility": "WORKSPACE",
+    "workspaceId": "85ec7d4191"
+  },
+  "model": {
+    "id": "a23d927f70",
+    "name": "PMI-Speckle-Structural-Test-01"
+  },
+  "version": {
+    "id": "42e005c4d4",
+    "createdAt": "2026-11-26T14:06:26.925Z",
+    "sourceApplication": "rhino",
+    "referencedObject": "bundle.ee5d87be2f.a23d927f70.42e005c4d4",
+    "message": null,
+    "authorUser": {
+      "name": "Ahmed Belahcen"
+    }
+  },
+  "representation": "BUNDLE",
+  "viewer_url": "https://app.speckle.systems/projects/ee5d87be2f/models/a23d927f70@42e005c4d4",
+  "model_url": "https://app.speckle.systems/projects/ee5d87be2f/models/a23d927f70"
+}

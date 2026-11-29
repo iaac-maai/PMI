@@ -1,0 +1,4993 @@
+{
+ "status": "GEOMETRY ONLY - HYPOTHETICAL computational representation; not a formwork take-off; not engineering-approved",
+ "source_files": {
+  "V1": {
+   "file": "S4_V1_computational_IFC4.ifc",
+   "sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109"
+  },
+  "V2": {
+   "file": "S4_V2_computational_IFC4.ifc",
+   "sha256": "bb97ad7012741bce0fb72627d82c0a6c989e6ae0a5c3831276b2d0da08319cbc"
+  }
+ },
+ "elements": [
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "B01",
+   "rhino_object_guid": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+   "speckle_application_id": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "0zxRDM5ED8AxdTswzzoyhG",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    0.0,
+    -0.15,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    6.0,
+    0.15,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    0.2,
+    -0.15,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    5.8,
+    0.15,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: x:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C01, C02, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.504,
+   "removed_intersection_m3": 0.396,
+   "removed_to": "C01:0.018; C02:0.018; S01:0.36",
+   "external_area_total_m2": 5.04,
+   "external_area_+X_m2": 0.0,
+   "external_area_-X_m2": 0.0,
+   "external_area_+Y_m2": 1.68,
+   "external_area_-Y_m2": 1.68,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.68,
+   "contact_area_total_m2": 1.86,
+   "adjacent_elements": "C01; C02; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "B02",
+   "rhino_object_guid": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+   "speckle_application_id": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "2USON08CPAZuDsNPCYG6me",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    5.85,
+    0.0,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    6.15,
+    6.0,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    5.85,
+    0.2,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    6.15,
+    5.8,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: y:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C02, C03, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.504,
+   "removed_intersection_m3": 0.396,
+   "removed_to": "C02:0.018; C03:0.018; S01:0.36",
+   "external_area_total_m2": 5.04,
+   "external_area_+X_m2": 1.68,
+   "external_area_-X_m2": 1.68,
+   "external_area_+Y_m2": 0.0,
+   "external_area_-Y_m2": 0.0,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.68,
+   "contact_area_total_m2": 1.86,
+   "adjacent_elements": "C02; C03; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "B03",
+   "rhino_object_guid": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+   "speckle_application_id": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "1TfS0F2fP69P_MghhltJby",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    0.0,
+    5.85,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    6.0,
+    6.15,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    0.2,
+    5.85,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    5.8,
+    6.15,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: x:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C03, C04, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.504,
+   "removed_intersection_m3": 0.396,
+   "removed_to": "C03:0.018; C04:0.018; S01:0.36",
+   "external_area_total_m2": 5.04,
+   "external_area_+X_m2": 0.0,
+   "external_area_-X_m2": 0.0,
+   "external_area_+Y_m2": 1.68,
+   "external_area_-Y_m2": 1.68,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.68,
+   "contact_area_total_m2": 1.86,
+   "adjacent_elements": "C03; C04; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "B04",
+   "rhino_object_guid": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+   "speckle_application_id": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "0yu823q8TCXRmHtxVGiqct",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    -0.15,
+    0.0,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    0.15,
+    6.0,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.15,
+    0.2,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    0.15,
+    5.8,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: y:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C01, C04, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.504,
+   "removed_intersection_m3": 0.396,
+   "removed_to": "C01:0.018; C04:0.018; S01:0.36",
+   "external_area_total_m2": 5.04,
+   "external_area_+X_m2": 1.68,
+   "external_area_-X_m2": 1.68,
+   "external_area_+Y_m2": 0.0,
+   "external_area_-Y_m2": 0.0,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.68,
+   "contact_area_total_m2": 1.86,
+   "adjacent_elements": "C01; C04; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "C01",
+   "rhino_object_guid": "7427a242-f154-4284-9cd4-147df7dec293",
+   "speckle_application_id": "7427a242-f154-4284-9cd4-147df7dec293",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "1q9w92yLH2X9pK57tttiAJ",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "400x400",
+   "original_bbox_min_m": [
+    -0.2,
+    -0.2,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    0.2,
+    0.2,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.2,
+    -0.2,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    0.2,
+    0.2,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+   "original_gross_m3": 0.56,
+   "computational_m3": 0.528,
+   "removed_intersection_m3": 0.032,
+   "removed_to": "S01:0.032",
+   "external_area_total_m2": 5.26,
+   "external_area_+X_m2": 1.23,
+   "external_area_-X_m2": 1.32,
+   "external_area_+Y_m2": 1.23,
+   "external_area_-Y_m2": 1.32,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 0.16,
+   "contact_area_total_m2": 0.34,
+   "adjacent_elements": "B01; B04; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "C02",
+   "rhino_object_guid": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+   "speckle_application_id": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "3300177xbB3P5AOMkNew$$",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "400x400",
+   "original_bbox_min_m": [
+    5.8,
+    -0.2,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    6.2,
+    0.2,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    5.8,
+    -0.2,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    6.2,
+    0.2,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+   "original_gross_m3": 0.56,
+   "computational_m3": 0.528,
+   "removed_intersection_m3": 0.032,
+   "removed_to": "S01:0.032",
+   "external_area_total_m2": 5.26,
+   "external_area_+X_m2": 1.32,
+   "external_area_-X_m2": 1.23,
+   "external_area_+Y_m2": 1.23,
+   "external_area_-Y_m2": 1.32,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 0.16,
+   "contact_area_total_m2": 0.34,
+   "adjacent_elements": "B01; B02; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "C03",
+   "rhino_object_guid": "ec912597-33f2-49f7-a89c-39d496d034cb",
+   "speckle_application_id": "ec912597-33f2-49f7-a89c-39d496d034cb",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "3iaIMNC$99zwYSETIMq3JB",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "400x400",
+   "original_bbox_min_m": [
+    5.8,
+    5.8,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    6.2,
+    6.2,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    5.8,
+    5.8,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    6.2,
+    6.2,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+   "original_gross_m3": 0.56,
+   "computational_m3": 0.528,
+   "removed_intersection_m3": 0.032,
+   "removed_to": "S01:0.032",
+   "external_area_total_m2": 5.26,
+   "external_area_+X_m2": 1.32,
+   "external_area_-X_m2": 1.23,
+   "external_area_+Y_m2": 1.32,
+   "external_area_-Y_m2": 1.23,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 0.16,
+   "contact_area_total_m2": 0.34,
+   "adjacent_elements": "B02; B03; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "C04",
+   "rhino_object_guid": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+   "speckle_application_id": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "0FdNrAFPL18BaX$wvtF$nG",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "400x400",
+   "original_bbox_min_m": [
+    -0.2,
+    5.8,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    0.2,
+    6.2,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.2,
+    5.8,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    0.2,
+    6.2,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+   "original_gross_m3": 0.56,
+   "computational_m3": 0.528,
+   "removed_intersection_m3": 0.032,
+   "removed_to": "S01:0.032",
+   "external_area_total_m2": 5.26,
+   "external_area_+X_m2": 1.23,
+   "external_area_-X_m2": 1.32,
+   "external_area_+Y_m2": 1.32,
+   "external_area_-Y_m2": 1.23,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 0.16,
+   "contact_area_total_m2": 0.34,
+   "adjacent_elements": "B03; B04; S01",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "speckle_version_id": "dc8f18a010",
+   "pmi_element_id": "S01",
+   "rhino_object_guid": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+   "speckle_application_id": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "1_XSb_$xrF_ecL9LBCzt20",
+   "ifc_entity_class": "IfcSlab",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "200 mm",
+   "original_bbox_min_m": [
+    -0.2,
+    -0.2,
+    3.3
+   ],
+   "original_bbox_max_m": [
+    6.2,
+    6.2,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.2,
+    -0.2,
+    3.3
+   ],
+   "computational_bbox_max_m": [
+    6.2,
+    6.2,
+    3.5
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "unchanged (no lower-priority loss)",
+   "original_gross_m3": 8.192,
+   "computational_m3": 8.192,
+   "removed_intersection_m3": 0,
+   "removed_to": "none",
+   "external_area_total_m2": 79.68,
+   "external_area_+X_m2": 1.28,
+   "external_area_-X_m2": 1.28,
+   "external_area_+Y_m2": 1.28,
+   "external_area_-Y_m2": 1.28,
+   "external_area_+Z_m2": 40.96,
+   "external_area_-Z_m2": 33.6,
+   "contact_area_total_m2": 7.36,
+   "adjacent_elements": "B01; B02; B03; B04; C01; C02; C03; C04",
+   "geometric_provenance": "Computed from S4_V1_computational_IFC4.ifc (sha256 f142bef80476113f...), derived from accepted S1_V1_prototype_IFC4.ifc (sha256 769f9f07912f042a...) / Speckle dc8f18a010; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "B01",
+   "rhino_object_guid": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+   "speckle_application_id": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "0zxRDM5ED8AxdTswzzoyhG",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    0.0,
+    -0.15,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    6.0,
+    0.15,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    0.25,
+    -0.15,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    5.75,
+    0.15,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: x:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C01, C02, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.495,
+   "removed_intersection_m3": 0.405,
+   "removed_to": "C01:0.0225; C02:0.0225; S01:0.36",
+   "external_area_total_m2": 4.95,
+   "external_area_+X_m2": 0.0,
+   "external_area_-X_m2": 0.0,
+   "external_area_+Y_m2": 1.65,
+   "external_area_-Y_m2": 1.65,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.65,
+   "contact_area_total_m2": 1.83,
+   "adjacent_elements": "C01; C02; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "B02",
+   "rhino_object_guid": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+   "speckle_application_id": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "2USON08CPAZuDsNPCYG6me",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    5.85,
+    0.0,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    6.15,
+    6.0,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    5.85,
+    0.25,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    6.15,
+    5.75,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: y:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C02, C03, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.495,
+   "removed_intersection_m3": 0.405,
+   "removed_to": "C02:0.0225; C03:0.0225; S01:0.36",
+   "external_area_total_m2": 4.95,
+   "external_area_+X_m2": 1.65,
+   "external_area_-X_m2": 1.65,
+   "external_area_+Y_m2": 0.0,
+   "external_area_-Y_m2": 0.0,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.65,
+   "contact_area_total_m2": 1.83,
+   "adjacent_elements": "C02; C03; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "B03",
+   "rhino_object_guid": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+   "speckle_application_id": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "1TfS0F2fP69P_MghhltJby",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    0.0,
+    5.85,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    6.0,
+    6.15,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    0.25,
+    5.85,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    5.75,
+    6.15,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: x:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C03, C04, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.495,
+   "removed_intersection_m3": 0.405,
+   "removed_to": "C03:0.0225; C04:0.0225; S01:0.36",
+   "external_area_total_m2": 4.95,
+   "external_area_+X_m2": 0.0,
+   "external_area_-X_m2": 0.0,
+   "external_area_+Y_m2": 1.65,
+   "external_area_-Y_m2": 1.65,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.65,
+   "contact_area_total_m2": 1.83,
+   "adjacent_elements": "C03; C04; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "B04",
+   "rhino_object_guid": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+   "speckle_application_id": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "0yu823q8TCXRmHtxVGiqct",
+   "ifc_entity_class": "IfcBeam",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "300x500",
+   "original_bbox_min_m": [
+    -0.15,
+    0.0,
+    3.0
+   ],
+   "original_bbox_max_m": [
+    0.15,
+    6.0,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.15,
+    0.25,
+    3.0
+   ],
+   "computational_bbox_max_m": [
+    0.15,
+    5.75,
+    3.3
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "box trimmed: y:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C01, C04, S01",
+   "original_gross_m3": 0.9,
+   "computational_m3": 0.495,
+   "removed_intersection_m3": 0.405,
+   "removed_to": "C01:0.0225; C04:0.0225; S01:0.36",
+   "external_area_total_m2": 4.95,
+   "external_area_+X_m2": 1.65,
+   "external_area_-X_m2": 1.65,
+   "external_area_+Y_m2": 0.0,
+   "external_area_-Y_m2": 0.0,
+   "external_area_+Z_m2": 0.0,
+   "external_area_-Z_m2": 1.65,
+   "contact_area_total_m2": 1.83,
+   "adjacent_elements": "C01; C04; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "C01",
+   "rhino_object_guid": "7427a242-f154-4284-9cd4-147df7dec293",
+   "speckle_application_id": "7427a242-f154-4284-9cd4-147df7dec293",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "1q9w92yLH2X9pK57tttiAJ",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "500x500",
+   "original_bbox_min_m": [
+    -0.25,
+    -0.25,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    0.25,
+    0.25,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.25,
+    -0.25,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    0.25,
+    0.25,
+    3.5
+   ],
+   "computational_shape": "non-box (L-shaped cap 3.3-3.5 outside slab edge)",
+   "representation": "Brep/IfcFacetedBrep",
+   "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (-0.25, -0.25, 0.0)..(0.25, 0.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+   "original_gross_m3": 0.875,
+   "computational_m3": 0.8345,
+   "removed_intersection_m3": 0.0405,
+   "removed_to": "S01:0.0405",
+   "external_area_total_m2": 6.9375,
+   "external_area_+X_m2": 1.57,
+   "external_area_-X_m2": 1.75,
+   "external_area_+Y_m2": 1.57,
+   "external_area_-Y_m2": 1.75,
+   "external_area_+Z_m2": 0.0475,
+   "external_area_-Z_m2": 0.25,
+   "contact_area_total_m2": 0.5625,
+   "adjacent_elements": "B01; B04; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "C02",
+   "rhino_object_guid": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+   "speckle_application_id": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "3300177xbB3P5AOMkNew$$",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "500x500",
+   "original_bbox_min_m": [
+    5.75,
+    -0.25,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    6.25,
+    0.25,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    5.75,
+    -0.25,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    6.25,
+    0.25,
+    3.5
+   ],
+   "computational_shape": "non-box (L-shaped cap 3.3-3.5 outside slab edge)",
+   "representation": "Brep/IfcFacetedBrep",
+   "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (5.75, -0.25, 0.0)..(6.25, 0.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+   "original_gross_m3": 0.875,
+   "computational_m3": 0.8345,
+   "removed_intersection_m3": 0.0405,
+   "removed_to": "S01:0.0405",
+   "external_area_total_m2": 6.9375,
+   "external_area_+X_m2": 1.75,
+   "external_area_-X_m2": 1.57,
+   "external_area_+Y_m2": 1.57,
+   "external_area_-Y_m2": 1.75,
+   "external_area_+Z_m2": 0.0475,
+   "external_area_-Z_m2": 0.25,
+   "contact_area_total_m2": 0.5625,
+   "adjacent_elements": "B01; B02; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "C03",
+   "rhino_object_guid": "ec912597-33f2-49f7-a89c-39d496d034cb",
+   "speckle_application_id": "ec912597-33f2-49f7-a89c-39d496d034cb",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "3iaIMNC$99zwYSETIMq3JB",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "500x500",
+   "original_bbox_min_m": [
+    5.75,
+    5.75,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    6.25,
+    6.25,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    5.75,
+    5.75,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    6.25,
+    6.25,
+    3.5
+   ],
+   "computational_shape": "non-box (L-shaped cap 3.3-3.5 outside slab edge)",
+   "representation": "Brep/IfcFacetedBrep",
+   "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (5.75, 5.75, 0.0)..(6.25, 6.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+   "original_gross_m3": 0.875,
+   "computational_m3": 0.8345,
+   "removed_intersection_m3": 0.0405,
+   "removed_to": "S01:0.0405",
+   "external_area_total_m2": 6.9375,
+   "external_area_+X_m2": 1.75,
+   "external_area_-X_m2": 1.57,
+   "external_area_+Y_m2": 1.75,
+   "external_area_-Y_m2": 1.57,
+   "external_area_+Z_m2": 0.0475,
+   "external_area_-Z_m2": 0.25,
+   "contact_area_total_m2": 0.5625,
+   "adjacent_elements": "B02; B03; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "C04",
+   "rhino_object_guid": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+   "speckle_application_id": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "0FdNrAFPL18BaX$wvtF$nG",
+   "ifc_entity_class": "IfcColumn",
+   "storey": "Level 00",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "500x500",
+   "original_bbox_min_m": [
+    -0.25,
+    5.75,
+    0.0
+   ],
+   "original_bbox_max_m": [
+    0.25,
+    6.25,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.25,
+    5.75,
+    0.0
+   ],
+   "computational_bbox_max_m": [
+    0.25,
+    6.25,
+    3.5
+   ],
+   "computational_shape": "non-box (L-shaped cap 3.3-3.5 outside slab edge)",
+   "representation": "Brep/IfcFacetedBrep",
+   "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (-0.25, 5.75, 0.0)..(0.25, 6.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+   "original_gross_m3": 0.875,
+   "computational_m3": 0.8345,
+   "removed_intersection_m3": 0.0405,
+   "removed_to": "S01:0.0405",
+   "external_area_total_m2": 6.9375,
+   "external_area_+X_m2": 1.57,
+   "external_area_-X_m2": 1.75,
+   "external_area_+Y_m2": 1.75,
+   "external_area_-Y_m2": 1.57,
+   "external_area_+Z_m2": 0.0475,
+   "external_area_-Z_m2": 0.25,
+   "contact_area_total_m2": 0.5625,
+   "adjacent_elements": "B03; B04; S01",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "speckle_version_id": "42e005c4d4",
+   "pmi_element_id": "S01",
+   "rhino_object_guid": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+   "speckle_application_id": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+   "speckle_element_id": "NOT_AVAILABLE (bundle objects have only application_id)",
+   "ifc_global_id": "1_XSb_$xrF_ecL9LBCzt20",
+   "ifc_entity_class": "IfcSlab",
+   "storey": "Level 01",
+   "material_designation": "C30/37 (name only; HYPOTHETICAL)",
+   "original_section": "200 mm",
+   "original_bbox_min_m": [
+    -0.2,
+    -0.2,
+    3.3
+   ],
+   "original_bbox_max_m": [
+    6.2,
+    6.2,
+    3.5
+   ],
+   "computational_bbox_min_m": [
+    -0.2,
+    -0.2,
+    3.3
+   ],
+   "computational_bbox_max_m": [
+    6.2,
+    6.2,
+    3.5
+   ],
+   "computational_shape": "box",
+   "representation": "SweptSolid/IfcExtrudedAreaSolid",
+   "topology_change": "unchanged (no lower-priority loss)",
+   "original_gross_m3": 8.192,
+   "computational_m3": 8.192,
+   "removed_intersection_m3": 0,
+   "removed_to": "none",
+   "external_area_total_m2": 78.91,
+   "external_area_+X_m2": 1.1,
+   "external_area_-X_m2": 1.1,
+   "external_area_+Y_m2": 1.1,
+   "external_area_-Y_m2": 1.1,
+   "external_area_+Z_m2": 40.96,
+   "external_area_-Z_m2": 33.55,
+   "contact_area_total_m2": 8.13,
+   "adjacent_elements": "B01; B02; B03; B04; C01; C02; C03; C04",
+   "geometric_provenance": "Computed from S4_V2_computational_IFC4.ifc (sha256 bb97ad7012741bce...), derived from accepted S1_V2_prototype_IFC4.ifc (sha256 21e38e147b3e357f...) / Speckle 42e005c4d4; allocation SLAB > COLUMN > BEAM HYPOTHETICAL",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  }
+ ],
+ "contacts": [
+  {
+   "version": "V1",
+   "element_a": "B01",
+   "element_b": "C01",
+   "contact_plane": "X = 0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B01",
+   "element_b": "C02",
+   "contact_plane": "X = 5.8",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B01",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.68,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B02",
+   "element_b": "C02",
+   "contact_plane": "Y = 0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B02",
+   "element_b": "C03",
+   "contact_plane": "Y = 5.8",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B02",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.68,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B03",
+   "element_b": "C03",
+   "contact_plane": "X = 5.8",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B03",
+   "element_b": "C04",
+   "contact_plane": "X = 0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B03",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.68,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B04",
+   "element_b": "C01",
+   "contact_plane": "Y = 0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B04",
+   "element_b": "C04",
+   "contact_plane": "Y = 5.8",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "B04",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.68,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "C01",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.16,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "C02",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.16,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "C03",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.16,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V1",
+   "element_a": "C04",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.16,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B01",
+   "element_b": "C01",
+   "contact_plane": "X = 0.25",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B01",
+   "element_b": "C02",
+   "contact_plane": "X = 5.75",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B01",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.65,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B02",
+   "element_b": "C02",
+   "contact_plane": "Y = 0.25",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B02",
+   "element_b": "C03",
+   "contact_plane": "Y = 5.75",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B02",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.65,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B03",
+   "element_b": "C03",
+   "contact_plane": "X = 5.75",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B03",
+   "element_b": "C04",
+   "contact_plane": "X = 0.25",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B03",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.65,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B04",
+   "element_b": "C01",
+   "contact_plane": "Y = 0.25",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B04",
+   "element_b": "C04",
+   "contact_plane": "Y = 5.75",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "B04",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 1.65,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C01",
+   "element_b": "S01",
+   "contact_plane": "X = -0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C01",
+   "element_b": "S01",
+   "contact_plane": "Y = -0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C01",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.2025,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C02",
+   "element_b": "S01",
+   "contact_plane": "X = 6.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C02",
+   "element_b": "S01",
+   "contact_plane": "Y = -0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C02",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.2025,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C03",
+   "element_b": "S01",
+   "contact_plane": "X = 6.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C03",
+   "element_b": "S01",
+   "contact_plane": "Y = 6.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C03",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.2025,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C04",
+   "element_b": "S01",
+   "contact_plane": "X = -0.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C04",
+   "element_b": "S01",
+   "contact_plane": "Y = 6.2",
+   "contact_area_m2": 0.09,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  },
+  {
+   "version": "V2",
+   "element_a": "C04",
+   "element_b": "S01",
+   "contact_plane": "Z = 3.3",
+   "contact_area_m2": 0.2025,
+   "geometric_contact_only": true,
+   "formwork_requirement": "NOT_DETERMINED (Nandini)"
+  }
+ ],
+ "faces": [
+  {
+   "version": "V1",
+   "element": "B01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B01-F01"
+  },
+  {
+   "version": "V1",
+   "element": "B01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B01-F02"
+  },
+  {
+   "version": "V1",
+   "element": "B01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B01-F03"
+  },
+  {
+   "version": "V1",
+   "element": "B01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B01-F04"
+  },
+  {
+   "version": "V1",
+   "element": "B01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B01-F05"
+  },
+  {
+   "version": "V1",
+   "element": "B01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B01-F06"
+  },
+  {
+   "version": "V1",
+   "element": "B02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B02-F01"
+  },
+  {
+   "version": "V1",
+   "element": "B02",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B02-F02"
+  },
+  {
+   "version": "V1",
+   "element": "B02",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B02-F03"
+  },
+  {
+   "version": "V1",
+   "element": "B02",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B02-F04"
+  },
+  {
+   "version": "V1",
+   "element": "B02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.85,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B02-F05"
+  },
+  {
+   "version": "V1",
+   "element": "B02",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B02-F06"
+  },
+  {
+   "version": "V1",
+   "element": "B03",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B03-F01"
+  },
+  {
+   "version": "V1",
+   "element": "B03",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B03-F02"
+  },
+  {
+   "version": "V1",
+   "element": "B03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B03-F03"
+  },
+  {
+   "version": "V1",
+   "element": "B03",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B03-F04"
+  },
+  {
+   "version": "V1",
+   "element": "B03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.85,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B03-F05"
+  },
+  {
+   "version": "V1",
+   "element": "B03",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B03-F06"
+  },
+  {
+   "version": "V1",
+   "element": "B04",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B04-F01"
+  },
+  {
+   "version": "V1",
+   "element": "B04",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B04-F02"
+  },
+  {
+   "version": "V1",
+   "element": "B04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B04-F03"
+  },
+  {
+   "version": "V1",
+   "element": "B04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B04-F04"
+  },
+  {
+   "version": "V1",
+   "element": "B04",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B04-F05"
+  },
+  {
+   "version": "V1",
+   "element": "B04",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.68,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-B04-F06"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "B01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F01"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "B04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F02"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F03"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F04"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F05"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F06"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F07"
+  },
+  {
+   "version": "V1",
+   "element": "C01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.16,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C01-F08"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "B02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F01"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F02"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "B01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F03"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F04"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F05"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F06"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F07"
+  },
+  {
+   "version": "V1",
+   "element": "C02",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.16,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C02-F08"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F01"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "B03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F02"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "B02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F03"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F04"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F05"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F06"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F07"
+  },
+  {
+   "version": "V1",
+   "element": "C03",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.16,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C03-F08"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "B03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F01"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F02"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "B04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F03"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F04"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F05"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.32,
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F06"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.8,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.23,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Z_range_m": [
+    0.0,
+    3.3
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F07"
+  },
+  {
+   "version": "V1",
+   "element": "C04",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.16,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-C04-F08"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B01",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F01"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B02",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F02"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B03",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F03"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B04",
+   "kind": "CONTACT",
+   "area_m2": 1.68,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F04"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F05"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F06"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    5.8,
+    6.2
+   ],
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F07"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.16,
+   "X_range_m": [
+    -0.2,
+    0.2
+   ],
+   "Y_range_m": [
+    5.8,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F08"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.28,
+   "Y_range_m": [
+    -0.2,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F09"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.28,
+   "X_range_m": [
+    -0.2,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F10"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.5,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 40.96,
+   "X_range_m": [
+    -0.2,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F11"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.28,
+   "Y_range_m": [
+    -0.2,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F12"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.28,
+   "X_range_m": [
+    -0.2,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F13"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 32.48,
+   "X_range_m": [
+    0.15,
+    5.85
+   ],
+   "Y_range_m": [
+    0.15,
+    5.85
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F14"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.28,
+   "X_range_m": [
+    -0.2,
+    -0.15
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F15"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.28,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    -0.2,
+    -0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F16"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.28,
+   "X_range_m": [
+    0.2,
+    5.8
+   ],
+   "Y_range_m": [
+    6.15,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F17"
+  },
+  {
+   "version": "V1",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.28,
+   "X_range_m": [
+    6.15,
+    6.2
+   ],
+   "Y_range_m": [
+    0.2,
+    5.8
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V1-S01-F18"
+  },
+  {
+   "version": "V2",
+   "element": "B01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B01-F01"
+  },
+  {
+   "version": "V2",
+   "element": "B01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B01-F02"
+  },
+  {
+   "version": "V2",
+   "element": "B01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B01-F03"
+  },
+  {
+   "version": "V2",
+   "element": "B01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B01-F04"
+  },
+  {
+   "version": "V2",
+   "element": "B01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B01-F05"
+  },
+  {
+   "version": "V2",
+   "element": "B01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B01-F06"
+  },
+  {
+   "version": "V2",
+   "element": "B02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B02-F01"
+  },
+  {
+   "version": "V2",
+   "element": "B02",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B02-F02"
+  },
+  {
+   "version": "V2",
+   "element": "B02",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B02-F03"
+  },
+  {
+   "version": "V2",
+   "element": "B02",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B02-F04"
+  },
+  {
+   "version": "V2",
+   "element": "B02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.85,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B02-F05"
+  },
+  {
+   "version": "V2",
+   "element": "B02",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B02-F06"
+  },
+  {
+   "version": "V2",
+   "element": "B03",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B03-F01"
+  },
+  {
+   "version": "V2",
+   "element": "B03",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B03-F02"
+  },
+  {
+   "version": "V2",
+   "element": "B03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B03-F03"
+  },
+  {
+   "version": "V2",
+   "element": "B03",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B03-F04"
+  },
+  {
+   "version": "V2",
+   "element": "B03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.85,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B03-F05"
+  },
+  {
+   "version": "V2",
+   "element": "B03",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B03-F06"
+  },
+  {
+   "version": "V2",
+   "element": "B04",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B04-F01"
+  },
+  {
+   "version": "V2",
+   "element": "B04",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B04-F02"
+  },
+  {
+   "version": "V2",
+   "element": "B04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B04-F03"
+  },
+  {
+   "version": "V2",
+   "element": "B04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B04-F04"
+  },
+  {
+   "version": "V2",
+   "element": "B04",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.15,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B04-F05"
+  },
+  {
+   "version": "V2",
+   "element": "B04",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.65,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-B04-F06"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F01"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "B01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F02"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F03"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "B04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F04"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F05"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F06"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F07"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.5,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.0475,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F08"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F09"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F10"
+  },
+  {
+   "version": "V2",
+   "element": "C01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.25,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C01-F11"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F01"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "B02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F02"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F03"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "B01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F04"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F05"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F06"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F07"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.5,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.0475,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F08"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F09"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F10"
+  },
+  {
+   "version": "V2",
+   "element": "C02",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.25,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Y_range_m": [
+    -0.25,
+    0.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C02-F11"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F01"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "B03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F02"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F03"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "B02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F04"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F05"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F06"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F07"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.5,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.0475,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F08"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F09"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F10"
+  },
+  {
+   "version": "V2",
+   "element": "C03",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.25,
+   "X_range_m": [
+    5.75,
+    6.25
+   ],
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C03-F11"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F01"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "B03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F02"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F03"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "B04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Z_range_m": [
+    3.0,
+    3.3
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F04"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "S01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F05"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F06"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F07"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.5,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.0475,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F08"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.25,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.75,
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F09"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 5.75,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.57,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Z_range_m": [
+    0.0,
+    3.5
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F10"
+  },
+  {
+   "version": "V2",
+   "element": "C04",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 0.0,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.25,
+   "X_range_m": [
+    -0.25,
+    0.25
+   ],
+   "Y_range_m": [
+    5.75,
+    6.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside) at z=0 base (no foundation element modelled)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-C04-F11"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F01"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F02"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F03"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F04"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F05"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F06"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F07"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.09,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F08"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B01",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    -0.15,
+    0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F09"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B02",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    5.85,
+    6.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F10"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B03",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    5.85,
+    6.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F11"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "B04",
+   "kind": "CONTACT",
+   "area_m2": 1.65,
+   "X_range_m": [
+    -0.15,
+    0.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F12"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C01",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F13"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C02",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    0.25
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F14"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C03",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    5.75,
+    6.2
+   ],
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F15"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "C04",
+   "kind": "CONTACT",
+   "area_m2": 0.2025,
+   "X_range_m": [
+    -0.2,
+    0.25
+   ],
+   "Y_range_m": [
+    5.75,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F16"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+X",
+   "normal_axis": "X",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.1,
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F17"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": 6.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.1,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F18"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "+Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.5,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 40.96,
+   "X_range_m": [
+    -0.2,
+    6.2
+   ],
+   "Y_range_m": [
+    -0.2,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "upward-facing (top)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F19"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-X",
+   "normal_axis": "X",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.1,
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F20"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Y",
+   "normal_axis": "Y",
+   "plane_coordinate_m": -0.2,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 1.1,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Z_range_m": [
+    3.3,
+    3.5
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "vertical side",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F21"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 32.45,
+   "X_range_m": [
+    0.15,
+    5.85
+   ],
+   "Y_range_m": [
+    0.15,
+    5.85
+   ],
+   "patch_shape": "non-rectangular (union of rectangles)",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F22"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.275,
+   "X_range_m": [
+    -0.2,
+    -0.15
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F23"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.275,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    -0.2,
+    -0.15
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F24"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.275,
+   "X_range_m": [
+    6.15,
+    6.2
+   ],
+   "Y_range_m": [
+    0.25,
+    5.75
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F25"
+  },
+  {
+   "version": "V2",
+   "element": "S01",
+   "orientation": "-Z",
+   "normal_axis": "Z",
+   "plane_coordinate_m": 3.3,
+   "neighbour": "EXTERNAL",
+   "kind": "EXTERNAL",
+   "area_m2": 0.275,
+   "X_range_m": [
+    0.25,
+    5.75
+   ],
+   "Y_range_m": [
+    6.15,
+    6.2
+   ],
+   "patch_shape": "rectangle",
+   "geometric_role": "downward-facing (soffit/underside)",
+   "formwork_requirement": "NOT_DETERMINED (Nandini)",
+   "face_id": "V2-S01-F26"
+  }
+ ]
+}

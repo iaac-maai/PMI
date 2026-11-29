@@ -1,0 +1,12 @@
+{
+ "contract_version": "pmi-ifc4d-viewer/1",
+ "activities_by_id": {
+  "SYNTHETIC-A4": {
+   "element_global_ids": [
+    "2USON08CPAZuDsNPCYG6me",
+    "1TfS0F2fP69P_MghhltJby"
+   ]
+  }
+ },
+ "activity_ids_by_element_global_id": {}
+}

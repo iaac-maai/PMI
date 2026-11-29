@@ -12,6 +12,7 @@ A running record of development on the `development/pmi-autonomous` branch: comm
 |---|---|---|---|---|
 | 2026-11-29 | `1087229` | `.gitignore` | Split the merged `~$*/.venv-speckle/` line into `~$*` and `.venv-speckle/` (finding G1). Exclude local assistant-tool configuration files; none were tracked. | `git check-ignore -v` matched each pattern, including `~$*.xlsx`. The 21 untracked paths were unchanged, and the staged diff was inspected before commit. |
 | 2026-11-29 | `5bb4717` | `docs/` (5 new files) | Maintainer guide, line-ending and provenance documentation (option a, plus the option b proposal), G2 handover for Agent 1, offline M4/M5 plan, and this handover. | Every relative link resolves and every referenced repository path exists, except the planned `guid_audit.py`. No secrets or local configuration were staged, the staged diff was inspected, and the 21 untracked paths were unchanged. Documentation only. |
+| 2026-11-29 | `ca4866e` | `docs/` (3 new, 1 updated) | Test baseline reference, task queue, project reference, and handover tidy-up with decisions and session handover. | All doc links and referenced paths resolve. No credentials, private paths or local-tool configuration details are included. The staged diff was inspected, and the 21 untracked paths were unchanged. Documentation only. |
 
 Each commit's row is added in the working tree right after that commit and is committed with the next checkpoint, because a commit cannot record its own hash.
 
@@ -24,6 +25,7 @@ The accepted 83/83 baseline (2026-11-29) is the reference for all future develop
 | Date | Commit | Suites | Result | Notes |
 |---|---|---|---|---|
 | 2026-11-29 | `1087229` | Full accepted set | 83/83 OK | Baseline. Working tree unchanged by the run. |
+| 2026-11-29 | `ca4866e` (activation) | Full accepted set | 83/83, `COMPLETE_BASELINE_PASS` | First run with the corrected runner (exact 83, 0 skips, status and protected-file fingerprints unchanged; 1,879 files, the 21 untracked evidence paths identical). An earlier run in the same session reported FAIL because the independent verifier wrote its activation report into the repository during the run. That was the runner's change detection working correctly, not a test defect; the rerun with no concurrent agents passed. Registered hashes 9/9, with the documented G2 fresh-clone exception. |
 
 ## Environment notes
 
@@ -60,6 +62,7 @@ The accepted 83/83 baseline (2026-11-29) is the reference for all future develop
 | 2026-11-29 | **Tooling.** No Node.js until the M4 architecture is confirmed. No GitHub integration beyond Git and the GitHub CLI. Playwright stays on Edge. |
 | 2026-11-29 | **Independence.** PMI must stay executable, maintainable and deployable without any AI tooling or service. |
 | 2026-11-29 | **Sequencing.** No application implementation until the development-tooling setup is approved and the lead authorizes the start. |
+| 2026-11-29 | **Tooling safeguards corrected and frozen.** An independent review's findings F01–F08 on the local (git-ignored) development safeguards were corrected, approved by the lead and installed. The live activation checks passed: skills, 7 agents, live agent identity, verifier restrictions (report `research/validation/autonomous_verifier/2026-11-29_activation/restriction_probes.md`, PASS), guard tests, runner tests, 9/9 git-hook tests, 83/83 `COMPLETE_BASELINE_PASS`, integrity and provenance. The configuration is frozen; it changes only for a concrete critical defect. Known limit: one symlink test is skipped because Windows needs Developer Mode or admin rights to create symlinks, and the OS settings are deliberately left unchanged. Supervised autonomous development is authorized: T01, then T02, then T03, then the queue. |
 
 ## Documentation index
 

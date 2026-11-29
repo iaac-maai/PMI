@@ -1,0 +1,14 @@
+{
+ "geometry_build": true,
+ "geometry_rebuild_tmp": true,
+ "byte_reproducible": true,
+ "validate": true,
+ "validation_gate": true,
+ "faces": true,
+ "diagrams": true,
+ "reports": true,
+ "app_tests": true,
+ "s1_frozen_regression": true,
+ "s2_frozen_regression": true,
+ "s3_manifest": true
+}

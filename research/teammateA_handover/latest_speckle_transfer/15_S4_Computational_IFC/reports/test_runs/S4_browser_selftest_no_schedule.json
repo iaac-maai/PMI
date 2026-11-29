@@ -1,0 +1,66 @@
+{
+ "pass": true,
+ "count": 15,
+ "results": [
+  {
+   "name": "V1: nine meshes keyed by application_id == S4 crosswalk",
+   "ok": true
+  },
+  {
+   "name": "V2: nine meshes keyed by application_id == S4 crosswalk",
+   "ok": true
+  },
+  {
+   "name": "V2 revision classes: C DIRECT, B INDIRECT, S01 UNCHANGED",
+   "ok": true
+  },
+  {
+   "name": "API select C01",
+   "ok": true
+  },
+  {
+   "name": "selection event emitted (source api)",
+   "ok": true
+  },
+  {
+   "name": "multi-select add B01",
+   "ok": true
+  },
+  {
+   "name": "isolate selection",
+   "ok": true
+  },
+  {
+   "name": "reset clears selection and isolation",
+   "ok": true
+  },
+  {
+   "name": "table click selects S01 (source table)",
+   "ok": true
+  },
+  {
+   "name": "empty-state text in Gantt",
+   "ok": true
+  },
+  {
+   "name": "playback disabled",
+   "ok": true
+  },
+  {
+   "name": "resources panel empty-state",
+   "ok": true
+  },
+  {
+   "name": "comparison shows not available",
+   "ok": true
+  },
+  {
+   "name": "element panel: no invented activities",
+   "ok": true
+  },
+  {
+   "name": "playback colours inactive without schedule",
+   "ok": true
+  }
+ ]
+}

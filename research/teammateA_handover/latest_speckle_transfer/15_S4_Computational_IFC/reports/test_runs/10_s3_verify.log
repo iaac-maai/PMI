@@ -1,0 +1,5 @@
+$ python tools/s3_verify.py   (cwd 14_S3_Integration_Handover)
+exit 0
+
+folder: 188 manifest entries, 0 problems -> PASS
+

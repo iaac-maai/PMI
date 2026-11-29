@@ -1,0 +1,21 @@
+version,speckle_version_id,pmi_element_id,s1_reference_gross_m3,accepted_ifc_gross_m3__tessellated,computational_ifc_solid_m3__tessellated,computational_ifc_qto_NetVolume_m3,s1_derived_net_m3__hypothetical_rule,removed_intersection_m3,removed_to,representation,status
+V1,dc8f18a010,B01,0.9,0.9,0.504,0.504,0.504,0.396,C01:0.018; C02:0.018; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,B02,0.9,0.9,0.504,0.504,0.504,0.396,C02:0.018; C03:0.018; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,B03,0.9,0.9,0.504,0.504,0.504,0.396,C03:0.018; C04:0.018; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,B04,0.9,0.9,0.504,0.504,0.504,0.396,C01:0.018; C04:0.018; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,C01,0.56,0.56,0.528,0.528,0.528,0.032,S01:0.032,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,C02,0.56,0.56,0.528,0.528,0.528,0.032,S01:0.032,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,C03,0.56,0.56,0.528,0.528,0.528,0.032,S01:0.032,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,C04,0.56,0.56,0.528,0.528,0.528,0.032,S01:0.032,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,S01,8.192,8.192,8.192,8.192,8.192,0.0,none,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V1,dc8f18a010,TOTAL,14.032,14.032,12.32,12.32,12.32,1.712,,,RECONCILED
+V2,42e005c4d4,B01,0.9,0.9,0.495,0.495,0.495,0.405,C01:0.0225; C02:0.0225; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V2,42e005c4d4,B02,0.9,0.9,0.495,0.495,0.495,0.405,C02:0.0225; C03:0.0225; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V2,42e005c4d4,B03,0.9,0.9,0.495,0.495,0.495,0.405,C03:0.0225; C04:0.0225; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V2,42e005c4d4,B04,0.9,0.9,0.495,0.495,0.495,0.405,C01:0.0225; C04:0.0225; S01:0.36,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V2,42e005c4d4,C01,0.875,0.875,0.8345,0.8345,0.8345,0.0405,S01:0.0405,Brep/IfcFacetedBrep,RECONCILED
+V2,42e005c4d4,C02,0.875,0.875,0.8345,0.8345,0.8345,0.0405,S01:0.0405,Brep/IfcFacetedBrep,RECONCILED
+V2,42e005c4d4,C03,0.875,0.875,0.8345,0.8345,0.8345,0.0405,S01:0.0405,Brep/IfcFacetedBrep,RECONCILED
+V2,42e005c4d4,C04,0.875,0.875,0.8345,0.8345,0.8345,0.0405,S01:0.0405,Brep/IfcFacetedBrep,RECONCILED
+V2,42e005c4d4,S01,8.192,8.192,8.192,8.192,8.192,0.0,none,SweptSolid/IfcExtrudedAreaSolid,RECONCILED
+V2,42e005c4d4,TOTAL,15.292,15.292,13.51,13.51,13.51,1.782,,,RECONCILED

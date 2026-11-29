@@ -1,0 +1,6 @@
+$ python tools/s4_geometry.py build --out C:\Users\ahmed\AppData\Local\Temp\tmpbsp_0cnn   (cwd 15_S4_Computational_IFC)
+exit 0
+
+V1 f142bef80476113f union 12.32 comp 12.32 unresolved 0 same-cat 8 {'B01': (0.504, 'SweptSolid/IfcExtrudedAreaSolid'), 'B02': (0.504, 'SweptSolid/IfcExtrudedAreaSolid'), 'B03': (0.504, 'SweptSolid/IfcExtrudedAreaSolid'), 'B04': (0.504, 'SweptSolid/IfcExtrudedAreaSolid'), 'C01': (0.528, 'SweptSolid/IfcExtrudedAreaSolid'), 'C02': (0.528, 'SweptSolid/IfcExtrudedAreaSolid'), 'C03': (0.528, 'SweptSolid/IfcExtrudedAreaSolid'), 'C04': (0.528, 'SweptSolid/IfcExtrudedAreaSolid'), 'S01': (8.192, 'SweptSolid/IfcExtrudedAreaSolid')}
+V2 bb97ad7012741bce union 13.51 comp 13.51 unresolved 0 same-cat 8 {'B01': (0.495, 'SweptSolid/IfcExtrudedAreaSolid'), 'B02': (0.495, 'SweptSolid/IfcExtrudedAreaSolid'), 'B03': (0.495, 'SweptSolid/IfcExtrudedAreaSolid'), 'B04': (0.495, 'SweptSolid/IfcExtrudedAreaSolid'), 'C01': (0.8345, 'Brep/IfcFacetedBrep'), 'C02': (0.8345, 'Brep/IfcFacetedBrep'), 'C03': (0.8345, 'Brep/IfcFacetedBrep'), 'C04': (0.8345, 'Brep/IfcFacetedBrep'), 'S01': (8.192, 'SweptSolid/IfcExtrudedAreaSolid')}
+

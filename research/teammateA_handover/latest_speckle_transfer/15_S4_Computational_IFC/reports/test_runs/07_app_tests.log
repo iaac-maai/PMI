@@ -1,0 +1,71 @@
+$ python -m unittest discover -s tests -v   (cwd 15_S4_Computational_IFC/app)
+exit 0
+
+fixtures written to C:\Users\ahmed\OneDrive\Desktop\researchstudio\PMI_Architectural_Validation\15_S4_Computational_IFC\app\tests\fixtures\synthetic_schedules
+
+test_no_credential_in_s2_files (test_s2.Boundaries.test_no_credential_in_s2_files) ... ok
+test_no_scheduler_and_not_authorized (test_s2.Boundaries.test_no_scheduler_and_not_authorized) ... ok
+test_s1_v1_source_unchanged (test_s2.Boundaries.test_s1_v1_source_unchanged) ... ok
+test_vendored_three_hashes (test_s2.Boundaries.test_vendored_three_hashes) ... ok
+test_cache_matches_s1_evidence (test_s2.Dataset.test_cache_matches_s1_evidence) ... ok
+test_explicit_versions_and_nine_elements (test_s2.Dataset.test_explicit_versions_and_nine_elements) ... ok
+test_identity_and_provenance_visible (test_s2.Dataset.test_identity_and_provenance_visible) ... ok
+test_quantities_and_differences (test_s2.Dataset.test_quantities_and_differences) ... ok
+test_revision_classes (test_s2.Dataset.test_revision_classes) ... ok
+test_identifier_validation (test_s2.Engineering.test_identifier_validation) ... ok
+test_not_received (test_s2.Engineering.test_not_received) ... ok
+test_binds_localhost_only (test_s2.Server.test_binds_localhost_only) ... ok
+test_endpoints (test_s2.Server.test_endpoints) ... [s2] "GET /api/dataset?source=cache HTTP/1.1" 200 -
+[s2] "GET / HTTP/1.1" 200 -
+[s2] "GET /api/engineering HTTP/1.1" 200 -
+ok
+test_no_path_traversal (test_s2.Server.test_no_path_traversal) ... [s2] "GET /../src/s2_server.py HTTP/1.1" 404 -
+ok
+test_crosswalk_hashes_are_the_actual_computational_ifcs (test_s4_app.Adapter.test_crosswalk_hashes_are_the_actual_computational_ifcs) ... ok
+test_engine_values_passed_through_missing_stays_none (test_s4_app.Adapter.test_engine_values_passed_through_missing_stays_none) ... ok
+test_fixture_accepted_and_mapped_many_to_many (test_s4_app.Adapter.test_fixture_accepted_and_mapped_many_to_many) ... ok
+test_missing_schedule_is_not_available_with_exact_message (test_s4_app.Adapter.test_missing_schedule_is_not_available_with_exact_message) ... ok
+test_rejections (test_s4_app.Adapter.test_rejections) ... ok
+test_unknown_globalid_dropped_with_warning (test_s4_app.Adapter.test_unknown_globalid_dropped_with_warning) ... ok
+test_with_synthetic_fixture (test_s4_app.Browser.test_with_synthetic_fixture) ... [s2] "GET /?selftest=1 HTTP/1.1" 200 -
+[s2] "GET /style.css HTTP/1.1" 200 -
+[s2] "GET /app.js HTTP/1.1" 200 -
+[s2] "GET /vendor/three-0.170.0/OrbitControls.js HTTP/1.1" 200 -
+[s2] "GET /vendor/three-0.170.0/three.module.min.js HTTP/1.1" 200 -
+[s2] "GET /api/identity HTTP/1.1" 200 -
+[s2] "GET /favicon.ico HTTP/1.1" 404 -
+[s2] "GET /api/schedule?version=V1 HTTP/1.1" 200 -
+[s2] "GET /api/schedule?version=V2 HTTP/1.1" 200 -
+[s2] "GET /api/dataset?source=cache HTTP/1.1" 200 -
+[s2] "GET /api/schedule/compare HTTP/1.1" 200 -
+[s2] "GET /api/engineering HTTP/1.1" 200 -
+[s2] "GET /selftest.js HTTP/1.1" 200 -
+[s2] "GET /api/identity HTTP/1.1" 200 -
+ok
+test_without_schedule (test_s4_app.Browser.test_without_schedule) ... [s2] "GET /?selftest=1 HTTP/1.1" 200 -
+[s2] "GET /app.js HTTP/1.1" 200 -
+[s2] "GET /style.css HTTP/1.1" 200 -
+[s2] "GET /vendor/three-0.170.0/OrbitControls.js HTTP/1.1" 200 -
+[s2] "GET /vendor/three-0.170.0/three.module.min.js HTTP/1.1" 200 -
+[s2] "GET /api/identity HTTP/1.1" 200 -
+[s2] "GET /favicon.ico HTTP/1.1" 404 -
+[s2] "GET /api/schedule?version=V1 HTTP/1.1" 200 -
+[s2] "GET /api/schedule?version=V2 HTTP/1.1" 200 -
+[s2] "GET /api/dataset?source=cache HTTP/1.1" 200 -
+[s2] "GET /api/schedule/compare HTTP/1.1" 200 -
+[s2] "GET /api/engineering HTTP/1.1" 200 -
+[s2] "GET /selftest.js HTTP/1.1" 200 -
+[s2] "GET /api/identity HTTP/1.1" 200 -
+ok
+test_no_engine_import_in_app_sources (test_s4_app.DemoDataSeparation.test_no_engine_import_in_app_sources) ... ok
+test_no_hardcoded_dates_in_ui (test_s4_app.DemoDataSeparation.test_no_hardcoded_dates_in_ui) ... ok
+test_no_schedule_or_fixture_in_demo_data (test_s4_app.DemoDataSeparation.test_no_schedule_or_fixture_in_demo_data) ... ok
+test_endpoints (test_s4_app.Server.test_endpoints) ... [s2] "GET /api/identity HTTP/1.1" 200 -
+[s2] "GET /api/schedule?version=V1 HTTP/1.1" 200 -
+[s2] "GET /api/schedule/compare HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 8.924s
+
+OK

@@ -1,0 +1,1152 @@
+{
+  "V1": {
+    "version": "V1",
+    "file": "S4_V1_computational_IFC4.ifc",
+    "sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+    "source": "S1_V1_prototype_IFC4.ifc",
+    "source_sha256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+    "checks": {
+      "nine_structural_elements": true,
+      "class_counts": {
+        "IfcBeam": 4,
+        "IfcColumn": 4,
+        "IfcSlab": 1
+      },
+      "classes_preserved": true,
+      "two_storeys_preserved_with_globalids": true,
+      "storey_elevations": {
+        "Level 00": 0.0,
+        "Level 01": 3.5
+      },
+      "containment_preserved": true,
+      "element_globalids_preserved": true,
+      "spatial_globalids_preserved": true,
+      "name_tag_preserved": true,
+      "pset_PMI_Speckle_Source_identical": true,
+      "speckle_version_in_pset": true,
+      "material_C30_37_preserved": true,
+      "units_preserved": true,
+      "units": [
+        [
+          "LENGTHUNIT",
+          null,
+          "METRE"
+        ],
+        [
+          "VOLUMEUNIT",
+          null,
+          "CUBIC_METRE"
+        ]
+      ],
+      "single_body_single_item_no_openings": true,
+      "item_types_supported_by_pmi_core_list": true,
+      "all_solids_closed_single_shell_oriented": true,
+      "all_volumes_positive": true,
+      "non_convex_elements_pmi_core_restated": [],
+      "exactly_one_authored_volume_NetVolume_equals_body": true,
+      "no_GrossVolume_quantity": true,
+      "no_pset_property_named_as_quantity_basis": true,
+      "original_gross_preserved_in_pset": true,
+      "element_volumes_reconciled": true,
+      "total_equals_expected": true,
+      "original_gross_total_equals_expected": true,
+      "grid_volume_equals_mesh_volume": true,
+      "max_pairwise_intersection_m3_computational": 0.0,
+      "no_positive_volume_intersections": true,
+      "union_original_m3": 12.31999999999999,
+      "union_computational_m3": 12.31999999999999,
+      "symmetric_difference_m3": 0.0,
+      "union_preserved_no_gaps_no_additions": true,
+      "agent1_bbox_overlap_guard_pairs_restated": [],
+      "schema_errors": 0
+    },
+    "representation": {
+      "B01": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "B02": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "B03": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "B04": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "C01": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "C02": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "C03": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "C04": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "S01": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      }
+    },
+    "geometry": {
+      "B01": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5040000000000004,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "B02": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5039999999999999,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "B03": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5040000000000001,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "B04": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5040000000000004,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "C01": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5280000000000001,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "C02": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5279999999999996,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "C03": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5279999999999988,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "C04": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.5279999999999997,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "S01": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 8.191999999999988,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      }
+    },
+    "quantities": {
+      "B01": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.5039999999999997
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.900000000000001,
+          "RemovedIntersection_m3": 0.396,
+          "RemovedTo": "C01:0.018; C02:0.018; S01:0.36",
+          "ComputationalSolid_m3": 0.5039999999999997,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: x:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C01, C02, S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "B02": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.5040000000000009
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.900000000000005,
+          "RemovedIntersection_m3": 0.396,
+          "RemovedTo": "C02:0.018; C03:0.018; S01:0.36",
+          "ComputationalSolid_m3": 0.5040000000000009,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: y:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C02, C03, S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "B03": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.5040000000000009
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.9000000000000046,
+          "RemovedIntersection_m3": 0.396,
+          "RemovedTo": "C03:0.018; C04:0.018; S01:0.36",
+          "ComputationalSolid_m3": 0.5040000000000009,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: x:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C03, C04, S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "B04": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.5039999999999997
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.9000000000000012,
+          "RemovedIntersection_m3": 0.396,
+          "RemovedTo": "C01:0.018; C04:0.018; S01:0.36",
+          "ComputationalSolid_m3": 0.5039999999999997,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: y:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C01, C04, S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C01": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.528
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.5600000000000014,
+          "RemovedIntersection_m3": 0.032,
+          "RemovedTo": "S01:0.032",
+          "ComputationalSolid_m3": 0.528,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C02": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.5280000000000005
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.5600000000000045,
+          "RemovedIntersection_m3": 0.032,
+          "RemovedTo": "S01:0.032",
+          "ComputationalSolid_m3": 0.5280000000000005,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C03": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.5280000000000009
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.5600000000000106,
+          "RemovedIntersection_m3": 0.032,
+          "RemovedTo": "S01:0.032",
+          "ComputationalSolid_m3": 0.5280000000000009,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C04": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.5280000000000005
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.5600000000000046,
+          "RemovedIntersection_m3": 0.032,
+          "RemovedTo": "S01:0.032",
+          "ComputationalSolid_m3": 0.5280000000000005,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "S01": {
+        "qto": {
+          "Qto_SlabBaseQuantities.NetVolume": 8.192000000000007
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 8.192000000000014,
+          "RemovedIntersection_m3": 0.0,
+          "RemovedTo": "none",
+          "ComputationalSolid_m3": 8.192000000000007,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "unchanged (no lower-priority loss)",
+          "SourcePrototypeFile": "S1_V1_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+          "SourceSpeckleVersionId": "dc8f18a010",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      }
+    },
+    "reconciliation": {
+      "B01": {
+        "original_gross_m3": 0.9000000000000002,
+        "computational_m3": 0.5040000000000004,
+        "s1_derived_net_m3": 0.504,
+        "removed_m3": 0.3959999999999998,
+        "diff_vs_s1_net_m3": 4.440892098500626e-16,
+        "status": "RECONCILED"
+      },
+      "B02": {
+        "original_gross_m3": 0.9,
+        "computational_m3": 0.5039999999999999,
+        "s1_derived_net_m3": 0.504,
+        "removed_m3": 0.39600000000000013,
+        "diff_vs_s1_net_m3": -1.1102230246251565e-16,
+        "status": "RECONCILED"
+      },
+      "B03": {
+        "original_gross_m3": 0.9,
+        "computational_m3": 0.5040000000000001,
+        "s1_derived_net_m3": 0.504,
+        "removed_m3": 0.3959999999999999,
+        "diff_vs_s1_net_m3": 1.1102230246251565e-16,
+        "status": "RECONCILED"
+      },
+      "B04": {
+        "original_gross_m3": 0.9000000000000002,
+        "computational_m3": 0.5040000000000004,
+        "s1_derived_net_m3": 0.504,
+        "removed_m3": 0.3959999999999998,
+        "diff_vs_s1_net_m3": 4.440892098500626e-16,
+        "status": "RECONCILED"
+      },
+      "C01": {
+        "original_gross_m3": 0.56,
+        "computational_m3": 0.5280000000000001,
+        "s1_derived_net_m3": 0.528,
+        "removed_m3": 0.03199999999999992,
+        "diff_vs_s1_net_m3": 1.1102230246251565e-16,
+        "status": "RECONCILED"
+      },
+      "C02": {
+        "original_gross_m3": 0.5600000000000002,
+        "computational_m3": 0.5279999999999996,
+        "s1_derived_net_m3": 0.528,
+        "removed_m3": 0.032000000000000584,
+        "diff_vs_s1_net_m3": -4.440892098500626e-16,
+        "status": "RECONCILED"
+      },
+      "C03": {
+        "original_gross_m3": 0.5599999999999987,
+        "computational_m3": 0.5279999999999988,
+        "s1_derived_net_m3": 0.528,
+        "removed_m3": 0.03199999999999992,
+        "diff_vs_s1_net_m3": -1.2212453270876722e-15,
+        "status": "RECONCILED"
+      },
+      "C04": {
+        "original_gross_m3": 0.5599999999999996,
+        "computational_m3": 0.5279999999999997,
+        "s1_derived_net_m3": 0.528,
+        "removed_m3": 0.03199999999999992,
+        "diff_vs_s1_net_m3": -3.3306690738754696e-16,
+        "status": "RECONCILED"
+      },
+      "S01": {
+        "original_gross_m3": 8.191999999999988,
+        "computational_m3": 8.191999999999988,
+        "s1_derived_net_m3": 8.192,
+        "removed_m3": 0.0,
+        "diff_vs_s1_net_m3": -1.2434497875801753e-14,
+        "status": "RECONCILED"
+      }
+    },
+    "total_computational_m3": 12.319999999999986,
+    "pairwise_intersections_computational_m3": {
+      "B01-B02": 0.0,
+      "B01-B03": 0.0,
+      "B01-B04": 0.0,
+      "B01-C01": 0.0,
+      "B01-C02": 0.0,
+      "B01-C03": 0.0,
+      "B01-C04": 0.0,
+      "B01-S01": 0.0,
+      "B02-B03": 0.0,
+      "B02-B04": 0.0,
+      "B02-C01": 0.0,
+      "B02-C02": 0.0,
+      "B02-C03": 0.0,
+      "B02-C04": 0.0,
+      "B02-S01": 0.0,
+      "B03-B04": 0.0,
+      "B03-C01": 0.0,
+      "B03-C02": 0.0,
+      "B03-C03": 0.0,
+      "B03-C04": 0.0,
+      "B03-S01": 0.0,
+      "B04-C01": 0.0,
+      "B04-C02": 0.0,
+      "B04-C03": 0.0,
+      "B04-C04": 0.0,
+      "B04-S01": 0.0,
+      "C01-C02": 0.0,
+      "C01-C03": 0.0,
+      "C01-C04": 0.0,
+      "C01-S01": 0.0,
+      "C02-C03": 0.0,
+      "C02-C04": 0.0,
+      "C02-S01": 0.0,
+      "C03-C04": 0.0,
+      "C03-S01": 0.0,
+      "C04-S01": 0.0
+    },
+    "pairwise_intersections_original_m3": {
+      "B01-B02": 0.011249999999999961,
+      "B01-B04": 0.011250000000000003,
+      "B01-C01": 0.030000000000000006,
+      "B01-C02": 0.029999999999999895,
+      "B01-S01": 0.35999999999999965,
+      "B02-B03": 0.01124999999999992,
+      "B02-C02": 0.029999999999999985,
+      "B02-C03": 0.029999999999999874,
+      "B02-S01": 0.3599999999999993,
+      "B03-B04": 0.011249999999999961,
+      "B03-C03": 0.029999999999999877,
+      "B03-C04": 0.029999999999999985,
+      "B03-S01": 0.3599999999999993,
+      "B04-C01": 0.030000000000000006,
+      "B04-C04": 0.029999999999999895,
+      "B04-S01": 0.35999999999999965,
+      "C01-S01": 0.03199999999999996,
+      "C02-S01": 0.03199999999999992,
+      "C03-S01": 0.031999999999999876,
+      "C04-S01": 0.03199999999999992
+    },
+    "grid": {
+      "cells": 243,
+      "axes_lengths": [
+        10,
+        10,
+        4
+      ]
+    },
+    "tolerances": {
+      "COORD_TOL_m": 1e-09,
+      "VOL_TOL_m3": 1e-09,
+      "statement": "Computational comparison tolerances only; not engineering tolerances; AP-TOL remains unset/PENDING."
+    }
+  },
+  "V2": {
+    "version": "V2",
+    "file": "S4_V2_computational_IFC4.ifc",
+    "sha256": "bb97ad7012741bce0fb72627d82c0a6c989e6ae0a5c3831276b2d0da08319cbc",
+    "source": "S1_V2_prototype_IFC4.ifc",
+    "source_sha256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+    "checks": {
+      "nine_structural_elements": true,
+      "class_counts": {
+        "IfcBeam": 4,
+        "IfcColumn": 4,
+        "IfcSlab": 1
+      },
+      "classes_preserved": true,
+      "two_storeys_preserved_with_globalids": true,
+      "storey_elevations": {
+        "Level 00": 0.0,
+        "Level 01": 3.5
+      },
+      "containment_preserved": true,
+      "element_globalids_preserved": true,
+      "spatial_globalids_preserved": true,
+      "name_tag_preserved": true,
+      "pset_PMI_Speckle_Source_identical": true,
+      "speckle_version_in_pset": true,
+      "material_C30_37_preserved": true,
+      "units_preserved": true,
+      "units": [
+        [
+          "LENGTHUNIT",
+          null,
+          "METRE"
+        ],
+        [
+          "VOLUMEUNIT",
+          null,
+          "CUBIC_METRE"
+        ]
+      ],
+      "single_body_single_item_no_openings": true,
+      "item_types_supported_by_pmi_core_list": true,
+      "all_solids_closed_single_shell_oriented": true,
+      "all_volumes_positive": true,
+      "non_convex_elements_pmi_core_restated": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "exactly_one_authored_volume_NetVolume_equals_body": true,
+      "no_GrossVolume_quantity": true,
+      "no_pset_property_named_as_quantity_basis": true,
+      "original_gross_preserved_in_pset": true,
+      "element_volumes_reconciled": true,
+      "total_equals_expected": true,
+      "original_gross_total_equals_expected": true,
+      "grid_volume_equals_mesh_volume": true,
+      "max_pairwise_intersection_m3_computational": 0.0,
+      "no_positive_volume_intersections": true,
+      "union_original_m3": 13.509999999999991,
+      "union_computational_m3": 13.509999999999991,
+      "symmetric_difference_m3": 0.0,
+      "union_preserved_no_gaps_no_additions": true,
+      "agent1_bbox_overlap_guard_pairs_restated": [
+        "C01-S01",
+        "C02-S01",
+        "C03-S01",
+        "C04-S01"
+      ],
+      "schema_errors": 0
+    },
+    "representation": {
+      "B01": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "B02": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "B03": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "B04": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      },
+      "C01": {
+        "bodies": 1,
+        "items": [
+          "IfcFacetedBrep"
+        ],
+        "type": "Brep",
+        "has_openings": false
+      },
+      "C02": {
+        "bodies": 1,
+        "items": [
+          "IfcFacetedBrep"
+        ],
+        "type": "Brep",
+        "has_openings": false
+      },
+      "C03": {
+        "bodies": 1,
+        "items": [
+          "IfcFacetedBrep"
+        ],
+        "type": "Brep",
+        "has_openings": false
+      },
+      "C04": {
+        "bodies": 1,
+        "items": [
+          "IfcFacetedBrep"
+        ],
+        "type": "Brep",
+        "has_openings": false
+      },
+      "S01": {
+        "bodies": 1,
+        "items": [
+          "IfcExtrudedAreaSolid"
+        ],
+        "type": "SweptSolid",
+        "has_openings": false
+      }
+    },
+    "geometry": {
+      "B01": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.4950000000000004,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "B02": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.4950000000000013,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "B03": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.495000000000001,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "B04": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.4950000000000004,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      },
+      "C01": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.8345000000000011,
+        "convex_pmi_core_restated": false,
+        "triangles": 220,
+        "degenerate_triangles": 0
+      },
+      "C02": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.8345000000000043,
+        "convex_pmi_core_restated": false,
+        "triangles": 220,
+        "degenerate_triangles": 0
+      },
+      "C03": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.8344999999999964,
+        "convex_pmi_core_restated": false,
+        "triangles": 220,
+        "degenerate_triangles": 0
+      },
+      "C04": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 0.8345000000000038,
+        "convex_pmi_core_restated": false,
+        "triangles": 220,
+        "degenerate_triangles": 0
+      },
+      "S01": {
+        "closed_consistently_oriented": true,
+        "euler_characteristic": 2,
+        "shells": 1,
+        "signed_volume_positive": true,
+        "volume_m3": 8.191999999999988,
+        "convex_pmi_core_restated": true,
+        "triangles": 12,
+        "degenerate_triangles": 0
+      }
+    },
+    "quantities": {
+      "B01": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.49499999999999966
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.900000000000001,
+          "RemovedIntersection_m3": 0.405,
+          "RemovedTo": "C01:0.0225; C02:0.0225; S01:0.36",
+          "ComputationalSolid_m3": 0.49499999999999966,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: x:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C01, C02, S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "B02": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.4950000000000009
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.900000000000005,
+          "RemovedIntersection_m3": 0.405,
+          "RemovedTo": "C02:0.0225; C03:0.0225; S01:0.36",
+          "ComputationalSolid_m3": 0.4950000000000009,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: y:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C02, C03, S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "B03": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.4950000000000009
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.9000000000000046,
+          "RemovedIntersection_m3": 0.405,
+          "RemovedTo": "C03:0.0225; C04:0.0225; S01:0.36",
+          "ComputationalSolid_m3": 0.4950000000000009,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: x:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C03, C04, S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "B04": {
+        "qto": {
+          "Qto_BeamBaseQuantities.NetVolume": 0.49499999999999966
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.9000000000000012,
+          "RemovedIntersection_m3": 0.405,
+          "RemovedTo": "C01:0.0225; C04:0.0225; S01:0.36",
+          "ComputationalSolid_m3": 0.49499999999999966,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "box trimmed: y:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C01, C04, S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C01": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.8345
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.8750000000000006,
+          "RemovedIntersection_m3": 0.0405,
+          "RemovedTo": "S01:0.0405",
+          "ComputationalSolid_m3": 0.8345,
+          "RepresentationType": "Brep/IfcFacetedBrep",
+          "TopologyChange": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (-0.25, -0.25, 0.0)..(0.25, 0.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C02": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.8344999999999999
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.8750000000000026,
+          "RemovedIntersection_m3": 0.0405,
+          "RemovedTo": "S01:0.0405",
+          "ComputationalSolid_m3": 0.8344999999999999,
+          "RepresentationType": "Brep/IfcFacetedBrep",
+          "TopologyChange": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (5.75, -0.25, 0.0)..(6.25, 0.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C03": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.8344999999999999
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.8750000000000049,
+          "RemovedIntersection_m3": 0.0405,
+          "RemovedTo": "S01:0.0405",
+          "ComputationalSolid_m3": 0.8344999999999999,
+          "RepresentationType": "Brep/IfcFacetedBrep",
+          "TopologyChange": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (5.75, 5.75, 0.0)..(6.25, 6.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "C04": {
+        "qto": {
+          "Qto_ColumnBaseQuantities.NetVolume": 0.8344999999999999
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 0.8750000000000026,
+          "RemovedIntersection_m3": 0.0405,
+          "RemovedTo": "S01:0.0405",
+          "ComputationalSolid_m3": 0.8344999999999999,
+          "RepresentationType": "Brep/IfcFacetedBrep",
+          "TopologyChange": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (-0.25, 5.75, 0.0)..(0.25, 6.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      },
+      "S01": {
+        "qto": {
+          "Qto_SlabBaseQuantities.NetVolume": 8.192000000000007
+        },
+        "pset_props_with_quantity_basis_names": [],
+        "PMI_Computational_Geometry": {
+          "AllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL allocation convention; Option A authorized by Chloe for scheduler compatibility testing; NOT engineering-approved; tolerances are not AP-TOL)",
+          "OriginalArchitecturalGross_m3": 8.192000000000014,
+          "RemovedIntersection_m3": 0.0,
+          "RemovedTo": "none",
+          "ComputationalSolid_m3": 8.192000000000007,
+          "RepresentationType": "SweptSolid/IfcExtrudedAreaSolid",
+          "TopologyChange": "unchanged (no lower-priority loss)",
+          "SourcePrototypeFile": "S1_V2_prototype_IFC4.ifc",
+          "SourcePrototypeSHA256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+          "SourceSpeckleVersionId": "42e005c4d4",
+          "Status": "HYPOTHETICAL_COMPUTATIONAL_REPRESENTATION_NOT_APPROVED"
+        },
+        "PMI_Quantities_Hypothetical_present": false
+      }
+    },
+    "reconciliation": {
+      "B01": {
+        "original_gross_m3": 0.9000000000000002,
+        "computational_m3": 0.4950000000000004,
+        "s1_derived_net_m3": 0.495,
+        "removed_m3": 0.40499999999999986,
+        "diff_vs_s1_net_m3": 3.885780586188048e-16,
+        "status": "RECONCILED"
+      },
+      "B02": {
+        "original_gross_m3": 0.9,
+        "computational_m3": 0.4950000000000013,
+        "s1_derived_net_m3": 0.495,
+        "removed_m3": 0.40499999999999875,
+        "diff_vs_s1_net_m3": 1.27675647831893e-15,
+        "status": "RECONCILED"
+      },
+      "B03": {
+        "original_gross_m3": 0.9,
+        "computational_m3": 0.495000000000001,
+        "s1_derived_net_m3": 0.495,
+        "removed_m3": 0.404999999999999,
+        "diff_vs_s1_net_m3": 9.992007221626409e-16,
+        "status": "RECONCILED"
+      },
+      "B04": {
+        "original_gross_m3": 0.9000000000000002,
+        "computational_m3": 0.4950000000000004,
+        "s1_derived_net_m3": 0.495,
+        "removed_m3": 0.40499999999999986,
+        "diff_vs_s1_net_m3": 3.885780586188048e-16,
+        "status": "RECONCILED"
+      },
+      "C01": {
+        "original_gross_m3": 0.875,
+        "computational_m3": 0.8345000000000011,
+        "s1_derived_net_m3": 0.8345,
+        "removed_m3": 0.04049999999999887,
+        "diff_vs_s1_net_m3": 1.1102230246251565e-15,
+        "status": "RECONCILED"
+      },
+      "C02": {
+        "original_gross_m3": 0.875,
+        "computational_m3": 0.8345000000000043,
+        "s1_derived_net_m3": 0.8345,
+        "removed_m3": 0.04049999999999565,
+        "diff_vs_s1_net_m3": 4.3298697960381105e-15,
+        "status": "RECONCILED"
+      },
+      "C03": {
+        "original_gross_m3": 0.875,
+        "computational_m3": 0.8344999999999964,
+        "s1_derived_net_m3": 0.8345,
+        "removed_m3": 0.040500000000003644,
+        "diff_vs_s1_net_m3": -3.6637359812630166e-15,
+        "status": "RECONCILED"
+      },
+      "C04": {
+        "original_gross_m3": 0.875,
+        "computational_m3": 0.8345000000000038,
+        "s1_derived_net_m3": 0.8345,
+        "removed_m3": 0.040499999999996206,
+        "diff_vs_s1_net_m3": 3.774758283725532e-15,
+        "status": "RECONCILED"
+      },
+      "S01": {
+        "original_gross_m3": 8.191999999999988,
+        "computational_m3": 8.191999999999988,
+        "s1_derived_net_m3": 8.192,
+        "removed_m3": 0.0,
+        "diff_vs_s1_net_m3": -1.2434497875801753e-14,
+        "status": "RECONCILED"
+      }
+    },
+    "total_computational_m3": 13.509999999999996,
+    "pairwise_intersections_computational_m3": {
+      "B01-B02": 0.0,
+      "B01-B03": 0.0,
+      "B01-B04": 0.0,
+      "B01-C01": 0.0,
+      "B01-C02": 0.0,
+      "B01-C03": 0.0,
+      "B01-C04": 0.0,
+      "B01-S01": 0.0,
+      "B02-B03": 0.0,
+      "B02-B04": 0.0,
+      "B02-C01": 0.0,
+      "B02-C02": 0.0,
+      "B02-C03": 0.0,
+      "B02-C04": 0.0,
+      "B02-S01": 0.0,
+      "B03-B04": 0.0,
+      "B03-C01": 0.0,
+      "B03-C02": 0.0,
+      "B03-C03": 0.0,
+      "B03-C04": 0.0,
+      "B03-S01": 0.0,
+      "B04-C01": 0.0,
+      "B04-C02": 0.0,
+      "B04-C03": 0.0,
+      "B04-C04": 0.0,
+      "B04-S01": 0.0,
+      "C01-C02": 0.0,
+      "C01-C03": 0.0,
+      "C01-C04": 0.0,
+      "C01-S01": 0.0,
+      "C02-C03": 0.0,
+      "C02-C04": 0.0,
+      "C02-S01": 0.0,
+      "C03-C04": 0.0,
+      "C03-S01": 0.0,
+      "C04-S01": 0.0
+    },
+    "pairwise_intersections_original_m3": {
+      "B01-B02": 0.011249999999999961,
+      "B01-B04": 0.011250000000000003,
+      "B01-C01": 0.037500000000000006,
+      "B01-C02": 0.037500000000000006,
+      "B01-S01": 0.3599999999999996,
+      "B02-B03": 0.01124999999999992,
+      "B02-C02": 0.03749999999999998,
+      "B02-C03": 0.03749999999999998,
+      "B02-S01": 0.3599999999999993,
+      "B03-B04": 0.011249999999999961,
+      "B03-C03": 0.03749999999999998,
+      "B03-C04": 0.03749999999999998,
+      "B03-S01": 0.3599999999999993,
+      "B04-C01": 0.037500000000000006,
+      "B04-C04": 0.037500000000000006,
+      "B04-S01": 0.3599999999999996,
+      "C01-S01": 0.04049999999999995,
+      "C02-S01": 0.04049999999999997,
+      "C03-S01": 0.04049999999999998,
+      "C04-S01": 0.04049999999999997
+    },
+    "grid": {
+      "cells": 363,
+      "axes_lengths": [
+        12,
+        12,
+        4
+      ]
+    },
+    "tolerances": {
+      "COORD_TOL_m": 1e-09,
+      "VOL_TOL_m3": 1e-09,
+      "statement": "Computational comparison tolerances only; not engineering tolerances; AP-TOL remains unset/PENDING."
+    }
+  },
+  "express_rules": {
+    "ifcopenshell": "0.9.0.post1",
+    "results": {
+      "S4_V1_computational_IFC4.ifc": {
+        "issues": 0,
+        "messages": []
+      },
+      "S4_V2_computational_IFC4.ifc": {
+        "issues": 0,
+        "messages": []
+      },
+      "S1_V1_prototype_IFC4.ifc": {
+        "issues": 0,
+        "messages": []
+      },
+      "S1_V2_prototype_IFC4.ifc": {
+        "issues": 0,
+        "messages": []
+      }
+    },
+    "run": true,
+    "environment": "separate venv (ifcopenshell 0.9.0.post1 + pytest); accepted environments unchanged",
+    "negative_control": "Verified in S4: setting IfcExtrudedAreaSolid.ExtrudedDirection=(1,0,0) produces 1 rule violation (WR31) that schema-only validation does not report."
+  }
+}

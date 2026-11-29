@@ -1,0 +1,110 @@
+{
+ "pass": true,
+ "count": 26,
+ "results": [
+  {
+   "name": "V1: nine meshes keyed by application_id == S4 crosswalk",
+   "ok": true
+  },
+  {
+   "name": "V2: nine meshes keyed by application_id == S4 crosswalk",
+   "ok": true
+  },
+  {
+   "name": "V2 revision classes: C DIRECT, B INDIRECT, S01 UNCHANGED",
+   "ok": true
+  },
+  {
+   "name": "API select C01",
+   "ok": true
+  },
+  {
+   "name": "selection event emitted (source api)",
+   "ok": true
+  },
+  {
+   "name": "multi-select add B01",
+   "ok": true
+  },
+  {
+   "name": "isolate selection",
+   "ok": true
+  },
+  {
+   "name": "reset clears selection and isolation",
+   "ok": true
+  },
+  {
+   "name": "table click selects S01 (source table)",
+   "ok": true
+  },
+  {
+   "name": "fixture banner shown",
+   "ok": true
+  },
+  {
+   "name": "Gantt click: package-linked activity selects C01-C04",
+   "ok": true
+  },
+  {
+   "name": "activity linked via viewer.json selects B02,B03",
+   "ok": true
+  },
+  {
+   "name": "3D/table selection highlights its activities",
+   "ok": true
+  },
+  {
+   "name": "element panel lists engine activities",
+   "ok": true
+  },
+  {
+   "name": "playback enabled",
+   "ok": true
+  },
+  {
+   "name": "playback states at start match engine dates",
+   "ok": true
+  },
+  {
+   "name": "playback states at mid match engine dates",
+   "ok": true
+  },
+  {
+   "name": "playback states at end match engine dates",
+   "ok": true
+  },
+  {
+   "name": "resource usage: capacity and demand at time from engine ledger",
+   "ok": true
+  },
+  {
+   "name": "S01 shown as no schedule link",
+   "ok": true
+  },
+  {
+   "name": "date display uses engine timezone label",
+   "ok": true
+  },
+  {
+   "name": "reset playback to first activity start",
+   "ok": true
+  },
+  {
+   "name": "play advances time; pause stops",
+   "ok": true
+  },
+  {
+   "name": "switch to V1 schedule",
+   "ok": true
+  },
+  {
+   "name": "comparison: missing V2 cost stays 'not available' (not 0)",
+   "ok": true
+  },
+  {
+   "name": "comparison: engine makespans and difference shown",
+   "ok": true
+  }
+ ]
+}

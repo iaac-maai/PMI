@@ -1,0 +1,5 @@
+S4 originals-unchanged check (2026-11-29)
+Scope: PMI_Architectural_Validation/{01..14 folders, scripts/, README.md}, excluding __pycache__ (A1-A6.1, S1, S2, S3)
+Files hashed before S4 work: 597
+Files hashed after S4 work:  597
+Before/after SHA-256 lists: IDENTICAL

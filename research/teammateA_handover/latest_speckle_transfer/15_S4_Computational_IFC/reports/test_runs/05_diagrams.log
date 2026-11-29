@@ -1,0 +1,5 @@
+$ python tools/s4_diagrams.py   (cwd 15_S4_Computational_IFC)
+exit 0
+
+['S4_Interface_Plan_C01_slab_edge.svg', 'S4_Interface_Section_C01_B01_S01.svg', 'S4_Plan_V1.svg', 'S4_Plan_V2.svg']
+

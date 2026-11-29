@@ -1,0 +1,5 @@
+$ python tools/s4_reports.py   (cwd 15_S4_Computational_IFC)
+exit 0
+
+72 pairs; ['DISJOINT'] | 20 recon rows; ['RECONCILED'] | 18 crosswalk rows; preserved 18
+

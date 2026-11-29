@@ -1,0 +1,21 @@
+$ python -m unittest discover -s tests -v   (cwd 12_S1_Speckle_Interoperability)
+exit 0
+
+
+test_actual_changes (test_s1.Identity.test_actual_changes) ... ok
+test_ids_stable_and_application_id_is_rhino_guid (test_s1.Identity.test_ids_stable_and_application_id_is_rhino_guid) ... ok
+test_deterministic (test_s1.Normalization.test_deterministic) ... ok
+test_no_globalid_fabricated_and_not_authorized (test_s1.Normalization.test_no_globalid_fabricated_and_not_authorized) ... ok
+test_overlap_convention_verified (test_s1.Quantities.test_overlap_convention_verified) ... ok
+test_totals_match_reference_and_nandini (test_s1.Quantities.test_totals_match_reference_and_nandini) ... ok
+test_explicit_versions_bundle_and_nine_elements (test_s1.Retrieval.test_explicit_versions_bundle_and_nine_elements) ... ok
+test_meshes_closed_and_solids_are_boxes (test_s1.Retrieval.test_meshes_closed_and_solids_are_boxes) ... ok
+test_raw_snapshot_hashes (test_s1.Retrieval.test_raw_snapshot_hashes) ... ok
+test_ifc_prototype_globalids_marked_derived (test_s1.SourcesAndSecurity.test_ifc_prototype_globalids_marked_derived) ... ok
+test_no_credential_in_any_s1_file (test_s1.SourcesAndSecurity.test_no_credential_in_any_s1_file) ... ok
+test_v1_source_frozen (test_s1.SourcesAndSecurity.test_v1_source_frozen) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.238s
+
+OK

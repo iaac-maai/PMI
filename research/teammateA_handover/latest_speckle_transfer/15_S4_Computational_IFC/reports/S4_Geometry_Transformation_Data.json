@@ -1,0 +1,1028 @@
+{
+  "V1": {
+    "version": "V1",
+    "speckle_version_id": "dc8f18a010",
+    "source": "S1_V1_prototype_IFC4.ifc",
+    "source_sha256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+    "output": "S4_V1_computational_IFC4.ifc",
+    "output_sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+    "speckle_crosscheck_identical": {
+      "B01": true,
+      "B02": true,
+      "B03": true,
+      "B04": true,
+      "C01": true,
+      "C02": true,
+      "C03": true,
+      "C04": true,
+      "S01": true
+    },
+    "grid_axes_m": [
+      [
+        -0.2,
+        -0.15,
+        0.0,
+        0.15,
+        0.2,
+        5.8,
+        5.85,
+        6.0,
+        6.15,
+        6.2
+      ],
+      [
+        -0.2,
+        -0.15,
+        0.0,
+        0.15,
+        0.2,
+        5.8,
+        5.85,
+        6.0,
+        6.15,
+        6.2
+      ],
+      [
+        0.0,
+        3.0,
+        3.3,
+        3.5
+      ]
+    ],
+    "cells_total": 243,
+    "cells_occupied": 217,
+    "unresolved_cells": [],
+    "same_category_overlaps": [
+      {
+        "cell": [
+          2,
+          2,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B04"
+        ],
+        "resolved_by": "C01",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006749999999999996
+      },
+      {
+        "cell": [
+          2,
+          2,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B04"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000004
+      },
+      {
+        "cell": [
+          2,
+          6,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B03",
+          "B04"
+        ],
+        "resolved_by": "C04",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006750000000000011
+      },
+      {
+        "cell": [
+          2,
+          6,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B03",
+          "B04"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000014
+      },
+      {
+        "cell": [
+          6,
+          2,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B02"
+        ],
+        "resolved_by": "C02",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006750000000000011
+      },
+      {
+        "cell": [
+          6,
+          2,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B02"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000014
+      },
+      {
+        "cell": [
+          6,
+          6,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B02",
+          "B03"
+        ],
+        "resolved_by": "C03",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006750000000000028
+      },
+      {
+        "cell": [
+          6,
+          6,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B02",
+          "B03"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000026
+      }
+    ],
+    "original_union_m3": 12.320000000000011,
+    "computational_total_m3": 12.320000000000011,
+    "original_gross_total_m3": 14.032000000000048,
+    "elements": {
+      "B01": {
+        "ifc_class": "IfcBeam",
+        "global_id": "0zxRDM5ED8AxdTswzzoyhG",
+        "storey": "Level 01",
+        "original_lo": [
+          0.0,
+          -0.15,
+          3.0
+        ],
+        "original_hi": [
+          6.0,
+          0.15,
+          3.5
+        ],
+        "original_gross_m3": 0.900000000000001,
+        "computational_lo": [
+          0.2,
+          -0.15,
+          3.0
+        ],
+        "computational_hi": [
+          5.8,
+          0.15,
+          3.3
+        ],
+        "computational_m3": 0.5039999999999997,
+        "removed_m3": 0.3960000000000003,
+        "removed_to": {
+          "C01": 0.017999999999999988,
+          "S01": 0.3600000000000003,
+          "C02": 0.018000000000000002
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: x:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C01, C02, S01",
+        "cells_owned": 2
+      },
+      "B02": {
+        "ifc_class": "IfcBeam",
+        "global_id": "2USON08CPAZuDsNPCYG6me",
+        "storey": "Level 01",
+        "original_lo": [
+          5.85,
+          0.0,
+          3.0
+        ],
+        "original_hi": [
+          6.15,
+          6.0,
+          3.5
+        ],
+        "original_gross_m3": 0.900000000000005,
+        "computational_lo": [
+          5.85,
+          0.2,
+          3.0
+        ],
+        "computational_hi": [
+          6.15,
+          5.8,
+          3.3
+        ],
+        "computational_m3": 0.5040000000000009,
+        "removed_m3": 0.39600000000000124,
+        "removed_to": {
+          "C02": 0.018000000000000033,
+          "S01": 0.36000000000000115,
+          "C03": 0.018000000000000047
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: y:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C02, C03, S01",
+        "cells_owned": 2
+      },
+      "B03": {
+        "ifc_class": "IfcBeam",
+        "global_id": "1TfS0F2fP69P_MghhltJby",
+        "storey": "Level 01",
+        "original_lo": [
+          0.0,
+          5.85,
+          3.0
+        ],
+        "original_hi": [
+          6.0,
+          6.15,
+          3.5
+        ],
+        "original_gross_m3": 0.9000000000000046,
+        "computational_lo": [
+          0.2,
+          5.85,
+          3.0
+        ],
+        "computational_hi": [
+          5.8,
+          6.15,
+          3.3
+        ],
+        "computational_m3": 0.5040000000000009,
+        "removed_m3": 0.3960000000000012,
+        "removed_to": {
+          "C04": 0.018000000000000033,
+          "S01": 0.3600000000000011,
+          "C03": 0.018000000000000047
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: x:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C03, C04, S01",
+        "cells_owned": 2
+      },
+      "B04": {
+        "ifc_class": "IfcBeam",
+        "global_id": "0yu823q8TCXRmHtxVGiqct",
+        "storey": "Level 01",
+        "original_lo": [
+          -0.15,
+          0.0,
+          3.0
+        ],
+        "original_hi": [
+          0.15,
+          6.0,
+          3.5
+        ],
+        "original_gross_m3": 0.9000000000000012,
+        "computational_lo": [
+          -0.15,
+          0.2,
+          3.0
+        ],
+        "computational_hi": [
+          0.15,
+          5.8,
+          3.3
+        ],
+        "computational_m3": 0.5039999999999997,
+        "removed_m3": 0.3960000000000003,
+        "removed_to": {
+          "C01": 0.017999999999999988,
+          "S01": 0.3600000000000003,
+          "C04": 0.018000000000000002
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: y:0.0..6.0 -> 0.2..5.8, z:3.0..3.5 -> 3.0..3.3; removed to C01, C04, S01",
+        "cells_owned": 2
+      },
+      "C01": {
+        "ifc_class": "IfcColumn",
+        "global_id": "1q9w92yLH2X9pK57tttiAJ",
+        "storey": "Level 00",
+        "original_lo": [
+          -0.2,
+          -0.2,
+          0.0
+        ],
+        "original_hi": [
+          0.2,
+          0.2,
+          3.5
+        ],
+        "original_gross_m3": 0.5600000000000014,
+        "computational_lo": [
+          -0.2,
+          -0.2,
+          0.0
+        ],
+        "computational_hi": [
+          0.2,
+          0.2,
+          3.3
+        ],
+        "computational_m3": 0.528,
+        "removed_m3": 0.032000000000000035,
+        "removed_to": {
+          "S01": 0.032000000000000035
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+        "cells_owned": 32
+      },
+      "C02": {
+        "ifc_class": "IfcColumn",
+        "global_id": "3300177xbB3P5AOMkNew$$",
+        "storey": "Level 00",
+        "original_lo": [
+          5.8,
+          -0.2,
+          0.0
+        ],
+        "original_hi": [
+          6.2,
+          0.2,
+          3.5
+        ],
+        "original_gross_m3": 0.5600000000000045,
+        "computational_lo": [
+          5.8,
+          -0.2,
+          0.0
+        ],
+        "computational_hi": [
+          6.2,
+          0.2,
+          3.3
+        ],
+        "computational_m3": 0.5280000000000005,
+        "removed_m3": 0.032000000000000056,
+        "removed_to": {
+          "S01": 0.032000000000000056
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+        "cells_owned": 32
+      },
+      "C03": {
+        "ifc_class": "IfcColumn",
+        "global_id": "3iaIMNC$99zwYSETIMq3JB",
+        "storey": "Level 00",
+        "original_lo": [
+          5.8,
+          5.8,
+          0.0
+        ],
+        "original_hi": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "original_gross_m3": 0.5600000000000106,
+        "computational_lo": [
+          5.8,
+          5.8,
+          0.0
+        ],
+        "computational_hi": [
+          6.2,
+          6.2,
+          3.3
+        ],
+        "computational_m3": 0.5280000000000009,
+        "removed_m3": 0.032000000000000084,
+        "removed_to": {
+          "S01": 0.032000000000000084
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+        "cells_owned": 32
+      },
+      "C04": {
+        "ifc_class": "IfcColumn",
+        "global_id": "0FdNrAFPL18BaX$wvtF$nG",
+        "storey": "Level 00",
+        "original_lo": [
+          -0.2,
+          5.8,
+          0.0
+        ],
+        "original_hi": [
+          0.2,
+          6.2,
+          3.5
+        ],
+        "original_gross_m3": 0.5600000000000046,
+        "computational_lo": [
+          -0.2,
+          5.8,
+          0.0
+        ],
+        "computational_hi": [
+          0.2,
+          6.2,
+          3.3
+        ],
+        "computational_m3": 0.5280000000000005,
+        "removed_m3": 0.032000000000000056,
+        "removed_to": {
+          "S01": 0.032000000000000056
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: z:0.0..3.5 -> 0.0..3.3; removed to S01",
+        "cells_owned": 32
+      },
+      "S01": {
+        "ifc_class": "IfcSlab",
+        "global_id": "1_XSb_$xrF_ecL9LBCzt20",
+        "storey": "Level 01",
+        "original_lo": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "original_hi": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "original_gross_m3": 8.192000000000014,
+        "computational_lo": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "computational_hi": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "computational_m3": 8.192000000000007,
+        "removed_m3": 0,
+        "removed_to": {},
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "unchanged (no lower-priority loss)",
+        "cells_owned": 81
+      }
+    }
+  },
+  "V2": {
+    "version": "V2",
+    "speckle_version_id": "42e005c4d4",
+    "source": "S1_V2_prototype_IFC4.ifc",
+    "source_sha256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+    "output": "S4_V2_computational_IFC4.ifc",
+    "output_sha256": "bb97ad7012741bce0fb72627d82c0a6c989e6ae0a5c3831276b2d0da08319cbc",
+    "speckle_crosscheck_identical": {
+      "B01": true,
+      "B02": true,
+      "B03": true,
+      "B04": true,
+      "C01": true,
+      "C02": true,
+      "C03": true,
+      "C04": true,
+      "S01": true
+    },
+    "grid_axes_m": [
+      [
+        -0.25,
+        -0.2,
+        -0.15,
+        0.0,
+        0.15,
+        0.25,
+        5.75,
+        5.85,
+        6.0,
+        6.15,
+        6.2,
+        6.25
+      ],
+      [
+        -0.25,
+        -0.2,
+        -0.15,
+        0.0,
+        0.15,
+        0.25,
+        5.75,
+        5.85,
+        6.0,
+        6.15,
+        6.2,
+        6.25
+      ],
+      [
+        0.0,
+        3.0,
+        3.3,
+        3.5
+      ]
+    ],
+    "cells_total": 363,
+    "cells_occupied": 325,
+    "unresolved_cells": [],
+    "same_category_overlaps": [
+      {
+        "cell": [
+          3,
+          3,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B04"
+        ],
+        "resolved_by": "C01",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006749999999999996
+      },
+      {
+        "cell": [
+          3,
+          3,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B04"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000004
+      },
+      {
+        "cell": [
+          3,
+          7,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B03",
+          "B04"
+        ],
+        "resolved_by": "C04",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006750000000000011
+      },
+      {
+        "cell": [
+          3,
+          7,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B03",
+          "B04"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000014
+      },
+      {
+        "cell": [
+          7,
+          3,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B02"
+        ],
+        "resolved_by": "C02",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006750000000000011
+      },
+      {
+        "cell": [
+          7,
+          3,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B01",
+          "B02"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000014
+      },
+      {
+        "cell": [
+          7,
+          7,
+          1
+        ],
+        "category": "BEAM",
+        "members": [
+          "B02",
+          "B03"
+        ],
+        "resolved_by": "C03",
+        "resolved_by_category": "COLUMN",
+        "volume_m3": 0.006750000000000028
+      },
+      {
+        "cell": [
+          7,
+          7,
+          2
+        ],
+        "category": "BEAM",
+        "members": [
+          "B02",
+          "B03"
+        ],
+        "resolved_by": "S01",
+        "resolved_by_category": "SLAB",
+        "volume_m3": 0.004500000000000026
+      }
+    ],
+    "original_union_m3": 13.510000000000009,
+    "computational_total_m3": 13.510000000000009,
+    "original_gross_total_m3": 15.292000000000037,
+    "elements": {
+      "B01": {
+        "ifc_class": "IfcBeam",
+        "global_id": "0zxRDM5ED8AxdTswzzoyhG",
+        "storey": "Level 01",
+        "original_lo": [
+          0.0,
+          -0.15,
+          3.0
+        ],
+        "original_hi": [
+          6.0,
+          0.15,
+          3.5
+        ],
+        "original_gross_m3": 0.900000000000001,
+        "computational_lo": [
+          0.25,
+          -0.15,
+          3.0
+        ],
+        "computational_hi": [
+          5.75,
+          0.15,
+          3.3
+        ],
+        "computational_m3": 0.49499999999999966,
+        "removed_m3": 0.4050000000000003,
+        "removed_to": {
+          "C01": 0.022499999999999985,
+          "S01": 0.3600000000000003,
+          "C02": 0.022499999999999985
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: x:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C01, C02, S01",
+        "cells_owned": 2
+      },
+      "B02": {
+        "ifc_class": "IfcBeam",
+        "global_id": "2USON08CPAZuDsNPCYG6me",
+        "storey": "Level 01",
+        "original_lo": [
+          5.85,
+          0.0,
+          3.0
+        ],
+        "original_hi": [
+          6.15,
+          6.0,
+          3.5
+        ],
+        "original_gross_m3": 0.900000000000005,
+        "computational_lo": [
+          5.85,
+          0.25,
+          3.0
+        ],
+        "computational_hi": [
+          6.15,
+          5.75,
+          3.3
+        ],
+        "computational_m3": 0.4950000000000009,
+        "removed_m3": 0.40500000000000125,
+        "removed_to": {
+          "C02": 0.022500000000000037,
+          "S01": 0.36000000000000115,
+          "C03": 0.02250000000000004
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: y:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C02, C03, S01",
+        "cells_owned": 2
+      },
+      "B03": {
+        "ifc_class": "IfcBeam",
+        "global_id": "1TfS0F2fP69P_MghhltJby",
+        "storey": "Level 01",
+        "original_lo": [
+          0.0,
+          5.85,
+          3.0
+        ],
+        "original_hi": [
+          6.0,
+          6.15,
+          3.5
+        ],
+        "original_gross_m3": 0.9000000000000046,
+        "computational_lo": [
+          0.25,
+          5.85,
+          3.0
+        ],
+        "computational_hi": [
+          5.75,
+          6.15,
+          3.3
+        ],
+        "computational_m3": 0.4950000000000009,
+        "removed_m3": 0.4050000000000012,
+        "removed_to": {
+          "C04": 0.022500000000000037,
+          "S01": 0.3600000000000011,
+          "C03": 0.022500000000000037
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: x:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C03, C04, S01",
+        "cells_owned": 2
+      },
+      "B04": {
+        "ifc_class": "IfcBeam",
+        "global_id": "0yu823q8TCXRmHtxVGiqct",
+        "storey": "Level 01",
+        "original_lo": [
+          -0.15,
+          0.0,
+          3.0
+        ],
+        "original_hi": [
+          0.15,
+          6.0,
+          3.5
+        ],
+        "original_gross_m3": 0.9000000000000012,
+        "computational_lo": [
+          -0.15,
+          0.25,
+          3.0
+        ],
+        "computational_hi": [
+          0.15,
+          5.75,
+          3.3
+        ],
+        "computational_m3": 0.49499999999999966,
+        "removed_m3": 0.4050000000000003,
+        "removed_to": {
+          "C01": 0.022499999999999985,
+          "S01": 0.3600000000000003,
+          "C04": 0.022499999999999985
+        },
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "box trimmed: y:0.0..6.0 -> 0.25..5.75, z:3.0..3.5 -> 3.0..3.3; removed to C01, C04, S01",
+        "cells_owned": 2
+      },
+      "C01": {
+        "ifc_class": "IfcColumn",
+        "global_id": "1q9w92yLH2X9pK57tttiAJ",
+        "storey": "Level 00",
+        "original_lo": [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        "original_hi": [
+          0.25,
+          0.25,
+          3.5
+        ],
+        "original_gross_m3": 0.8750000000000006,
+        "computational_lo": [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        "computational_hi": [
+          0.25,
+          0.25,
+          3.5
+        ],
+        "computational_m3": 0.8345,
+        "removed_m3": 0.040500000000000036,
+        "removed_to": {
+          "S01": 0.040500000000000036
+        },
+        "is_box": false,
+        "representation": "Brep/IfcFacetedBrep",
+        "brep_faces": 110,
+        "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (-0.25, -0.25, 0.0)..(0.25, 0.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+        "cells_owned": 59
+      },
+      "C02": {
+        "ifc_class": "IfcColumn",
+        "global_id": "3300177xbB3P5AOMkNew$$",
+        "storey": "Level 00",
+        "original_lo": [
+          5.75,
+          -0.25,
+          0.0
+        ],
+        "original_hi": [
+          6.25,
+          0.25,
+          3.5
+        ],
+        "original_gross_m3": 0.8750000000000026,
+        "computational_lo": [
+          5.75,
+          -0.25,
+          0.0
+        ],
+        "computational_hi": [
+          6.25,
+          0.25,
+          3.5
+        ],
+        "computational_m3": 0.8344999999999999,
+        "removed_m3": 0.04050000000000005,
+        "removed_to": {
+          "S01": 0.04050000000000005
+        },
+        "is_box": false,
+        "representation": "Brep/IfcFacetedBrep",
+        "brep_faces": 110,
+        "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (5.75, -0.25, 0.0)..(6.25, 0.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+        "cells_owned": 59
+      },
+      "C03": {
+        "ifc_class": "IfcColumn",
+        "global_id": "3iaIMNC$99zwYSETIMq3JB",
+        "storey": "Level 00",
+        "original_lo": [
+          5.75,
+          5.75,
+          0.0
+        ],
+        "original_hi": [
+          6.25,
+          6.25,
+          3.5
+        ],
+        "original_gross_m3": 0.8750000000000049,
+        "computational_lo": [
+          5.75,
+          5.75,
+          0.0
+        ],
+        "computational_hi": [
+          6.25,
+          6.25,
+          3.5
+        ],
+        "computational_m3": 0.8344999999999999,
+        "removed_m3": 0.04050000000000007,
+        "removed_to": {
+          "S01": 0.04050000000000007
+        },
+        "is_box": false,
+        "representation": "Brep/IfcFacetedBrep",
+        "brep_faces": 110,
+        "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (5.75, 5.75, 0.0)..(6.25, 6.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+        "cells_owned": 59
+      },
+      "C04": {
+        "ifc_class": "IfcColumn",
+        "global_id": "0FdNrAFPL18BaX$wvtF$nG",
+        "storey": "Level 00",
+        "original_lo": [
+          -0.25,
+          5.75,
+          0.0
+        ],
+        "original_hi": [
+          0.25,
+          6.25,
+          3.5
+        ],
+        "original_gross_m3": 0.8750000000000026,
+        "computational_lo": [
+          -0.25,
+          5.75,
+          0.0
+        ],
+        "computational_hi": [
+          0.25,
+          6.25,
+          3.5
+        ],
+        "computational_m3": 0.8344999999999999,
+        "removed_m3": 0.04050000000000005,
+        "removed_to": {
+          "S01": 0.04050000000000005
+        },
+        "is_box": false,
+        "representation": "Brep/IfcFacetedBrep",
+        "brep_faces": 110,
+        "topology_change": "non-box: original box minus slab region; remains a single closed non-convex solid (bbox unchanged (-0.25, 5.75, 0.0)..(0.25, 6.25, 3.5)); written as IfcFacetedBrep; removed to S01",
+        "cells_owned": 59
+      },
+      "S01": {
+        "ifc_class": "IfcSlab",
+        "global_id": "1_XSb_$xrF_ecL9LBCzt20",
+        "storey": "Level 01",
+        "original_lo": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "original_hi": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "original_gross_m3": 8.192000000000014,
+        "computational_lo": [
+          -0.2,
+          -0.2,
+          3.3
+        ],
+        "computational_hi": [
+          6.2,
+          6.2,
+          3.5
+        ],
+        "computational_m3": 8.192000000000007,
+        "removed_m3": 0,
+        "removed_to": {},
+        "is_box": true,
+        "representation": "SweptSolid/IfcExtrudedAreaSolid",
+        "brep_faces": null,
+        "topology_change": "unchanged (no lower-priority loss)",
+        "cells_owned": 81
+      }
+    }
+  }
+}

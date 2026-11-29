@@ -1,0 +1,231 @@
+{
+  "model_name": "PMI-Speckle-Structural-Test-01",
+  "status": "HYPOTHETICAL_RESEARCH_MODEL_NOT_APPROVED_DESIGN",
+  "server_url": "https://app.speckle.systems",
+  "workspace_id": "85ec7d4191",
+  "project": {
+    "id": "ee5d87be2f",
+    "name": "IAAC RESEARCH STUDIO TRIAL",
+    "visibility": "WORKSPACE"
+  },
+  "model": {
+    "id": "a23d927f70",
+    "name": "PMI-Speckle-Structural-Test-01"
+  },
+  "model_url": "https://app.speckle.systems/projects/ee5d87be2f/models/a23d927f70",
+  "access": {
+    "visibility": "WORKSPACE (workspace members only; not public, not link-shared)",
+    "workspace_members": [
+      {
+        "name": "Ahmed Belahcen",
+        "role": "workspace:admin"
+      },
+      {
+        "name": "chloe hraibeh",
+        "role": "workspace:member; project stream:owner"
+      },
+      {
+        "name": "Nandini Rathod",
+        "role": "workspace:member"
+      }
+    ],
+    "verified_by": "GraphQL project.team / workspace.team queries with the local account (2026-11-26)",
+    "confirmed_by_collaborators_themselves": false
+  },
+  "connector": {
+    "name": "Speckle for Rhino + Grasshopper",
+    "version": "2026.9.6",
+    "evidence": [
+      "Windows uninstall registry DisplayVersion 2026.9.6 (installed 2026-11-26)",
+      "connector log: 'Initialized logger inside Rhino 8/2026.9.6'"
+    ]
+  },
+  "retrieval": {
+    "sdk": "specklepy 2026.9.3 [bundle]",
+    "method": "operations.receive3 with explicit version ids",
+    "authentication": "local connector account (get_default_account); no token stored or reported"
+  },
+  "versions": {
+    "V1": {
+      "version_id": "dc8f18a010",
+      "created_at_utc": "2026-11-26T13:22:22.620Z",
+      "source_application": "rhino",
+      "referenced_object": "bundle.ee5d87be2f.a23d927f70.dc8f18a010",
+      "representation": "BUNDLE",
+      "author": "Ahmed Belahcen",
+      "message": null,
+      "viewer_url": "https://app.speckle.systems/projects/ee5d87be2f/models/a23d927f70@dc8f18a010",
+      "source_3dm": {
+        "file": "PMI-Speckle-Structural-Test-01_V1.3dm",
+        "sha256": "3f28fccfd5671359bc0c23abe0121b8be4467e5c5d0dae5db4405688c114d18d",
+        "read_only": true
+      },
+      "bundle_meta": {
+        "schema_version": "1.2.0",
+        "produced_by": "rhino",
+        "producer_version": "8",
+        "sdk_name": "Speckle.Sdk (.NET)",
+        "sdk_version": "2026.9.0-beta.7",
+        "migrated_from_schema_version": null
+      },
+      "counts": {
+        "objects": 9,
+        "collections": 6,
+        "definitions": 0,
+        "levels": 0,
+        "materials": 1,
+        "geometries": 18
+      },
+      "raw_bundle_files": {
+        "dc8f18a010.eav.eav.parquet": {
+          "sha256": "53a1839f033b965a48464619455e0298fa512e12076c9eaf492822953ea21c2a",
+          "size_bytes": 1922
+        },
+        "dc8f18a010.eav.object_type.parquet": {
+          "sha256": "2014b0283db62b7dd50864df31a865bf3742e593fbf25ed66c1f464370af8fdb",
+          "size_bytes": 160
+        },
+        "dc8f18a010.eav.objects.parquet": {
+          "sha256": "964fdb512457f75e60bd6aa360572bee3403301f64e4a14d199d34683b9c457a",
+          "size_bytes": 914
+        },
+        "dc8f18a010.eav.path_stats.parquet": {
+          "sha256": "1660eaa42803d3814cefcade8be16d50fa31ffe71da59e6817fba4b070d4846e",
+          "size_bytes": 1687
+        },
+        "dc8f18a010.eav.paths.parquet": {
+          "sha256": "1d95620d56590a0d530c16ef1e18700975e2dc4d8e5e1503f53adf444f8f64b4",
+          "size_bytes": 561
+        },
+        "dc8f18a010.eav.type_eav.parquet": {
+          "sha256": "9dc08c2fc5f9b2d7212960d2f02f3a3f7fd5c81c1eb1c6a9062ba74af0bcffa6",
+          "size_bytes": 250
+        },
+        "dc8f18a010.eav.types.parquet": {
+          "sha256": "9acaeaf94a7b8557527be5a8a3e6a3c40cd38e9e39466228e106572bf1c52e18",
+          "size_bytes": 153
+        },
+        "dc8f18a010.envelope.meta.parquet": {
+          "sha256": "5c6af020c3f4dd87035f1d8d9bc5fd64cf30f36276bf7fe4a52fd6d23958454c",
+          "size_bytes": 1326
+        },
+        "dc8f18a010.envelope.node_kinds.parquet": {
+          "sha256": "a2a442b22abdc77502dfdf3ae8fdb792a0d8c4008caa92e46206e3ff942db020",
+          "size_bytes": 497
+        },
+        "dc8f18a010.envelope.nodes.parquet": {
+          "sha256": "83aa405f0464a1273bd68c50289f1ca0b7b126131d2c6e972aa97c0be7dc3563",
+          "size_bytes": 2572
+        },
+        "dc8f18a010.envelope.rel_types.parquet": {
+          "sha256": "9209fcc883ace78700b9540a2d3b4650a5a7e290f55a253853e911652b1e37d0",
+          "size_bytes": 1130
+        },
+        "dc8f18a010.envelope.relations.parquet": {
+          "sha256": "394e7e40ff025a1cb2d76b1256cf3d83d33ecea51bccf64e1ea47ea958624a21",
+          "size_bytes": 1009
+        },
+        "dc8f18a010.envelope.scene_views.parquet": {
+          "sha256": "b1d4eb2750d2c1dffde68483872e18fabf9b57faf0b0cf15f8c8430ceec9968a",
+          "size_bytes": 912
+        },
+        "dc8f18a010.geometries.parquet": {
+          "sha256": "b075eb5bc2af0f1d0fa732d6ff6e250e81564d39013bec570e515b5b0ca30257",
+          "size_bytes": 11492
+        }
+      },
+      "inventory_sha256": "cbb49305c2f7c06d3cd3fddae538a4e208ab2d2378354c6b47915948543f4d07"
+    },
+    "V2": {
+      "version_id": "42e005c4d4",
+      "created_at_utc": "2026-11-26T14:06:26.925Z",
+      "source_application": "rhino",
+      "referenced_object": "bundle.ee5d87be2f.a23d927f70.42e005c4d4",
+      "representation": "BUNDLE",
+      "author": "Ahmed Belahcen",
+      "message": null,
+      "viewer_url": "https://app.speckle.systems/projects/ee5d87be2f/models/a23d927f70@42e005c4d4",
+      "source_3dm": {
+        "file": "PMI-Speckle-Structural-Test-01_V2.3dm",
+        "sha256": "d8f635d3538fe5acfb559268ec03f583349648b4ce192fb2b12e585674906633",
+        "read_only": false
+      },
+      "bundle_meta": {
+        "schema_version": "1.2.0",
+        "produced_by": "rhino",
+        "producer_version": "8",
+        "sdk_name": "Speckle.Sdk (.NET)",
+        "sdk_version": "2026.9.0-beta.7",
+        "migrated_from_schema_version": null
+      },
+      "counts": {
+        "objects": 9,
+        "collections": 6,
+        "definitions": 0,
+        "levels": 0,
+        "materials": 1,
+        "geometries": 18
+      },
+      "raw_bundle_files": {
+        "42e005c4d4.eav.eav.parquet": {
+          "sha256": "b8608ccd04985dd38b22a70482281002eedebc7e9e909f8a1dc4d4ea7284b40c",
+          "size_bytes": 1906
+        },
+        "42e005c4d4.eav.object_type.parquet": {
+          "sha256": "2014b0283db62b7dd50864df31a865bf3742e593fbf25ed66c1f464370af8fdb",
+          "size_bytes": 160
+        },
+        "42e005c4d4.eav.objects.parquet": {
+          "sha256": "964fdb512457f75e60bd6aa360572bee3403301f64e4a14d199d34683b9c457a",
+          "size_bytes": 914
+        },
+        "42e005c4d4.eav.path_stats.parquet": {
+          "sha256": "795aa6f456634f61320a305b74f7424af7c643fda65f9901431e42f624c2aa93",
+          "size_bytes": 1687
+        },
+        "42e005c4d4.eav.paths.parquet": {
+          "sha256": "1d95620d56590a0d530c16ef1e18700975e2dc4d8e5e1503f53adf444f8f64b4",
+          "size_bytes": 561
+        },
+        "42e005c4d4.eav.type_eav.parquet": {
+          "sha256": "9dc08c2fc5f9b2d7212960d2f02f3a3f7fd5c81c1eb1c6a9062ba74af0bcffa6",
+          "size_bytes": 250
+        },
+        "42e005c4d4.eav.types.parquet": {
+          "sha256": "9acaeaf94a7b8557527be5a8a3e6a3c40cd38e9e39466228e106572bf1c52e18",
+          "size_bytes": 153
+        },
+        "42e005c4d4.envelope.meta.parquet": {
+          "sha256": "5c6af020c3f4dd87035f1d8d9bc5fd64cf30f36276bf7fe4a52fd6d23958454c",
+          "size_bytes": 1326
+        },
+        "42e005c4d4.envelope.node_kinds.parquet": {
+          "sha256": "a2a442b22abdc77502dfdf3ae8fdb792a0d8c4008caa92e46206e3ff942db020",
+          "size_bytes": 497
+        },
+        "42e005c4d4.envelope.nodes.parquet": {
+          "sha256": "83aa405f0464a1273bd68c50289f1ca0b7b126131d2c6e972aa97c0be7dc3563",
+          "size_bytes": 2572
+        },
+        "42e005c4d4.envelope.rel_types.parquet": {
+          "sha256": "9209fcc883ace78700b9540a2d3b4650a5a7e290f55a253853e911652b1e37d0",
+          "size_bytes": 1130
+        },
+        "42e005c4d4.envelope.relations.parquet": {
+          "sha256": "394e7e40ff025a1cb2d76b1256cf3d83d33ecea51bccf64e1ea47ea958624a21",
+          "size_bytes": 1009
+        },
+        "42e005c4d4.envelope.scene_views.parquet": {
+          "sha256": "b1d4eb2750d2c1dffde68483872e18fabf9b57faf0b0cf15f8c8430ceec9968a",
+          "size_bytes": 912
+        },
+        "42e005c4d4.geometries.parquet": {
+          "sha256": "6bcab29ab53d47f2503e4f1d250e58828d4b447b67e69e6283ef48ad86ba02d2",
+          "size_bytes": 11104
+        }
+      },
+      "inventory_sha256": "111b2289c9a1cb8098d415860496f445c58107f56ad33e47e57347b5a01eded5"
+    }
+  },
+  "credentials_included": false
+}

@@ -1,0 +1,23 @@
+test_no_credential_in_s2_files (test_s2.Boundaries.test_no_credential_in_s2_files) ... ok
+test_no_scheduler_and_not_authorized (test_s2.Boundaries.test_no_scheduler_and_not_authorized) ... ok
+test_s1_v1_source_unchanged (test_s2.Boundaries.test_s1_v1_source_unchanged) ... ok
+test_vendored_three_hashes (test_s2.Boundaries.test_vendored_three_hashes) ... ok
+test_cache_matches_s1_evidence (test_s2.Dataset.test_cache_matches_s1_evidence) ... ok
+test_explicit_versions_and_nine_elements (test_s2.Dataset.test_explicit_versions_and_nine_elements) ... ok
+test_identity_and_provenance_visible (test_s2.Dataset.test_identity_and_provenance_visible) ... ok
+test_quantities_and_differences (test_s2.Dataset.test_quantities_and_differences) ... ok
+test_revision_classes (test_s2.Dataset.test_revision_classes) ... ok
+test_identifier_validation (test_s2.Engineering.test_identifier_validation) ... ok
+test_not_received (test_s2.Engineering.test_not_received) ... ok
+test_binds_localhost_only (test_s2.Server.test_binds_localhost_only) ... ok
+test_endpoints (test_s2.Server.test_endpoints) ... [s2] "GET /api/dataset?source=cache HTTP/1.1" 200 -
+[s2] "GET / HTTP/1.1" 200 -
+[s2] "GET /api/engineering HTTP/1.1" 200 -
+ok
+test_no_path_traversal (test_s2.Server.test_no_path_traversal) ... [s2] "GET /../src/s2_server.py HTTP/1.1" 404 -
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.600s
+
+OK

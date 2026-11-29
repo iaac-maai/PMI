@@ -1,0 +1,243 @@
+{
+  "status": "HYPOTHETICAL",
+  "approval_status": "NOT_APPROVED",
+  "approved_by": null,
+  "statement": "Hypothetical research inputs for interoperability testing. Not a structural design and not engineering-approved.",
+  "coordinate_system": {
+    "units": "metres",
+    "handedness": "right-handed, Z up",
+    "origin": "centre of column C01 at Level 00 (z = 0)",
+    "x_axis": "from C01 towards C02 (grid A -> B)",
+    "y_axis": "from C01 towards C04 (grid 1 -> 2)",
+    "levels": {
+      "Level 00": 0.0,
+      "Level 01": 3.5
+    },
+    "grid": {
+      "A": "x = 0",
+      "B": "x = 6",
+      "1": "y = 0",
+      "2": "y = 6"
+    },
+    "geo_reference": "none (local project coordinates)"
+  },
+  "geometry": {
+    "bay_m": [
+      6.0,
+      6.0
+    ],
+    "storey_height_m": 3.5,
+    "columns": {
+      "ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "V1_section_mm": "400x400",
+      "V2_section_mm": "500x500",
+      "z_m": [
+        0.0,
+        3.5
+      ]
+    },
+    "beams": {
+      "ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "section_mm": "300x500",
+      "z_m": [
+        3.0,
+        3.5
+      ],
+      "solid_length_m": 6.0,
+      "extent": "column centre to column centre"
+    },
+    "slab": {
+      "id": "S01",
+      "thickness_mm": 200,
+      "z_m": [
+        3.3,
+        3.5
+      ],
+      "plan_extent_m": [
+        [
+          -0.2,
+          -0.2
+        ],
+        [
+          6.2,
+          6.2
+        ]
+      ]
+    }
+  },
+  "material": {
+    "designation": "C30/37",
+    "status": "HYPOTHETICAL (name only; no engineering specification)"
+  },
+  "quantity_conventions": {
+    "column": "Vertical prism centred on the grid intersection, from Level 00 (z=0) to Level 01 (z=3.5), i.e. through the slab to its top face.",
+    "beam": "Horizontal prism on the grid line between the two column centres (6.0 m solid length), top face flush with Level 01 (z 3.0-3.5), centred on the grid line.",
+    "slab": "Prism with top face at Level 01 (z 3.3-3.5), plan edges flush with the outer faces of the V1 400x400 columns: x,y in [-0.2, 6.2]. Unchanged in V2.",
+    "gross_volume": "Volume of each authored solid on its own. Overlapping solids are counted in every element, so the gross total exceeds the built concrete volume.",
+    "net_volume": "Union of all solids, each overlapping region allocated to exactly one element by priority SLAB > COLUMN > BEAM (hypothetical PMI convention, analogous to but NOT claimed to reproduce Revit join behaviour). Sum of net volumes = volume of the union.",
+    "beam_beam_overlap": "Beam ends overlap each other only inside the column cores; with COLUMN priority this region belongs to the column.",
+    "v2_revision": "Only the four column sections change (400x400 -> 500x500), same centres and heights. Beams and slab are not edited; their net volumes change indirectly through the allocation rule."
+  },
+  "overlap_verification": {
+    "V1": {
+      "columns_z_0_to_3_5": true,
+      "columns_z": {
+        "C01": [
+          0.0,
+          3.5
+        ],
+        "C02": [
+          0.0,
+          3.5
+        ],
+        "C03": [
+          0.0,
+          3.5
+        ],
+        "C04": [
+          0.0,
+          3.5
+        ]
+      },
+      "beams_z_3_0_to_3_5": true,
+      "beams_z": {
+        "B01": [
+          3.0,
+          3.5
+        ],
+        "B02": [
+          3.0,
+          3.5
+        ],
+        "B03": [
+          3.0,
+          3.5
+        ],
+        "B04": [
+          3.0,
+          3.5
+        ]
+      },
+      "slab_z_3_3_to_3_5": true,
+      "slab_z": [
+        3.3,
+        3.5
+      ],
+      "all_solids_axis_aligned_boxes": true,
+      "retrieved_boxes_equal_definition": true,
+      "pairwise_intersections_reference": 20,
+      "allocation_priority": "SLAB > COLUMN > BEAM (stated in the definition 'conventions.net_volume' and implemented in s1_reference_model.PRIORITY)",
+      "status": "HYPOTHETICAL_CONVENTION_NOT_ENGINEERING_APPROVED"
+    },
+    "V2": {
+      "columns_z_0_to_3_5": true,
+      "columns_z": {
+        "C01": [
+          0.0,
+          3.5
+        ],
+        "C02": [
+          0.0,
+          3.5
+        ],
+        "C03": [
+          0.0,
+          3.5
+        ],
+        "C04": [
+          0.0,
+          3.5
+        ]
+      },
+      "beams_z_3_0_to_3_5": true,
+      "beams_z": {
+        "B01": [
+          3.0,
+          3.5
+        ],
+        "B02": [
+          3.0,
+          3.5
+        ],
+        "B03": [
+          3.0,
+          3.5
+        ],
+        "B04": [
+          3.0,
+          3.5
+        ]
+      },
+      "slab_z_3_3_to_3_5": true,
+      "slab_z": [
+        3.3,
+        3.5
+      ],
+      "all_solids_axis_aligned_boxes": true,
+      "retrieved_boxes_equal_definition": true,
+      "pairwise_intersections_reference": 20,
+      "allocation_priority": "SLAB > COLUMN > BEAM (stated in the definition 'conventions.net_volume' and implemented in s1_reference_model.PRIORITY)",
+      "status": "HYPOTHETICAL_CONVENTION_NOT_ENGINEERING_APPROVED"
+    }
+  },
+  "missing_engineering_inputs": [
+    "construction method (UI06)",
+    "concrete class confirmation beyond name-only C30/37 (UI08)",
+    "reinforcement mass (UI09)",
+    "formwork system and contact area (UI10)",
+    "finish requirement (UI11)",
+    "curing criterion (UI12)",
+    "striking criterion (UI13)",
+    "crew composition and productivity (UI14)",
+    "project calendar (UI15)",
+    "work zones (UI16)",
+    "inspection holds (UI17)",
+    "inter-element dependencies and lags",
+    "acceptance of the net-volume allocation convention"
+  ],
+  "proposed_work_packages": [
+    {
+      "membership_fingerprint_application_ids": "b4161f94dd041398",
+      "membership_fingerprint_pmi_ids": "fd1b28f10ae8f2e0",
+      "pmi_element_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "proposed_work_package": "S1-WP-L00-COL-Z01",
+      "status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "membership_fingerprint_application_ids": "db12175ba8376b54",
+      "membership_fingerprint_pmi_ids": "46227498b8e75443",
+      "pmi_element_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "proposed_work_package": "S1-WP-L01-BEAM-Z01",
+      "status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "membership_fingerprint_application_ids": "2eb466f9cbcb92b4",
+      "membership_fingerprint_pmi_ids": "ac7438e86cb85ebd",
+      "pmi_element_ids": [
+        "S01"
+      ],
+      "proposed_work_package": "S1-WP-L01-SLAB-Z01",
+      "status": "PROPOSED_NOT_APPROVED"
+    }
+  ]
+}

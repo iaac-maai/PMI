@@ -14,7 +14,7 @@ A fresh pipeline run on the synthetic IFC4 frame `research/implementation/speckl
 |---|---|
 | Windows machine with this working copy | Run from **this** working copy. A fresh clone currently fails the provenance gate because of the open line-ending finding G2 (see `docs/handover/G2_speckle_frame_line_endings.md`). |
 | Python environments | `.venv\Scripts\python.exe` and `.venv-planning\Scripts\python.exe` exist |
-| Microsoft Edge | Installed at the default path (rehearsed on Edge 158.0.4370.33) |
+| Microsoft Edge | Installed at the default path (rehearsed on Edge 158.0.4370.33). **Present from an InPrivate window** (`Ctrl+Shift+N`), as recommended by the project lead after the 2026-11-29 walkthrough. In InPrivate the safety banner was confirmed visible; in a normal window it was missing from one screenshot, and the cause (a cropped capture or an extension) was not isolated. |
 | Network | **Not needed.** The viewer is served on `127.0.0.1` only. |
 | Manual walkthrough | Sections 3–4 done by hand in a normal Edge window on the demo machine, including the step 6 colour check after Clear selection. Record the date and who did it in `docs/development_handover.md`. Scripted runs use software WebGL, so GPU rendering has not been rehearsed. |
 | Earlier viewer instances | **Close every earlier viewer terminal before starting.** On Windows a second server may bind port 8771 without an error, so an old instance could answer instead of the fresh one. If in doubt, start with `--port 8772` and open exactly the address the new terminal prints. |
@@ -40,7 +40,7 @@ The rehearsal writes six screenshots and `rehearsal_log.json` to `outputs\demo_r
 ```
 
 - Each start runs the whole pipeline afresh into a temporary folder and verifies four SHA-256 digests. Allow a few seconds. The viewer refuses to start if any check fails.
-- When it prints `Controlled PMI viewer at http://127.0.0.1:8771`, open that address in Edge.
+- When it prints `Controlled PMI viewer at http://127.0.0.1:8771`, open an **Edge InPrivate window** (`Ctrl+Shift+N`) and **type that exact address into its address bar by hand**: `http://127.0.0.1:8771/`. Before going on, confirm the yellow banner "CONTROLLED HYPOTHETICAL DEMONSTRATION — NOT AUTHORIZED FOR CONSTRUCTION USE." is visible at the top. Do not open it from a chat, e-mail or document link, which may append tracking parameters (such as `?utm_source=…`). The viewer serves only the exact paths and answers 404 to anything with a query string.
 - To stop it, press `Ctrl+C` in the terminal.
 
 ## 4. Demonstration sequence
@@ -62,6 +62,7 @@ Use **Clear selection** between steps if needed.
 
 | Symptom | Action |
 |---|---|
+| Browser shows `Error response · 404 · Not Found` | The address contains extra text, most often a query string added by a link (observed in the 2026-11-29 walkthrough: `http://127.0.0.1:8771/?utm_source=chatgpt.com`). Type `http://127.0.0.1:8771/` by hand. The server is fine; do not restart it. |
 | `OSError` / address already in use on start | Port 8771 is taken. Start with `--port 8772` and open that port instead. |
 | `Fresh bundle digest mismatch`, `Unexpected viewer provenance or approval status` or `Viewer geometry and schedule links differ` | **Stop. Do not work around it.** This is the integrity gate. Switch to the backup screenshots. Afterwards, compare the registered digests as described in `docs/line_endings_and_provenance.md`. |
 | `fresh milestone application run exited with 1`, with `Expected a fresh output and the registered IFC source` | The source IFC bytes do not match the registered hash. This is what a fresh clone currently produces (finding G2). Run from the reviewed working copy, and switch to the backup screenshots. |

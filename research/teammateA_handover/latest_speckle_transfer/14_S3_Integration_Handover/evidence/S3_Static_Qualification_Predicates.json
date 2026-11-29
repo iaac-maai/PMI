@@ -1,0 +1,358 @@
+{
+  "agent1_commit": "72d1f5d6c34cba46d261a9eb924f402a46156057",
+  "method": "Static re-statement of Agent 1 predicates; Agent 1 code not executed.",
+  "versions": {
+    "V1": {
+      "file": "S1_V1_prototype_IFC4.ifc",
+      "sha256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+      "predicates": [
+        {
+          "id": "P01",
+          "source": "engineering.py:64",
+          "predicate": "schema == IFC4",
+          "result": "PASS",
+          "evidence": "IFC4"
+        },
+        {
+          "id": "P02",
+          "source": "engineering.py:64",
+          "predicate": "exactly one IfcBuildingStorey",
+          "result": "FAIL",
+          "evidence": [
+            "Level 00",
+            "Level 01"
+          ]
+        },
+        {
+          "id": "P03",
+          "source": "engineering.py:68-70",
+          "predicate": "only IfcColumn/IfcBeam/IfcSlab and unique GlobalIds",
+          "result": "PASS",
+          "evidence": {
+            "IfcBeam": 4,
+            "IfcColumn": 4,
+            "IfcSlab": 1
+          }
+        },
+        {
+          "id": "P04",
+          "source": "engineering.py:68",
+          "predicate": "manifest elements keyed by exactly these GlobalIds",
+          "result": "NOT_EVALUABLE",
+          "evidence": "NOT_EVALUABLE: no manifest for the 9-element model exists (Nandini/Agent 1)"
+        },
+        {
+          "id": "P05",
+          "source": "engineering.py:71-74",
+          "predicate": "every element contained in exactly one IfcBuildingStorey",
+          "result": "PASS",
+          "evidence": "9/9"
+        },
+        {
+          "id": "P06",
+          "source": "classification.py:11-13,72; construction/engine.py:142",
+          "predicate": "material classifies as CR05 cast_in_place_concrete",
+          "result": "FAIL",
+          "evidence": {
+            "C30/37": "CR06 concrete_method_unstated -> scope classification_only (no package)"
+          }
+        },
+        {
+          "id": "P07",
+          "source": "engineering.py:113-116",
+          "predicate": "authored NetVolume (if any) equals represented body volume",
+          "result": "PASS",
+          "evidence": "no Qto NetVolume authored (GrossVolume only; net value is in custom pset PMI_Quantities_Hypothetical, not read as a quantity)"
+        },
+        {
+          "id": "P08",
+          "source": "engineering.py:193-195",
+          "predicate": "no positive bounding-box overlap between any two elements",
+          "result": "FAIL",
+          "evidence": {
+            "overlapping_pairs": 20,
+            "pairs": [
+              {
+                "pair": "B01-B02",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B01-B04",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B01-C01",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B01-C02",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B01-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "B02-B03",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B02-C02",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B02-C03",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B02-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "B03-B04",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B03-C03",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B03-C04",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B03-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "B04-C01",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B04-C04",
+                "overlap_volume_m3": 0.03
+              },
+              {
+                "pair": "B04-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "C01-S01",
+                "overlap_volume_m3": 0.032
+              },
+              {
+                "pair": "C02-S01",
+                "overlap_volume_m3": 0.032
+              },
+              {
+                "pair": "C03-S01",
+                "overlap_volume_m3": 0.032
+              },
+              {
+                "pair": "C04-S01",
+                "overlap_volume_m3": 0.032
+              }
+            ]
+          }
+        },
+        {
+          "id": "P09",
+          "source": "engineering.py:154",
+          "predicate": "concrete_specification == HA-25/P/20/XC2",
+          "result": "NOT_EVALUABLE",
+          "evidence": "NOT_EVALUABLE from IFC: manifest value. Model designation is C30/37; any HA-25 choice is a declared hypothetical (Nandini), not derived from C30/37"
+        },
+        {
+          "id": "P10",
+          "source": "application.py:15-16,44",
+          "predicate": "source IFC SHA-256 registered in application.py",
+          "result": "FAIL",
+          "evidence": "application.py hard-codes speckle_frame.ifc d06a3a78...; S1 hashes are not registered (Agent 1 change)"
+        },
+        {
+          "id": "P11",
+          "source": "speckle_identity.py:114-136",
+          "predicate": "Speckle version exposes IFC GUID / IFC Attributes.GlobalId properties",
+          "result": "FAIL",
+          "evidence": "S1 versions are Rhino-published bundles without IFC GUID properties; identity join must use application_id -> derived GlobalId (S3 crosswalk)"
+        }
+      ]
+    },
+    "V2": {
+      "file": "S1_V2_prototype_IFC4.ifc",
+      "sha256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+      "predicates": [
+        {
+          "id": "P01",
+          "source": "engineering.py:64",
+          "predicate": "schema == IFC4",
+          "result": "PASS",
+          "evidence": "IFC4"
+        },
+        {
+          "id": "P02",
+          "source": "engineering.py:64",
+          "predicate": "exactly one IfcBuildingStorey",
+          "result": "FAIL",
+          "evidence": [
+            "Level 00",
+            "Level 01"
+          ]
+        },
+        {
+          "id": "P03",
+          "source": "engineering.py:68-70",
+          "predicate": "only IfcColumn/IfcBeam/IfcSlab and unique GlobalIds",
+          "result": "PASS",
+          "evidence": {
+            "IfcBeam": 4,
+            "IfcColumn": 4,
+            "IfcSlab": 1
+          }
+        },
+        {
+          "id": "P04",
+          "source": "engineering.py:68",
+          "predicate": "manifest elements keyed by exactly these GlobalIds",
+          "result": "NOT_EVALUABLE",
+          "evidence": "NOT_EVALUABLE: no manifest for the 9-element model exists (Nandini/Agent 1)"
+        },
+        {
+          "id": "P05",
+          "source": "engineering.py:71-74",
+          "predicate": "every element contained in exactly one IfcBuildingStorey",
+          "result": "PASS",
+          "evidence": "9/9"
+        },
+        {
+          "id": "P06",
+          "source": "classification.py:11-13,72; construction/engine.py:142",
+          "predicate": "material classifies as CR05 cast_in_place_concrete",
+          "result": "FAIL",
+          "evidence": {
+            "C30/37": "CR06 concrete_method_unstated -> scope classification_only (no package)"
+          }
+        },
+        {
+          "id": "P07",
+          "source": "engineering.py:113-116",
+          "predicate": "authored NetVolume (if any) equals represented body volume",
+          "result": "PASS",
+          "evidence": "no Qto NetVolume authored (GrossVolume only; net value is in custom pset PMI_Quantities_Hypothetical, not read as a quantity)"
+        },
+        {
+          "id": "P08",
+          "source": "engineering.py:193-195",
+          "predicate": "no positive bounding-box overlap between any two elements",
+          "result": "FAIL",
+          "evidence": {
+            "overlapping_pairs": 20,
+            "pairs": [
+              {
+                "pair": "B01-B02",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B01-B04",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B01-C01",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B01-C02",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B01-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "B02-B03",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B02-C02",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B02-C03",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B02-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "B03-B04",
+                "overlap_volume_m3": 0.01125
+              },
+              {
+                "pair": "B03-C03",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B03-C04",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B03-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "B04-C01",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B04-C04",
+                "overlap_volume_m3": 0.0375
+              },
+              {
+                "pair": "B04-S01",
+                "overlap_volume_m3": 0.36
+              },
+              {
+                "pair": "C01-S01",
+                "overlap_volume_m3": 0.0405
+              },
+              {
+                "pair": "C02-S01",
+                "overlap_volume_m3": 0.0405
+              },
+              {
+                "pair": "C03-S01",
+                "overlap_volume_m3": 0.0405
+              },
+              {
+                "pair": "C04-S01",
+                "overlap_volume_m3": 0.0405
+              }
+            ]
+          }
+        },
+        {
+          "id": "P09",
+          "source": "engineering.py:154",
+          "predicate": "concrete_specification == HA-25/P/20/XC2",
+          "result": "NOT_EVALUABLE",
+          "evidence": "NOT_EVALUABLE from IFC: manifest value. Model designation is C30/37; any HA-25 choice is a declared hypothetical (Nandini), not derived from C30/37"
+        },
+        {
+          "id": "P10",
+          "source": "application.py:15-16,44",
+          "predicate": "source IFC SHA-256 registered in application.py",
+          "result": "FAIL",
+          "evidence": "application.py hard-codes speckle_frame.ifc d06a3a78...; S1 hashes are not registered (Agent 1 change)"
+        },
+        {
+          "id": "P11",
+          "source": "speckle_identity.py:114-136",
+          "predicate": "Speckle version exposes IFC GUID / IFC Attributes.GlobalId properties",
+          "result": "FAIL",
+          "evidence": "S1 versions are Rhino-published bundles without IFC GUID properties; identity join must use application_id -> derived GlobalId (S3 crosswalk)"
+        }
+      ]
+    }
+  }
+}

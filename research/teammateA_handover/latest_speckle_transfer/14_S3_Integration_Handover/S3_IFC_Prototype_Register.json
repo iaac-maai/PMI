@@ -1,0 +1,1397 @@
+{
+  "status": "HYPOTHETICAL_PROTOTYPE — not canonical, not engineering-approved, never passed to the scheduler",
+  "accepted_files_regenerated_in_place": false,
+  "original_validation_report": "source/12_S1_Speckle_Interoperability/ifc_prototype/S1_IFC_Prototype_Audit.json",
+  "conversion_script": "source/12_S1_Speckle_Interoperability/scripts/s1_ifc_prototype.py",
+  "conversion_environment": "CPython 3.12.14, ifcopenshell 0.9.0.post1, specklepy 2026.9.3 (see source/12_S1_Speckle_Interoperability/audit/requirements-lock.txt)",
+  "consistency_with_original_audit": {
+    "V1": {
+      "sha256_equals_original_audit": true,
+      "element_count_equals_audit": true,
+      "classes_equal_audit": true,
+      "global_ids_equal_audit": true,
+      "schema_errors_equal_audit": true,
+      "all_element_global_ids_derived_from_application_id": true,
+      "every_element_contained_in_one_storey": true,
+      "pset_speckle_version_matches": true
+    },
+    "V2": {
+      "sha256_equals_original_audit": true,
+      "element_count_equals_audit": true,
+      "classes_equal_audit": true,
+      "global_ids_equal_audit": true,
+      "schema_errors_equal_audit": true,
+      "all_element_global_ids_derived_from_application_id": true,
+      "every_element_contained_in_one_storey": true,
+      "pset_speckle_version_matches": true
+    }
+  },
+  "element_global_ids_stable_v1_v2": true,
+  "storey_global_ids_stable_v1_v2": false,
+  "versions": {
+    "V1": {
+      "version_label": "V1",
+      "file": "S1_V1_prototype_IFC4.ifc",
+      "package_path": "source/12_S1_Speckle_Interoperability/ifc_prototype/S1_V1_prototype_IFC4.ifc",
+      "sha256": "769f9f07912f042a192e62c54703a0cd0119222c3207cbfef12dc795a8864a86",
+      "size_bytes": 22626,
+      "schema": "IFC4",
+      "header": {
+        "file_name": "/dev/null",
+        "time_stamp": "2026-11-26T00:00:00",
+        "description": [
+          "ViewDefinition[DesignTransferView]"
+        ]
+      },
+      "units": [
+        {
+          "unit_type": "LENGTHUNIT",
+          "prefix": null,
+          "name": "METRE"
+        },
+        {
+          "unit_type": "VOLUMEUNIT",
+          "prefix": null,
+          "name": "CUBIC_METRE"
+        }
+      ],
+      "spatial_structure": {
+        "IfcProject": [
+          {
+            "name": "PMI-Speckle-Structural-Test-01",
+            "global_id": "1x8d1hzFTICw5hmNyfOooA"
+          }
+        ],
+        "IfcSite": [
+          {
+            "name": "Site",
+            "global_id": "16sOfEWD5N89c5kWaxD$sM"
+          }
+        ],
+        "IfcBuilding": [
+          {
+            "name": "PMI S1 test frame",
+            "global_id": "0ANDMoKI9PavkpPABKngSj"
+          }
+        ],
+        "IfcBuildingStorey": [
+          {
+            "name": "Level 00",
+            "global_id": "0miDfXgZLIxvNDdFmFztXs"
+          },
+          {
+            "name": "Level 01",
+            "global_id": "0SGn$ecEPPQQ4Rxy4eewgn"
+          }
+        ]
+      },
+      "storeys": {
+        "Level 00": {
+          "global_id": "0miDfXgZLIxvNDdFmFztXs",
+          "elevation_m": 0.0
+        },
+        "Level 01": {
+          "global_id": "0SGn$ecEPPQQ4Rxy4eewgn",
+          "elevation_m": 3.5
+        }
+      },
+      "element_count": 9,
+      "entity_classes": [
+        "IfcBeam",
+        "IfcColumn",
+        "IfcSlab"
+      ],
+      "class_counts": {
+        "IfcBeam": 4,
+        "IfcColumn": 4,
+        "IfcSlab": 1
+      },
+      "all_root_global_ids_unique": true,
+      "ifcroot_count": 74,
+      "schema_validation": {
+        "tool": "ifcopenshell.validate 0.9.0.post1",
+        "errors": 0,
+        "express_rules": {
+          "run": false,
+          "reason": "ModuleNotFoundError: No module named '_pytest'"
+        }
+      },
+      "speckle_source": {
+        "server": "https://app.speckle.systems",
+        "project_id": "ee5d87be2f",
+        "model_id": "a23d927f70",
+        "version_id": "dc8f18a010"
+      },
+      "global_id_methodology": "Element GlobalIds are DERIVED: ifcopenshell.guid.compress(UUID(speckle application_id).hex), where application_id = Rhino object GUID. They are not source IFC GlobalIds (the Rhino/Speckle source has none). Non-element IfcRoot GlobalIds are uuid5(namespace 6f1d2c1e-1a7b-5c3d-9e8f-0a1b2c3d4e5f, 'S1|<version>|<class>|<entity id>'), so project/site/building/storey/relationship GlobalIds DIFFER between V1 and V2.",
+      "elements": [
+        {
+          "pmi_element_id": "B01",
+          "name": "B01",
+          "ifc_class": "IfcBeam",
+          "global_id": "0zxRDM5ED8AxdTswzzoyhG",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "0SGn$ecEPPQQ4Rxy4eewgn"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              0.0,
+              -0.15,
+              3.0
+            ],
+            [
+              6.0,
+              0.15,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8999999999999996,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B01",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.504,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.900000000000001
+            }
+          }
+        },
+        {
+          "pmi_element_id": "B02",
+          "name": "B02",
+          "ifc_class": "IfcBeam",
+          "global_id": "2USON08CPAZuDsNPCYG6me",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "0SGn$ecEPPQQ4Rxy4eewgn"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              5.85,
+              0.0,
+              3.0
+            ],
+            [
+              6.15,
+              6.0,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.90000000000002,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B02",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.504,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.900000000000005
+            }
+          }
+        },
+        {
+          "pmi_element_id": "B03",
+          "name": "B03",
+          "ifc_class": "IfcBeam",
+          "global_id": "1TfS0F2fP69P_MghhltJby",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "0SGn$ecEPPQQ4Rxy4eewgn"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              0.0,
+              5.85,
+              3.0
+            ],
+            [
+              6.0,
+              6.15,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.9000000000000223,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B03",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.504,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.9000000000000046
+            }
+          }
+        },
+        {
+          "pmi_element_id": "B04",
+          "name": "B04",
+          "ifc_class": "IfcBeam",
+          "global_id": "0yu823q8TCXRmHtxVGiqct",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "0SGn$ecEPPQQ4Rxy4eewgn"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.15,
+              0.0,
+              3.0
+            ],
+            [
+              0.15,
+              6.0,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8999999999999995,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B04",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.504,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.9000000000000012
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C01",
+          "name": "C01",
+          "ifc_class": "IfcColumn",
+          "global_id": "1q9w92yLH2X9pK57tttiAJ",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0miDfXgZLIxvNDdFmFztXs"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.2,
+              -0.2,
+              0.0
+            ],
+            [
+              0.2,
+              0.2,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.56,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C01",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "7427a242-f154-4284-9cd4-147df7dec293",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "400x400",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.528,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.5600000000000014
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C02",
+          "name": "C02",
+          "ifc_class": "IfcColumn",
+          "global_id": "3300177xbB3P5AOMkNew$$",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0miDfXgZLIxvNDdFmFztXs"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              5.8,
+              -0.2,
+              0.0
+            ],
+            [
+              6.2,
+              0.2,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.5600000000000023,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C02",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "400x400",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.528,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.5600000000000045
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C03",
+          "name": "C03",
+          "ifc_class": "IfcColumn",
+          "global_id": "3iaIMNC$99zwYSETIMq3JB",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0miDfXgZLIxvNDdFmFztXs"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              5.8,
+              5.8,
+              0.0
+            ],
+            [
+              6.2,
+              6.2,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.5600000000000279,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C03",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "ec912597-33f2-49f7-a89c-39d496d034cb",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "400x400",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.528,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.5600000000000106
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C04",
+          "name": "C04",
+          "ifc_class": "IfcColumn",
+          "global_id": "0FdNrAFPL18BaX$wvtF$nG",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0miDfXgZLIxvNDdFmFztXs"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.2,
+              5.8,
+              0.0
+            ],
+            [
+              0.2,
+              6.2,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.5600000000000023,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C04",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "400x400",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.528,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.5600000000000046
+            }
+          }
+        },
+        {
+          "pmi_element_id": "S01",
+          "name": "S01",
+          "ifc_class": "IfcSlab",
+          "global_id": "1_XSb_$xrF_ecL9LBCzt20",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "0SGn$ecEPPQQ4Rxy4eewgn"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.2,
+              -0.2,
+              3.3
+            ],
+            [
+              6.2,
+              6.2,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 8.192000000000007,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "S01",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "dc8f18a010",
+              "SpeckleApplicationId": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "200 mm",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 8.192,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_SlabBaseQuantities": {
+              "GrossVolume": 8.192000000000014
+            }
+          }
+        }
+      ]
+    },
+    "V2": {
+      "version_label": "V2",
+      "file": "S1_V2_prototype_IFC4.ifc",
+      "package_path": "source/12_S1_Speckle_Interoperability/ifc_prototype/S1_V2_prototype_IFC4.ifc",
+      "sha256": "21e38e147b3e357fb16c790de39475ee1f5701b378c0e1341fa47e1704e59f46",
+      "size_bytes": 22566,
+      "schema": "IFC4",
+      "header": {
+        "file_name": "/dev/null",
+        "time_stamp": "2026-11-26T00:00:00",
+        "description": [
+          "ViewDefinition[DesignTransferView]"
+        ]
+      },
+      "units": [
+        {
+          "unit_type": "LENGTHUNIT",
+          "prefix": null,
+          "name": "METRE"
+        },
+        {
+          "unit_type": "VOLUMEUNIT",
+          "prefix": null,
+          "name": "CUBIC_METRE"
+        }
+      ],
+      "spatial_structure": {
+        "IfcProject": [
+          {
+            "name": "PMI-Speckle-Structural-Test-01",
+            "global_id": "3gXR4bw$zSpuEkZWpfYDf1"
+          }
+        ],
+        "IfcSite": [
+          {
+            "name": "Site",
+            "global_id": "3ZrmTSZmvLLu1qA7CVijsc"
+          }
+        ],
+        "IfcBuilding": [
+          {
+            "name": "PMI S1 test frame",
+            "global_id": "1OdPDdWCXH4Ol2qzd$uf1t"
+          }
+        ],
+        "IfcBuildingStorey": [
+          {
+            "name": "Level 00",
+            "global_id": "0kqmGD34LOkAs2I_ttzvm$"
+          },
+          {
+            "name": "Level 01",
+            "global_id": "3MohjdSx9JpuC3UfxFaIWO"
+          }
+        ]
+      },
+      "storeys": {
+        "Level 00": {
+          "global_id": "0kqmGD34LOkAs2I_ttzvm$",
+          "elevation_m": 0.0
+        },
+        "Level 01": {
+          "global_id": "3MohjdSx9JpuC3UfxFaIWO",
+          "elevation_m": 3.5
+        }
+      },
+      "element_count": 9,
+      "entity_classes": [
+        "IfcBeam",
+        "IfcColumn",
+        "IfcSlab"
+      ],
+      "class_counts": {
+        "IfcBeam": 4,
+        "IfcColumn": 4,
+        "IfcSlab": 1
+      },
+      "all_root_global_ids_unique": true,
+      "ifcroot_count": 74,
+      "schema_validation": {
+        "tool": "ifcopenshell.validate 0.9.0.post1",
+        "errors": 0,
+        "express_rules": {
+          "run": false,
+          "reason": "ModuleNotFoundError: No module named '_pytest'"
+        }
+      },
+      "speckle_source": {
+        "server": "https://app.speckle.systems",
+        "project_id": "ee5d87be2f",
+        "model_id": "a23d927f70",
+        "version_id": "42e005c4d4"
+      },
+      "global_id_methodology": "Element GlobalIds are DERIVED: ifcopenshell.guid.compress(UUID(speckle application_id).hex), where application_id = Rhino object GUID. They are not source IFC GlobalIds (the Rhino/Speckle source has none). Non-element IfcRoot GlobalIds are uuid5(namespace 6f1d2c1e-1a7b-5c3d-9e8f-0a1b2c3d4e5f, 'S1|<version>|<class>|<entity id>'), so project/site/building/storey/relationship GlobalIds DIFFER between V1 and V2.",
+      "elements": [
+        {
+          "pmi_element_id": "B01",
+          "name": "B01",
+          "ifc_class": "IfcBeam",
+          "global_id": "0zxRDM5ED8AxdTswzzoyhG",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "3MohjdSx9JpuC3UfxFaIWO"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              0.0,
+              -0.15,
+              3.0
+            ],
+            [
+              6.0,
+              0.15,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8999999999999996,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B01",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "3dedb356-14e3-482b-b9dd-dbaf7dcbcad0",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.495,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.900000000000001
+            }
+          }
+        },
+        {
+          "pmi_element_id": "B02",
+          "name": "B02",
+          "ifc_class": "IfcBeam",
+          "global_id": "2USON08CPAZuDsNPCYG6me",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "3MohjdSx9JpuC3UfxFaIWO"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              5.85,
+              0.0,
+              3.0
+            ],
+            [
+              6.15,
+              6.0,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.90000000000002,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B02",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "9e7185c0-20c6-4a8f-8376-5d9322406c28",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.495,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.900000000000005
+            }
+          }
+        },
+        {
+          "pmi_element_id": "B03",
+          "name": "B03",
+          "ifc_class": "IfcBeam",
+          "global_id": "1TfS0F2fP69P_MghhltJby",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "3MohjdSx9JpuC3UfxFaIWO"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              0.0,
+              5.85,
+              3.0
+            ],
+            [
+              6.0,
+              6.15,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.9000000000000223,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B03",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "5da5c00f-0a96-4625-9f96-aabaefdd397c",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.495,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.9000000000000046
+            }
+          }
+        },
+        {
+          "pmi_element_id": "B04",
+          "name": "B04",
+          "ifc_class": "IfcBeam",
+          "global_id": "0yu823q8TCXRmHtxVGiqct",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "3MohjdSx9JpuC3UfxFaIWO"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.15,
+              0.0,
+              3.0
+            ],
+            [
+              0.15,
+              6.0,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8999999999999995,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "B04",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "3ce08083-d087-4c85-bc11-dfb7d0b349b7",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "300x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.495,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_BeamBaseQuantities": {
+              "GrossVolume": 0.9000000000000012
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C01",
+          "name": "C01",
+          "ifc_class": "IfcColumn",
+          "global_id": "1q9w92yLH2X9pK57tttiAJ",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0kqmGD34LOkAs2I_ttzvm$"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.25,
+              -0.25,
+              0.0
+            ],
+            [
+              0.25,
+              0.25,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8749999999999999,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C01",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "7427a242-f154-4284-9cd4-147df7dec293",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "500x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.8345,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.8750000000000006
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C02",
+          "name": "C02",
+          "ifc_class": "IfcColumn",
+          "global_id": "3300177xbB3P5AOMkNew$$",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0kqmGD34LOkAs2I_ttzvm$"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              5.75,
+              -0.25,
+              0.0
+            ],
+            [
+              6.25,
+              0.25,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8749999999999998,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C02",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "c3000047-1fb9-4b0d-914a-616b97a3afff",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "500x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.8345,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.8750000000000026
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C03",
+          "name": "C03",
+          "ifc_class": "IfcColumn",
+          "global_id": "3iaIMNC$99zwYSETIMq3JB",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0kqmGD34LOkAs2I_ttzvm$"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              5.75,
+              5.75,
+              0.0
+            ],
+            [
+              6.25,
+              6.25,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8749999999999997,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C03",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "ec912597-33f2-49f7-a89c-39d496d034cb",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "500x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.8345,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.8750000000000049
+            }
+          }
+        },
+        {
+          "pmi_element_id": "C04",
+          "name": "C04",
+          "ifc_class": "IfcColumn",
+          "global_id": "0FdNrAFPL18BaX$wvtF$nG",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 00",
+            "global_id": "0kqmGD34LOkAs2I_ttzvm$"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.25,
+              5.75,
+              0.0
+            ],
+            [
+              0.25,
+              6.25,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 0.8749999999999998,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "C04",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "0f9d7d4a-3d95-4120-b921-ffae773ffc50",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "500x500",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 0.8345,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_ColumnBaseQuantities": {
+              "GrossVolume": 0.8750000000000026
+            }
+          }
+        },
+        {
+          "pmi_element_id": "S01",
+          "name": "S01",
+          "ifc_class": "IfcSlab",
+          "global_id": "1_XSb_$xrF_ecL9LBCzt20",
+          "predefined_type": null,
+          "global_id_equals_compress_of_application_id": true,
+          "spatial_container": {
+            "class": "IfcBuildingStorey",
+            "name": "Level 01",
+            "global_id": "3MohjdSx9JpuC3UfxFaIWO"
+          },
+          "containment_relations": 1,
+          "materials": [
+            {
+              "entity": "IfcMaterial",
+              "name": "C30/37",
+              "category": "concrete"
+            }
+          ],
+          "representation": [
+            {
+              "identifier": "Body",
+              "type": "SweptSolid",
+              "items": [
+                "IfcExtrudedAreaSolid"
+              ]
+            }
+          ],
+          "world_bbox_m": [
+            [
+              -0.2,
+              -0.2,
+              3.3
+            ],
+            [
+              6.2,
+              6.2,
+              3.5
+            ]
+          ],
+          "ifcopenshell_geometry_volume_m3": 8.192000000000007,
+          "property_sets": {
+            "PMI_Speckle_Source": {
+              "PMI_ID": "S01",
+              "SpeckleProjectId": "ee5d87be2f",
+              "SpeckleModelId": "a23d927f70",
+              "SpeckleVersionId": "42e005c4d4",
+              "SpeckleApplicationId": "7e85c97e-ffbd-4ffa-8995-2552ccf77080",
+              "GlobalIdProvenance": "DERIVED_FROM_SPECKLE_APPLICATION_ID (ifcopenshell.guid.compress of Rhino GUID); not a source IFC GlobalId",
+              "StructuralClassProvenance": "CUSTOM_METADATA PMI_CLASS",
+              "Section": "200 mm",
+              "Status": "HYPOTHETICAL_PROTOTYPE"
+            },
+            "PMI_Quantities_Hypothetical": {
+              "NetVolumeHypothetical": 8.192,
+              "NetAllocationRule": "SLAB > COLUMN > BEAM (HYPOTHETICAL, not approved)"
+            }
+          },
+          "quantity_sets": {
+            "Qto_SlabBaseQuantities": {
+              "GrossVolume": 8.192000000000014
+            }
+          }
+        }
+      ]
+    }
+  }
+}

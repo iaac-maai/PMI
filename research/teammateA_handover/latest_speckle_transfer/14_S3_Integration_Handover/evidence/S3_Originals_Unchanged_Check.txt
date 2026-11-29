@@ -1,0 +1,6 @@
+S3 originals-unchanged check (2026-11-29)
+Scope: PMI_Architectural_Validation/{01..13 folders, scripts/, README.md}, excluding __pycache__
+Files hashed before S3 work: 405
+Files hashed after S3 work:  405
+Before/after SHA-256 lists: IDENTICAL
+SHA-256 of the 'after' list: 38852838e0557ad8f59393f85148cd825fd56a8199657fe11fecaa52fe695c32

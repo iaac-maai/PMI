@@ -1,0 +1,130 @@
+{
+  "repository": "https://github.com/iaac-maai/PMI.git (origin/main, as already fetched in the local clone; not re-fetched)",
+  "commit": "72d1f5d6c34cba46d261a9eb924f402a46156057",
+  "commit_subject": "speckle intergration test",
+  "commit_author": "Chloe Hraibeh",
+  "commit_date": "2026-11-29T12:13:03+01:00",
+  "access_method": "git archive into a session scratch directory; static reading only. No checkout, no branch change, no write to the clone, the scheduler was NOT executed and NOT modified.",
+  "note": "Agent 1 milestone code (research/implementation/speckle_milestone) is the separate three-element controlled-model pipeline.",
+  "files_inspected": [
+    {
+      "path": "research/implementation/speckle_milestone/README.md",
+      "git_blob": "8dc4104418abaf0107645030be35b60e180c47db",
+      "sha256_blob_bytes": "e15753daac65b77a2cd5e92ff70060142b0c78f042037511de1ed6f7a89d9d9c",
+      "bytes": 4788
+    },
+    {
+      "path": "research/implementation/speckle_milestone/application.py",
+      "git_blob": "69bd58d417c18ea78bb63f88eccfe6f4bf7333c8",
+      "sha256_blob_bytes": "f88655b2878180ed810eb24d6203b2d3edb064dd52f3a3cf22cfef391de74fb0",
+      "bytes": 5688
+    },
+    {
+      "path": "research/implementation/speckle_milestone/engineering.py",
+      "git_blob": "3e20d5c7ff2954ab92dd80f834e338a124fdb94a",
+      "sha256_blob_bytes": "95292c78dca662e47b58aa6e231085b9af1276ee5f7453b7961ca804f63289ff",
+      "bytes": 12057
+    },
+    {
+      "path": "research/implementation/speckle_milestone/worker.py",
+      "git_blob": "2437adfe7c20e7ba909b345a1a9eb474fb0531d3",
+      "sha256_blob_bytes": "e245e67da83c1c5c8f855b1e919f5cfbe8de3797a2ca2e67ce9b2b784b519794",
+      "bytes": 4697
+    },
+    {
+      "path": "research/implementation/speckle_milestone/ifc4d.py",
+      "git_blob": "123471af9ce1ef1deb89f55293e4480633550f32",
+      "sha256_blob_bytes": "f46a038d69af06b4a69a5ff3d0725c1dea828914c1d5ea5f03c736b8d6f59d01",
+      "bytes": 7980
+    },
+    {
+      "path": "research/implementation/speckle_milestone/speckle_identity.py",
+      "git_blob": "e6e7aa505e23c9cdf12714a009cbf87e3492a42f",
+      "sha256_blob_bytes": "fb03ef254100d5238a294f17da71cc0b5a721a5b9af122c136d310f4dd9fcc63",
+      "bytes": 3860
+    },
+    {
+      "path": "research/implementation/speckle_milestone/fallback.py",
+      "git_blob": "d9a77bfb63778792a09d6065192b5328cb426d12",
+      "sha256_blob_bytes": "73f8e0ab6786fe6f1ca04bc0e3968706e83b3ea9c1d3205a8f80418c24f5c547",
+      "bytes": 5080
+    },
+    {
+      "path": "research/implementation/speckle_milestone/manifest.json",
+      "git_blob": "208f9201dc26184b94006bc6df14583b752fcde9",
+      "sha256_blob_bytes": "56548a7559656c8885dbbee4bbeea18ea73a768504cbd4443fb487a3b0468379",
+      "bytes": 4696
+    },
+    {
+      "path": "research/implementation/speckle_milestone/speckle_frame.ifc",
+      "git_blob": "c185ff3f6e36d5ba6cf537e328f9911e6e5a91b8",
+      "sha256_blob_bytes": "b3e6128578051c4c733471d779bd0a3104d49755d92b6c113f50e84e78ebc448",
+      "bytes": 3965
+    },
+    {
+      "path": "research/implementation/speckle_milestone/test_milestone.py",
+      "git_blob": "c497cb50f9b9735e27f29a0b3b36d6fa8d34dd73",
+      "sha256_blob_bytes": "07b4565e9fad92c3e27882a751ca02063645cc979b94d5a5e7e6b4aba17c298a",
+      "bytes": 4988
+    },
+    {
+      "path": "research/implementation/speckle_milestone/requirements-speckle-lock.txt",
+      "git_blob": "7067d40c24b28eea4b0988149106f44909d7d4af",
+      "sha256_blob_bytes": "8042d8e1f1503ae18c0d8335552e8fd8a7e2996a645ed802307ee2b57fd193c1",
+      "bytes": 537
+    },
+    {
+      "path": "research/implementation/speckle_milestone/.gitattributes",
+      "git_blob": "1ca9b04aa48750c57ff62e0f3e606618d64d625a",
+      "sha256_blob_bytes": "6ebec71d1632d173cf825d9cff31295433b3b001c8f1a371055ea93f53df1323",
+      "bytes": 53
+    },
+    {
+      "path": "pmi_core/construction/classification.py",
+      "git_blob": "71aa82cb6961db38663ec08dcd64562d85608cde",
+      "sha256_blob_bytes": "76f41b74827d2d033409014c99f864ea8784850899055f2a2e6ef84b834dafa4",
+      "bytes": 3804
+    },
+    {
+      "path": "pmi_core/construction/engine.py",
+      "git_blob": "aece48d9a3282262e8cc4d27869d27429a47c780",
+      "sha256_blob_bytes": "3ddb2dd8f02afa281757c8c018e9d6527abb9d8a8599067cad53195f57e98b4a",
+      "bytes": 12479
+    },
+    {
+      "path": "pmi_core/bim/quantities.py",
+      "git_blob": "62a9ad37c9d9736b0ee20256913ec18fe7c8a980",
+      "sha256_blob_bytes": "544d78b70de8ca87a69c04ee12996f206e851fbe4b70683879edae4ce0a9fed7",
+      "bytes": 13027
+    },
+    {
+      "path": "pmi_core/adapters/ifc.py",
+      "git_blob": "022b2b4ba8ead8b6ea841018a0f4eb0d45f99fd4",
+      "sha256_blob_bytes": "933308bbbf6403070fdc227678df9493b13a7f0fc9fd1a97cea916f6593f016b",
+      "bytes": 6929
+    },
+    {
+      "path": "pmi_core/optimization/preparation.py",
+      "git_blob": "cc07704dd4272be630798e914c413c155fa4afe7",
+      "sha256_blob_bytes": "c7297b76d8cecb72e786858320228923b1a2fcd5835e91d9325e3b7f887cfe1f",
+      "bytes": 18182
+    },
+    {
+      "path": "research/validation/speckle_milestone_independent/progress_findings_01.md",
+      "git_blob": "fdc1b388cd57ce659d11529f3dc473f747a500c4",
+      "sha256_blob_bytes": "431928a8b35a68a1b24de2807b8ca7a7536e1a6cb4f1a2244c11be667bd85f56",
+      "bytes": 14272
+    },
+    {
+      "path": "research/validation/teammate_b_handover_intake/r0_final_review/r0_final_review.md",
+      "git_blob": "44a3a38a1512f8a8756ff4f0a549d2ec10aee6c4",
+      "sha256_blob_bytes": "8411e74916859d9c6e4ca6f0cb4e9656dd710d303aa2d7c10e2668f517d76952",
+      "bytes": 9888
+    }
+  ],
+  "observed_open_findings_in_this_commit": {
+    "G2_speckle_frame_ifc": "Committed blob is the LF variant sha256 b3e61285... (3,965 bytes); application.py registers d06a3a78... (CRLF, 4,047 bytes). With .gitattributes *.ifc -text, a fresh checkout yields b3e61285... and application.py would refuse the source. Same as Agent 2 finding G2; still open at 72d1f5d.",
+    "G1_gitignore": "Last line of .gitignore at 72d1f5d is \"~$*/.venv-speckle/\" (single malformed line). Same as Agent 2 finding G1; still open at 72d1f5d.",
+    "manifest_json": "Committed manifest.json blob sha256 56548a75... equals MANIFEST_SHA registered in application.py."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "contract_id": "pmi-architectural-scheduler-input/0.1",
+  "status": "PROPOSED_NOT_AGREED",
+  "agreed_by_agent1": false,
+  "agreed_by_nandini": false,
+  "agreed_by_chloe": false,
+  "date": "2026-11-29",
+  "scope": "Nine-element S1 model (C01-C04, B01-B04, S01), Speckle project ee5d87be2f, model a23d927f70, V1 dc8f18a010, V2 42e005c4d4",
+  "target_engine": {
+    "repository": "https://github.com/iaac-maai/PMI.git",
+    "commit_inspected": "72d1f5d6c34cba46d261a9eb924f402a46156057",
+    "entry_point": "research/implementation/speckle_milestone/application.py",
+    "consumed_documents": [
+      "source IFC4 file (application.py SOURCE)",
+      "manifest.json: project_id, engineering{...}, scheduling{...} (application.py CONFIG)",
+      "88 PENDING approval rows from two hash-registered CSVs (application.py APPROVALS)"
+    ],
+    "inspection_method": "static reading only; not executed, not modified"
+  },
+  "principle": "Architectural facts come from the model (Ahmed). Engineering inputs are declared by Nandini and remain HYPOTHETICAL. Scheduling parameters and authorization belong to Chloe and Agent 1. The three layers are never merged into one source.",
+  "pipeline_stage_requirements": {
+    "ifc_importer": {
+      "code": "pmi_core.cli build-construction --geometry --input <ifc> (called at engineering.py:76)",
+      "requires": ["IFC4 schema", "valid IfcProject units", "IfcElement GlobalIds", "storey containment", "material association", "geometry representation"]
+    },
+    "element_package_builder": {
+      "code": "pmi_core/construction/engine.py:142-154, classification.py:22-74",
+      "requires": ["IfcColumn/IfcBeam/IfcSlab", "material name classifying as CR05 cast_in_place_concrete (scope 'candidate')", "exactly one element per package (engineering.py:103)", "construction dependency option cage_first (COL) / formwork_first (BEAM, SLAB) (engineering.py:128-133)"]
+    },
+    "quantity_extraction": {
+      "code": "pmi_core/bim/quantities.py; engineering.py:110-118",
+      "requires": ["accepted represented_body_volume from geometry (m3)", "any authored Qto NetVolume equal to represented body volume within 1e-8"]
+    },
+    "estimation": {
+      "code": "engineering.py:138-163 using pmi_core.estimation.engine.estimate_operation",
+      "requires": ["concrete_specification == HA-25/P/20/XC2 (engineering.py:154)", "per-element formwork_m2 and reinforcement_kg", "BCCA catalogue code per work item", "crews, crew_by_operation, equipment", "reference_sha256 of stage5_3_reference_selection.csv"]
+    },
+    "cpm_engine": {
+      "code": "worker.py:242 pmi_core.scheduling.cpm.calculate",
+      "requires": ["activities with positive durations", "FS elapsed dependencies only", "calendar", "start, horizon, tick", "resource capacities"]
+    },
+    "cp_sat_optimizer": {
+      "code": "worker.py:246-257 pmi_core.optimization.solve",
+      "requires": ["same as CPM", "88 PENDING approvals (worker.py:204-206)", "status OPTIMAL and validated"]
+    },
+    "ifc4d_exporter": {
+      "code": "ifc4d.py:22-40",
+      "requires": ["schedule bound to the same source IFC SHA-256", "set of scheduled ifc_global_id == set of IfcElement GlobalIds in the source"]
+    },
+    "speckle_identity": {
+      "code": "speckle_identity.py:114-154",
+      "requires": ["IFC-upload bundle version whose objects carry 'IFC GUID' or 'IFC Attributes.GlobalId' properties", "PMI_SPECKLE_TOKEN in the environment"]
+    }
+  },
+  "layers": {
+    "A_architectural": {
+      "owner": "Ahmed",
+      "document_level": [
+        {"field": "source_ifc_file", "type": "string", "unit": null, "required": true, "source": "S1 IFC4 prototype file name", "provenance": "DERIVED (PMI-built IFC4 from retrieved Speckle data)", "status": "AVAILABLE"},
+        {"field": "source_ifc_sha256", "type": "string[64 hex]", "unit": null, "required": true, "source": "S3_IFC_Prototype_Register.json", "provenance": "COMPUTED", "consumer": "application.py:15,44; engineering.py:61; ifc4d.py:24", "status": "AVAILABLE (V1 769f9f07..., V2 21e38e14...); NOT REGISTERED in Agent 1 code"},
+        {"field": "speckle_server / project_id / model_id / version_id", "type": "string", "unit": null, "required": true, "source": "S1_Live_Speckle_Model_Manifest.json", "provenance": "SOURCE", "consumer": "speckle_identity.py (pinned version)", "status": "AVAILABLE"},
+        {"field": "units", "type": "enum", "unit": "metre, cubic metre", "required": true, "source": "IFC IfcUnitAssignment", "provenance": "DERIVED (prototype writes SI metre)", "consumer": "pmi_core/bim/quantities.py (SI prefix scaling)", "status": "AVAILABLE; Agent 1 frame uses millimetre; scaling expected but UNVERIFIED by a qualification run"},
+        {"field": "storey_count", "type": "integer", "unit": null, "required": true, "source": "IFC", "consumer": "engineering.py:64 requires exactly 1", "status": "GAP: prototypes have 2 (Level 00, Level 01)"}
+      ],
+      "per_element": [
+        {"field": "pmi_element_id", "type": "string", "unit": null, "required": true, "source": "Rhino user text PMI_ID; IFC Tag/Name; Pset PMI_Speckle_Source.PMI_ID", "provenance": "CUSTOM_METADATA", "identity": "stable V1->V2", "status": "AVAILABLE"},
+        {"field": "ifc_global_id", "type": "string[22] IFC base64", "unit": null, "required": true, "source": "S1 IFC4 prototype", "provenance": "DERIVED = ifcopenshell.guid.compress(UUID(speckle_application_id).hex)", "identity": "stable V1->V2; key of manifest.engineering.elements", "consumer": "engineering.py:68,106; ifc4d.py:39", "status": "AVAILABLE"},
+        {"field": "speckle_application_id", "type": "string UUID", "unit": null, "required": true, "source": "Speckle bundle object", "provenance": "SOURCE (= Rhino object GUID)", "identity": "stable V1->V2", "status": "AVAILABLE"},
+        {"field": "rhino_object_guid", "type": "string UUID", "unit": null, "required": false, "source": "Rhino document", "provenance": "SOURCE", "identity": "stable V1->V2", "status": "AVAILABLE"},
+        {"field": "speckle_version_specific_reference", "type": "string '<version>:<application_id>'", "unit": null, "required": false, "provenance": "DERIVED", "identity": "version-scoped by design", "status": "AVAILABLE"},
+        {"field": "embedded_3dm_object_id", "type": "string UUID", "required": false, "provenance": "REGENERATED by connector on every publish", "identity": "NEVER use as identity", "status": "AVAILABLE (informational)"},
+        {"field": "viewer_object_id", "type": "string", "required": false, "consumer": "speckle_identity.py:133 (currently None)", "status": "UNVERIFIED"},
+        {"field": "ifc_entity_class", "type": "enum IfcColumn|IfcBeam|IfcSlab", "unit": null, "required": true, "source": "IFC", "provenance": "DERIVED from CUSTOM_METADATA PMI_CLASS", "consumer": "engineering.py:69; classification.py:18", "status": "AVAILABLE"},
+        {"field": "storey_name / storey_global_id", "type": "string", "unit": null, "required": true, "source": "IFC IfcRelContainedInSpatialStructure", "provenance": "DERIVED from CUSTOM_METADATA PMI_STOREY", "identity": "storey GlobalIds are NOT stable V1->V2 (uuid5 seeded by version label)", "consumer": "engineering.py:71-74", "status": "AVAILABLE"},
+        {"field": "material_name", "type": "string", "unit": null, "required": true, "source": "IFC IfcMaterial.Name", "provenance": "CUSTOM_METADATA PMI_MATERIAL", "consumer": "classification.py:34-37 (must match CR05)", "status": "GAP: 'C30/37' classifies as CR06 concrete_method_unstated -> no package"},
+        {"field": "geometry_bbox_m", "type": "float[2][3]", "unit": "m", "required": true, "provenance": "DERIVED (retrieved solids; IfcOpenShell world coords)", "consumer": "engineering.py:107-109,193-195 (no positive overlap allowed)", "status": "GAP: 20 overlapping pairs per version (gross overlapping solids)"},
+        {"field": "represented_body_volume_m3", "type": "float", "unit": "m3", "required": true, "provenance": "DERIVED by the scheduler importer from IFC geometry (--geometry)", "consumer": "engineering.py:110-118 (placed concrete)", "status": "Equals gross volume for the prototypes (overlap counted in every element)"},
+        {"field": "gross_volume_m3", "type": "float", "unit": "m3", "required": false, "source": "Qto_*BaseQuantities.GrossVolume", "provenance": "CONNECTOR_COMPUTED (Speckle Rhino connector), transcribed by PMI script", "consumer": "not consumed for placement", "status": "AVAILABLE"},
+        {"field": "net_volume_m3_hypothetical", "type": "float", "unit": "m3", "required": false, "source": "Pset PMI_Quantities_Hypothetical.NetVolumeHypothetical", "provenance": "DERIVED by PMI, HYPOTHETICAL SLAB > COLUMN > BEAM", "consumer": "none (custom pset name is not read as a quantity basis)", "status": "AVAILABLE, NOT CONSUMED"},
+        {"field": "section", "type": "string", "unit": "mm", "required": false, "provenance": "CUSTOM_METADATA PMI_SECTION", "consumer": "none", "status": "AVAILABLE"},
+        {"field": "revision_status", "type": "enum DIRECT|INDIRECT|UNCHANGED", "required": false, "provenance": "DERIVED by PMI", "consumer": "none (scheduler has no revision model)", "status": "AVAILABLE"}
+      ]
+    },
+    "B_engineering": {
+      "owner": "Nandini",
+      "state_required_by_engine": "input_state = 'hypothetical_fixture' (engineering.py:20,61)",
+      "approval_status": "HYPOTHETICAL_NOT_APPROVED (all values)",
+      "manifest_path": "manifest.json#/engineering",
+      "document_level": [
+        {"field": "concrete_specification", "type": "string", "required": true, "consumer": "engineering.py:154 accepts only 'HA-25/P/20/XC2'", "status": "MISSING; contradicts model designation C30/37 unless declared as an explicit hypothetical (UI08)"},
+        {"field": "catalogue", "type": "map work_item -> BCCA code", "required": true, "keys": ["COL-REBAR", "BEAM-REBAR", "SLAB-REBAR", "COL-FORM", "BEAM-FORM", "SLAB-FORM", "COL-CONC", "BEAM-CONC", "SLAB-CONC", "FRM-STRIP"], "consumer": "engineering.py:142-146", "status": "MISSING"},
+        {"field": "crews", "type": "map crew_id -> {trade name: count}", "required": true, "consumer": "engineering.py:157", "status": "MISSING (UI14)"},
+        {"field": "crew_by_operation", "type": "map FORM|REBAR|CONC|STRIP -> crew_id", "required": true, "consumer": "engineering.py:157", "status": "MISSING (UI14)"},
+        {"field": "equipment", "type": "map class -> count", "required": true, "consumer": "engineering.py:156-158", "status": "MISSING"},
+        {"field": "support_links", "type": "list {predecessor_gid, predecessor: RELEASE, successor_gid, successor: FORM}", "required": true, "consumer": "engineering.py:196-198 (rule DR09, AP-DR09 PENDING)", "status": "MISSING (construction sequence)"},
+        {"field": "source_sha256", "type": "string[64 hex]", "required": true, "consumer": "engineering.py:61 must equal the source IFC hash", "status": "Fill with the agreed IFC hash"},
+        {"field": "reference_sha256", "type": "string[64 hex]", "required": true, "consumer": "engineering.py:86-88", "status": "Agent 1 value 5dcab26e... (estimation reference file; not Nandini's)"}
+      ],
+      "per_element_keyed_by_ifc_global_id": [
+        {"field": "formwork_m2", "type": "number > 0", "unit": "m2", "required": true, "consumer": "FORM and STRIP quantity", "status": "MISSING (UI10)"},
+        {"field": "reinforcement_kg", "type": "number > 0", "unit": "kg", "required": true, "consumer": "REBAR quantity", "status": "MISSING (UI09)"},
+        {"field": "sequence", "type": "enum cage_first|formwork_first", "required": true, "consumer": "engineering.py:128-133 (engine accepts only cage_first for COL, formwork_first for BEAM/SLAB)", "status": "MISSING"},
+        {"field": "formwork_rule", "type": "string (non-empty)", "required": true, "status": "MISSING"},
+        {"field": "reinforcement_boq", "type": "string (non-empty)", "required": true, "status": "MISSING"},
+        {"field": "inspection_elapsed_hours", "type": "number > 0", "unit": "h", "required": true, "consumer": "used as inspector working time (Agent 2 finding M6)", "status": "MISSING (UI17); basis must be stated"},
+        {"field": "curing_elapsed_hours", "type": "number > 0", "unit": "h", "required": true, "status": "MISSING (UI12)"},
+        {"field": "striking_elapsed_hours_from_pour", "type": "number > 0", "unit": "h", "required": true, "status": "MISSING (UI13; strength release)"},
+        {"field": "inspection_condition / curing_condition / striking_condition", "type": "string (non-empty)", "required": true, "status": "MISSING"},
+        {"field": "manual_handling_and_staged_supply", "type": "boolean", "required": true, "consumer": "_external_resources (pmi_core estimation)", "status": "MISSING"}
+      ],
+      "cost": "No direct cost input: reference_cost_eur is derived from the BCCA catalogue by estimate_operation. Nandini confirms catalogue codes only; costs remain reference values, not approved."
+    },
+    "C_scheduling": {
+      "owner": "Chloe (decision) / Agent 1 (implementation); crew capacities proposed by Nandini",
+      "manifest_path": "manifest.json#/scheduling and #/project_id",
+      "fields": [
+        {"field": "project_id", "type": "string", "required": true, "status": "MISSING for the 9-element run"},
+        {"field": "calendar.timezone / working_windows / date_exceptions / evidence_ref", "type": "object", "required": true, "status": "MISSING (UI15)"},
+        {"field": "start / horizon", "type": "ISO local datetime", "required": true, "status": "MISSING"},
+        {"field": "tick", "type": "integer", "unit": "min", "required": true, "status": "MISSING"},
+        {"field": "resource_capacity", "type": "map resource_id -> integer", "required": true, "status": "MISSING"},
+        {"field": "evidence_ref", "type": "string", "required": true, "status": "MISSING"}
+      ]
+    },
+    "D_authorization": {
+      "owner": "Chloe",
+      "requirements": [
+        "S1/S3 data is NOT_AUTHORIZED_FOR_SCHEDULING_EXECUTION until Chloe authorizes a run (A6.1 OD-C08).",
+        "Agent 1 must register the agreed source IFC SHA-256 and manifest SHA-256 (application.py:15-16); S3 does not modify Agent 1 code.",
+        "All 88 approvals remain PENDING; the engine rejects any APPROVED row (worker.py:204-206).",
+        "eligible_for_real_scheduling is always false; results are controlled hypothetical demonstrations only.",
+        "No new Speckle version may be added to model a23d927f70; an IFC upload for identity testing requires a separate model and Chloe's approval."
+      ]
+    }
+  },
+  "identity_mapping": {
+    "join_key_scheduler_side": "ifc_global_id",
+    "join_key_speckle_side": "speckle_application_id",
+    "deterministic_rule": "ifc_global_id = ifcopenshell.guid.compress(uuid.UUID(speckle_application_id).hex)",
+    "table": "S3_Identity_Crosswalk.csv",
+    "viewer": "UNVERIFIED until the S3 viewer protocol is completed"
+  },
+  "quantity_conventions": {
+    "gross": "volume of each authored solid alone; overlaps counted in every element (V1 14.032, V2 15.292 m3)",
+    "net": "HYPOTHETICAL union allocation SLAB > COLUMN > BEAM (V1 12.320, V2 13.510 m3); not consumed by the engine",
+    "engine_basis": "represented body volume of each IFC solid; the engine requires disjoint solids",
+    "overlap": "union overlap = gross - net = 1.712 m3 (V1), 1.782 m3 (V2)"
+  }
+}

@@ -34,4 +34,12 @@ models/**/*.joblib
 # PMI planning environment
 .venv-planning/
 # Microsoft Office temporary lock files
-~$*/.venv-speckle/
+~$*
+# PMI Speckle SDK environment
+.venv-speckle/
+
+# Claude Code local development files (never commit)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json

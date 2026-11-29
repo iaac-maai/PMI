@@ -41,7 +41,7 @@ Where a V result reproduces a C claim, both labels are given.
 3. **A PMI-owned numpy + shapely narrow phase is feasible.** A scratch prototype (plane-arrangement convex-cell decomposition, plus generalised winding number, plus coplanar contact area) did the following:
    - reproduced all 20 S1 overlaps per version to within 1.1e-14 m³ of OpenCASCADE;
    - classified the 16 S4 face contacts per version as CONTACT, with contact areas equal to Ahmed's contact register (8.08 m² for V1, 8.85 m² for V2);
-   - detected true overlaps of 2e-6 m and deeper, at ε_L = 1e-6 m. Behaviour at a depth of exactly ε_L is **not yet consistent** between fixtures (§5.4, §6 N7, §8 R6);
+   - detected true overlaps of 2e-6 m and deeper, at ε_L = 1e-6 m. Behaviour at a depth of exactly ε_L is **not yet consistent** between fixtures (§5.4, §6 N7b, §8 R6);
    - rejected open, flipped, inward, two-shell, sliver and self-intersecting meshes;
    - accepted a valid non-convex dent.
 
@@ -76,7 +76,11 @@ Where a V result reproduces a C claim, both labels are given.
 - `environment.log` (Python and package versions);
 - `scripts_sha256.txt` (the SHA-256 of each scratch script as it was run).
 
-All scripts were re-run on 2026-11-29 with exit code 0, and the logs reproduce every number cited in §2, §3 and §6. These are scratch outputs in a git-ignored folder. They are not committed evidence; to make them durable, the lead must copy or register them.
+All scripts were re-run on 2026-11-29 with exit code 0. The logs reproduce the script-derived numbers cited in §2, §3 and §6. Excluded are the package inventory and the library-availability flags (§3, not persisted) and the inferred items labelled I.
+
+A further probe, `t09_probe_extra.py`, was added after verifier findings NF4 and NF5. Its output, `t09_probe_extra.log`, persists:
+- the `clash_intersection_many`, `clash_collision_many` and `clash_clearance_many` refusals;
+- the float64 offset values quoted in §4 and §5.4. These are scratch outputs in a git-ignored folder. They are not committed evidence; to make them durable, the lead must copy or register them.
 
 **The prototype is not production code.** `t09_narrow.py` / `t09_controls.py` exist only to show the design is feasible. Its classifier emits only `DISJOINT`, `CONTACT`, `OVERLAP_SMALL` and `OVERLAP_LARGE`. The `CONTACT_FACE` / `CONTACT_EDGE_OR_POINT` split of §5.3 is **not implemented**; contact area is reported alongside the label, but it does not change the label.
 
@@ -188,7 +192,7 @@ The per-pair S1 overlap volumes match Ahmed's `S4_Pairwise_Intersection_Report.c
 ## 3. Kernel assessment (what `.venv` can do without installing anything)
 
 Every V in this table is backed by a persisted log in `outputs/t09/logs/`:
-- the clash API: `t09_tree_clash.log`;
+- the clash API: `t09_tree_clash.log` (collision and clearance) and `t09_probe_extra.log` (intersection at tolerance 0.002 and 0.0, plus collision and clearance again);
 - the booleans and shifted-slab controls: `t09_boolean.log`;
 - the effect of context Precision: `t09_precision.log`;
 - the OpenCASCADE and CGAL depth scan: `t09_occ_scan.log`;
@@ -208,7 +212,7 @@ The package inventory and the library availability flags (`has_geometry_library`
 | `cgal-simple` | Fails every boolean (36 / 36 RuntimeError) | V |
 | `manifold` | 16–20 of 36 booleans fail; where it succeeds, it is biased (about 8e-4 m³ on touching S4 pairs) | V |
 | Solid volume of C01 (V2) via each library | 0.834500000000 m³ in all four | V |
-| numpy (+ shapely, scipy) | Sufficient for a qualified narrow phase on closed planar triangle meshes: prototype results in §2.6 and §6. Exact intersection volume for *general* (non-planar or curved) B-reps is out of scope. Performance: ≤2 s for 36 pairs with ≤220 triangles; the self-intersection check is O(F²) and needs a BVH or sweep for large meshes | V (prototype), I (scaling) |
+| numpy (+ shapely, scipy) | Sufficient for a qualified narrow phase on closed planar triangle meshes: prototype results in §2.6 and §6. Exact intersection volume for *general* (non-planar or curved) B-reps is out of scope. Performance: about 2 s for 36 pairs with ≤220 triangles (2.1 s for S4 V2, 0.3–0.5 s for the others, in `t09_controls_eps1e-6.log`); the self-intersection check is O(F²) and needs a BVH or sweep for large meshes | V (prototype), I (scaling) |
 | EXPRESS rule validation | Not run (pytest not installed in any environment). Ahmed's EXPRESS 0 / 0 stays C | V (not run) |
 
 **Conclusion (I, from the measurements above):**
@@ -253,10 +257,10 @@ The volume is then the divergence-theorem volume, valid for non-convex closed po
   - the contact-plane test counts an offset `≤ ε_L` as coplanar;
   - the overlap gate is `volume > τ_V`.
 - In addition, a nominal offset of ε_L is not exactly ε_L in float64 (V):
-  - (3.3 − 1e-6) − 3.3 evaluates to 1.0000000001e-6 m;
-  - (1 − 1e-6) − 1 evaluates to 1.00000000003e-6 m.
+  - \|(3.3 − 1e-6) − 3.3\| evaluates to 1.000000000139778e-6 m;
+  - \|(1 − 1e-6) − 1\| evaluates to 1.0000000000287557e-6 m.
 
-  Both are greater than ε_L, so a d = ε_L fixture lands on the "beyond tolerance" side of some tests by rounding alone. At a depth of exactly ε_L the outcome therefore depends on float rounding and on the fixture (§6 N7b, §8 R6). The exact path inside the cell decomposition for the S4 shift (volume 0 although the extent exceeds ε_L) was not traced.
+  These values are persisted in `outputs/t09/logs/t09_probe_extra.log`. Both are greater than ε_L, so a d = ε_L fixture lands on the "beyond tolerance" side of some tests by rounding alone. At a depth of exactly ε_L the outcome therefore depends on float rounding and on the fixture (§6 N7b, §8 R6). The exact path inside the cell decomposition for the S4 shift (volume 0 although the extent exceeds ε_L) was not traced.
 
 This is the general (arbitrary-orientation) form of exact cell partition. Ahmed's builder uses grid cells for axis-aligned boxes (C), so the method family is related. The *implementation* is independent, and it is cross-checked by OpenCASCADE booleans (§2.6) and by a rotated, non-axis-aligned control (§6).
 
@@ -329,7 +333,7 @@ This is the general (arbitrary-orientation) form of exact cell partition. Ahmed'
 | Smallest modelled feature in S4 | 0.05 m (the projection); the thinnest element is 0.2 m | V |
 
 **Proposal:** **ε_L = 1e-6 m** (1 µm), fixed and stated in metres after unit conversion. It has these margins:
-- **Above numerical noise:** it is ≥ 10⁷ × the worst-case arithmetic error at model scale, and 10³ × Ahmed's 1e-9 m snapping. Floating-point noise can therefore never create or hide a contact.
+- **Above numerical noise:** it is ≥ 10⁷ × the worst-case arithmetic error at model scale, and 10³ × Ahmed's 1e-9 m snapping. Floating-point noise can therefore never create or hide a contact, **except within float error of |d| = ε_L** (R6; §4, §7 item 2a). There, a nominal offset of ε_L evaluates to slightly above or below ε_L, and the boundary rule decides the outcome.
 - **Below the model's own declared precision:** it is 10 × below the S4 file `Precision` (1e-5 m). The gate is *stricter* than the file, so sub-precision overlaps are refused, not accepted. That is the fail-closed direction.
 - **Below features:** it is 5 × 10⁴ × below the smallest S4 feature (0.05 m).
 - **Independent of the kernel:** the kernels are not used for the decision, so their 1e-5 to 1e-4 m fuzz does not set ε_L. They are cross-checks only, above their measured blind band.
@@ -347,7 +351,12 @@ This is the general (arbitrary-orientation) form of exact cell partition. Ahmed'
 
 **Alternative for the lead:** ε_L = 1e-5 m, equal to the declared S4 precision. Both values were run (V; `t09_controls_eps1e-06.json` and `t09_controls_eps1e-05.json`).
 - All S1 and S4 classifications are identical under both.
-- They differ on synthetic overlaps with depth d between the two values, ε_L(1e-6) < d < ε_L(1e-5): these are `OVERLAP_SMALL` at 1e-6 and `CONTACT` at 1e-5. They also differ **at the boundary itself**: the unit-cube overlap of depth 1e-6 is `OVERLAP_SMALL` at ε_L = 1e-6 (volume 1.0e-6 m³, against τ_V = 1.0e-6). So the earlier statement that they "differ only for 1e-6 < d ≤ 1e-5" was wrong (verifier finding C2).
+- The two tolerances give different results in three places. All are from `t09_controls_eps1e-6.log` and `t09_controls_eps1e-5.log`:
+  1. **Strictly between the two values,** ε_L(1e-6) < d < ε_L(1e-5): the slab shift dz = −2e-6 is `OVERLAP_SMALL` (4.05e-7 m³) at 1e-6, and `CONTACT` (volume 0, area 0.3825) at 1e-5.
+  2. **At d = 1e-5:** the unit cube with an overlap of depth 1e-5 is `OVERLAP_SMALL` (1.0e-5 m³) at ε_L = 1e-6, and `CONTACT` (volume 0, area 1.0) at ε_L = 1e-5. The slab shift dz = −1e-5 is `OVERLAP_SMALL` (2.025e-6 m³) at 1e-6, and `CONTACT` (volume 0, **area 0.18**) at 1e-5.
+  3. **At d = 1e-6:** the unit-cube overlap of depth 1e-6 is `OVERLAP_SMALL` at ε_L = 1e-6 (volume 1.0e-6 m³, against τ_V = 1.0e-6), and `CONTACT` at 1e-5.
+
+  The earlier statement that they "differ only for 1e-6 < d ≤ 1e-5" was therefore wrong (verifier findings C2, NF3).
 - The behaviour at d = ε_L is **fixture-dependent** in the prototype:
   - at ε_L = 1e-5, the unit-cube depth-1e-5 overlap is `CONTACT`, but at ε_L = 1e-6 the depth-1e-6 cube overlap is `OVERLAP_SMALL`;
   - the S4 slab shifted by dz = ±1e-6 at ε_L = 1e-6 stays at volume 0 (`CONTACT`), but its contact area drops from 0.3825 to 0.18 m². The horizontal contact (0.2025 m²) is lost:
@@ -355,7 +364,9 @@ This is the general (arbitrary-orientation) form of exact cell partition. Ahmed'
     - but the shifted offset evaluates to 1.0000000001e-6 > ε_L, so the slab underside is no longer treated as coplanar with the column top;
     - the vertical contacts (offset 0) survive.
 
-    The volume stays 0 through a path in the cell decomposition that I did not trace.
+    The volume stays 0 through a path in the cell decomposition that I did not trace (see NF9 in §7 item 2a).
+  - **The same area drop happens at ε_L = 1e-5:** the slab shift dz = −1e-5 gives volume 0, `CONTACT`, and area 0.18 instead of 0.3825. Its offset evaluates to 1.0000000000065512e-5, which is greater than ε_L.
+  - By contrast, the cube offset \|(1 − 1e-5) − 1\| evaluates to 9.99999999995449e-6, which is less than ε_L. The cube keeps area 1.0 (`t09_probe_extra.log`).
 
   The implementation must define one rule (§7 item 2a). I recommend 1e-6 m as the more conservative choice, once that rule is fixed.
 
@@ -388,7 +399,7 @@ The IFC GlobalId stays the element key. No Speckle `application_id` or viewer ob
 | N5 | Small true overlap, 1e-5 m deep (1 m² face) | synthetic | OVERLAP | OVERLAP_SMALL, 1.0e-5 m³ | **0 (missed)** |
 | N6 | Small true overlap, 2e-6 m deep, slab moved into the V2 column (in memory; the file is untouched) | S4 V2 mesh + shift | OVERLAP 4.05e-7 m³ | OVERLAP_SMALL 4.05e-7 | **0 (missed)** |
 | N7 | Sub-tolerance overlap, depth d **< ε_L** (1e-9 and 1e-7 m) | synthetic / shift | CONTACT (by definition of ε_L) | CONTACT (cube 1e-7; slab dz −1e-9, −1e-7; contact area 0.3825 kept) | 0 |
-| N7b | Overlap at **d = ε_L exactly** (1e-6 m) | synthetic / shift | **Undefined in the prototype**; the implementation must fix one rule (§7 item 2a) | Unit cube: OVERLAP_SMALL (volume 1.0e-6 = τ_V). S4 slab dz −1e-6: CONTACT, volume 0, but contact area 0.18 instead of 0.3825. Also at dz +1e-6 (a 1e-6 *gap*): CONTACT, area 0.18. **Inconsistent between fixtures** | 0 |
+| N7b | Overlap at **nominal d = ε_L** (1e-6 m; the achieved d is in §7 item 2a) | synthetic / shift | **Undefined in the prototype**; the implementation must fix one rule (§7 item 2a). Under the example rule applied to the achieved d, both overlaps are expected to be OVERLAP, including the slab case (NF9) | Unit cube: OVERLAP_SMALL (volume 1.0e-6 = τ_V). S4 slab dz −1e-6: CONTACT, volume 0, but contact area 0.18 instead of 0.3825. Also at dz +1e-6 (a 1e-6 *gap*): CONTACT, area 0.18. **Inconsistent between fixtures** | 0 |
 | N8 | Gap 1e-3 m | synthetic | DISJOINT | DISJOINT | 0 |
 | N9 | Containment (unit cube in a 3 m cube) | synthetic | OVERLAP 1.0 | OVERLAP_LARGE 1.0 | 1.0 |
 | N10 | Rotated overlap (30°, not axis-aligned) | synthetic | OVERLAP | 0.2625833 m³ | 0.2625833 |
@@ -420,9 +431,28 @@ The IFC GlobalId stays the element key. No Speckle `application_id` or viewer ob
    - the broad-phase candidate test.
 
    For example: "a separation or penetration of magnitude ≤ ε_L is coincidence" everywhere. The rule is then tested on every fixture family: unit cubes, the S4 slab/column shift, the rotated pair and an oblique sliver. Each family is tested at **d = ε_L exactly** and at **d = ε_L ± 10 %**, for both overlap and gap.
-   - The classification and contact area must be identical across families for the same d.
+   - **Identical classification** across families for the same d. The **contact area** of each family must equal that family's **analytic value**: 1.0 m² for the unit cubes, and 0.3825 m² for the S4 C01–S01 pair.
    - The contact area must not change discontinuously for |d| ≤ ε_L. For the S4 slab it must stay 0.3825 m².
-   - Where binary floating point cannot represent d = ε_L exactly, the test documents the achieved d.
+   - **The rule is applied to the achieved d** (chosen over "representable offsets"):
+     - Each test computes the achieved offset in float64 exactly as the fixture is built, d_ach = \|fl(base ± d_nominal) − base\|.
+     - It derives the expected class from d_ach and the single rule, for example "\|d_ach\| ≤ ε_L is coincidence".
+     - It asserts that class, and records d_ach in the test output.
+     - The classification must follow d_ach directly. It must not be re-decided by a second rounded comparison, such as volume against τ_V, whose operands sit within about 1e-10 relative of each other at the boundary.
+   - **Expected results at nominal d = ε_L = 1e-6 m**, under the example rule (achieved values from `t09_probe_extra.log`):
+
+     | Fixture | d_ach (m) | Expected |
+     |---|---|---|
+     | Unit cube, overlap built as 1 − 1e-6 | 1.0000000000287557e-6 > ε_L | `OVERLAP`, volume = d_ach × 1 m² |
+     | Unit cube, gap built as 1 + 1e-6 | 9.999999999177334e-7 ≤ ε_L | `CONTACT`, area 1.0 m² |
+     | S4 slab, dz = −1e-6 (underside 3.3 − 1e-6) | 1.000000000139778e-6 > ε_L | `OVERLAP` (NF9 below) |
+     | ε_L ± 10 % cases (\|d_ach − ε_L\| ≈ 1e-7, far above float error) | — | `OVERLAP` beyond, `CONTACT` within; must hold for every family |
+
+     The S4 dz = +1e-6 (gap) case is evaluated the same way from its own d_ach.
+   - **Explicit fixture NF9 (from the verifier's code reading):** the S4 V2 slab shifted by dz = −1e-6 at ε_L = 1e-6.
+     - Since d_ach > ε_L, the correct result is a thin intersection cell of about 0.45 × 0.45 × d_ach ≈ 2.0e-7 m³ (2.025e-7), classified `OVERLAP`.
+     - The **prototype reports volume 0 (`CONTACT`)**, which is wrong under that rule. The implementation must not inherit this.
+     - The same applies to dz = −1e-5 at ε_L = 1e-5: d_ach = 1.0000000000065512e-5 > ε_L, so the expected result is `OVERLAP`, about 2.025e-6 m³. The prototype gives volume 0.
+     - Both are mandatory fixtures in 2a.
 3. **Integration on teammate files (read-only, hash-checked first; skip with an explicit reason if absent):**
    - N1 and N2: 20 overlaps each, the sums 1.853 / 1.947;
    - P1 and P2: 0 overlaps;
@@ -455,7 +485,7 @@ The IFC GlobalId stays the element key. No Speckle `application_id` or viewer ob
 ## 8. Risks, limitations and observations
 
 - **R1: the method family is close to Ahmed's.** Cell partition is also what his builder uses (C). Mitigation: independent code, arbitrary plane orientations, and an OpenCASCADE cross-check. The verifier should review the classifier independently.
-- **R2: cost.** The worst case of the plane arrangement is O(k³) cells per pair, and the self-intersection check is O(F²). For S4 this is ≤2 s. For larger models, add a sweep or BVH (scipy `cKDTree` is available) and keep the fail-closed cell budget.
+- **R2: cost.** The worst case of the plane arrangement is O(k³) cells per pair, and the self-intersection check is O(F²). For S4 this is about 2 s per model (2.1 s for V2). For larger models, add a sweep or BVH (scipy `cKDTree` is available) and keep the fail-closed cell budget.
 - **R3: tessellation dependence.** Meshes come from IfcOpenShell's OpenCASCADE tessellation. For planar items this is exact up to float rounding (the four kernels agree). Curved items are refused rather than approximated.
 - **R4: a prototype defect found and fixed during T09.** The first self-intersection test skipped every triangle pair that shares a vertex, so it **missed** M6 and M7. It now tests the non-incident edges of vertex-sharing pairs and the fold-backs of edge-sharing pairs. This shows why the self-intersection fixtures must be part of acceptance.
 - **R5: the kernel behaviour was measured on ifcopenshell 0.9.0.post1 only.** An upgrade can change the OpenCASCADE fuzz or the CGAL dilation. The cross-check tests pin and detect this.

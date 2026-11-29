@@ -1,0 +1,266 @@
+{
+  "reference_id": "speckle_milestone_three_element_frame/v1",
+  "statement": "This is the Speckle-milestone 3-element synthetic-frame reference (research/implementation/speckle_milestone/speckle_frame.ifc). It is distinct from the R0 controlled-frame reference (research/implementation/stage5_2/controlled_frame.ifc 8932ed0e..., r0_5_schedule.json c892fe27..., r0_15_schedule.json 04ad9df1...), which is not covered here and remains protected separately by the pmi-provenance-check registered-hash gate.",
+  "scope": "hypothetical_fixture_only",
+  "real_project_eligible": false,
+  "engineering_status": "Not an engineering approval. All 88 approvals (75 register rows + 13 AP-X) remain PENDING; AP-TOL is unset.",
+  "source_model": {
+    "path": "research/implementation/speckle_milestone/speckle_frame.ifc",
+    "sha256": "d06a3a78649e0e401be7faeaf148321a317dcfb8aa11ba13211a38fc2680b467",
+    "note": "Registered Windows CRLF working-tree digest; the committed blob differs (open finding G2, owner Agent 1)."
+  },
+  "configuration": {
+    "path": "research/implementation/speckle_milestone/manifest.json",
+    "sha256": "56548a7559656c8885dbbee4bbeea18ea73a768504cbd4443fb487a3b0468379"
+  },
+  "command": ".venv-planning/Scripts/python.exe -B -m research.implementation.speckle_milestone.application --output <fresh folder>",
+  "environments": {
+    "orchestrator": ".venv-planning (Python 3.12.14, ortools 9.15.6755)",
+    "ifc_side": ".venv (Python 3.14.7, ifcopenshell 0.9.0.post1), launched by the orchestrator (default --ifc-python)",
+    "planning_side": ".venv-planning (Python 3.12.14, ortools 9.15.6755), launched by the orchestrator (default --planning-python)",
+    "platform": "Windows 11 Pro 10.0.26200, core.autocrlf=true checkout"
+  },
+  "frozen_on": "2026-11-29",
+  "frozen_at_commit": "540482f7ebb0f00e7e15d590eaef8546cce9eb92",
+  "frozen_from_runs": [
+    "outputs/p02_reference_run1",
+    "outputs/p02_reference_run2",
+    "outputs/t03-bundle"
+  ],
+  "freeze_check": "All three fresh runs passed verification (R1/R2/R3) and normalized to identical hashes for all 27 files; frozen key values identical.",
+  "evidence_relabelling": "Each evidence id is replaced by <evidence:Ennn>, nnn = 1-based position of its record in construction/import.json evidence; the bundle file URI is replaced by <bundle>/source.ifc.",
+  "cpsat_drift_policy": "Any CP-SAT date difference fails the strict test. It is classified CPSAT_DATE_DRIFT_VALID_ALTERNATIVE or CPSAT_DATE_DRIFT_REGRESSION for lead review; it never passes silently.",
+  "normalization_rules": {
+    "R1": "Evidence identity: verified evidence ids relabelled <evidence:Ennn> by position in import.json evidence; the temporary bundle file URI replaced by <bundle>/source.ifc.",
+    "R2": "Solver runtime diagnostics: schedule.json proof.*runtime_seconds values replaced by <removed:R2>.",
+    "R3": "Derived digests: values verified equal to sha256(referent bytes) replaced by <verified:referent>."
+  },
+  "frozen_key_values": {
+    "status": "OPTIMAL",
+    "solver_status": "OPTIMAL",
+    "schedule_scope": "complete_project",
+    "cpsat_makespan_minutes": 20295,
+    "cpsat_lower_bound_minutes": 20295,
+    "optimality_gap_minutes": 0,
+    "cpm_makespan_minutes": 20295,
+    "activities": 21,
+    "dependencies": 26,
+    "elements": 3,
+    "element_global_ids": [
+      "0ZZMJVbznS0AyFF$UNPOM7",
+      "0b56u5pCnRbe33Aez3hi2f",
+      "1VYC9IiFjLyO3arc872xsK"
+    ],
+    "placed_concrete_m3": [
+      0.544,
+      0.8,
+      2.4
+    ],
+    "cpm_critical_activities": 1,
+    "cpm_critical_flags": 1,
+    "cost_total_direct_reference_eur": 1312.32992,
+    "cost_currency": "EUR",
+    "pending_approvals": 88,
+    "approvals_all_pending": true,
+    "real_project_eligible": false,
+    "handover_scope": "hypothetical_fixture_only",
+    "round_trip_status": "PASS",
+    "round_trip_original_instances_verified": 73
+  },
+  "files": [
+    {
+      "path": "construction/activities.csv",
+      "mode": "byte_exact",
+      "sha256": "1fcb90859f722f32d26a2a265e11ad9ef2674fea3bc887d1446f1eb93426710d",
+      "rules": []
+    },
+    {
+      "path": "construction/catalogue_options.csv",
+      "mode": "byte_exact",
+      "sha256": "04176bf95d91e6186be6743ee5453412c999cdd8187fabd588534abdc7de3747",
+      "rules": []
+    },
+    {
+      "path": "construction/classifications.csv",
+      "mode": "normalized",
+      "sha256": "df53f05d72bc511d212b8c53b66731751dc247ea33aaac98110bdd4ffc0335e0",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/construction.json",
+      "mode": "normalized",
+      "sha256": "caf2e56a723a199ca17cc26273209b07dbe2fe69a2a9c431ce660a21954360bc",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/dependencies.csv",
+      "mode": "byte_exact",
+      "sha256": "0b0340e35ee6d8f0073f5091e44ffcb95c6698dce40e18cf93a8b0629c5ae40e",
+      "rules": []
+    },
+    {
+      "path": "construction/diagnostics.csv",
+      "mode": "byte_exact",
+      "sha256": "ef4712fc334aebf1e347b0d9eb813e7df8bd16e677f9e7380c66e1f86f141d26",
+      "rules": []
+    },
+    {
+      "path": "construction/elements.csv",
+      "mode": "normalized",
+      "sha256": "263e79d4f26ba2128ca1ee2aed8bc8e1d4dfdea5833c2c02773d0827348e1cc5",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/evidence.csv",
+      "mode": "normalized",
+      "sha256": "85d5cdbc6202f6b78a666b38bc756e6513be9991d20f87f6d1c350bc9b034c93",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/geometry.csv",
+      "mode": "byte_exact",
+      "sha256": "585250482524f4c5998041e6779c17691516e87ef93101eaaaeaf86a99e844b9",
+      "rules": []
+    },
+    {
+      "path": "construction/graph_issues.csv",
+      "mode": "byte_exact",
+      "sha256": "2b2af3c7ee831c6ee8cfe3d59a99a74dc74fa440138a78bc3e39207be8ea226f",
+      "rules": []
+    },
+    {
+      "path": "construction/import.json",
+      "mode": "normalized",
+      "sha256": "9457b7e24391a9897fd756f86548eb747ed04cd3d884822f018ee08cdf00bb49",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/materials.csv",
+      "mode": "normalized",
+      "sha256": "5a51206bb699626f6dac51938d4c72ff4b87c88c39a4273d7485dac353021d5b",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/packages.csv",
+      "mode": "byte_exact",
+      "sha256": "cfaaa908f4941ca1cfae16516149608b17c90f8ddb1e269ac3696ccc1c1330a4",
+      "rules": []
+    },
+    {
+      "path": "construction/quantities.csv",
+      "mode": "normalized",
+      "sha256": "b1ec749a45879ef5f206c783a1f1d43a60f376abff9ce3afdb9759522a6deff3",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/quantity_requirements.csv",
+      "mode": "normalized",
+      "sha256": "6ac1d4e482291b488d3b484032f5c90be7164c075525abbf0fe9675471edcd05",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "construction/readiness.csv",
+      "mode": "byte_exact",
+      "sha256": "9fe14b8cc9ff26fded168868aeb2499dbeacae2c6ab972c52b1ba997ad63fd42",
+      "rules": []
+    },
+    {
+      "path": "construction/report.html",
+      "mode": "byte_exact",
+      "sha256": "3049aa59cf440ba4b49fff44c384362a80ca31192646fb1e2fc6d5b8e922f4c4",
+      "rules": []
+    },
+    {
+      "path": "construction/spatial.csv",
+      "mode": "normalized",
+      "sha256": "4af7426e45efcc553f8741bb3d7fa215f53ac3f807935940736e596b08e1b2c2",
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "path": "engineering_handover.json",
+      "mode": "byte_exact",
+      "sha256": "601e875260a46a59f1adb593c2ecddbf40e825c8bcdc22e21511658f9f7bb36e",
+      "rules": []
+    },
+    {
+      "path": "ifc_identities.json",
+      "mode": "byte_exact",
+      "sha256": "7ab3c3a5dcacdd7a6564e065ffde2542c775816e55304570c4f3cc8809015c25",
+      "rules": []
+    },
+    {
+      "path": "manifest.json",
+      "mode": "byte_exact",
+      "sha256": "56548a7559656c8885dbbee4bbeea18ea73a768504cbd4443fb487a3b0468379",
+      "rules": []
+    },
+    {
+      "path": "provenance.json",
+      "mode": "normalized",
+      "sha256": "ad575899bf2cc1a95a8ba49d6e14036e9c65b5d3f290b82829400f7408f4fcff",
+      "rules": [
+        "R3"
+      ]
+    },
+    {
+      "path": "round_trip.json",
+      "mode": "normalized",
+      "sha256": "41aee0e49189bb21448863b2e8f678e7b65040dc68dba0180b0dacca65474dd9",
+      "rules": [
+        "R3"
+      ]
+    },
+    {
+      "path": "schedule.json",
+      "mode": "normalized",
+      "sha256": "5b3d51e45251eadef56029f3dfc449ae5305975876932b44a16963843d3fdd78",
+      "rules": [
+        "R2",
+        "R3"
+      ],
+      "cpsat_dates_masked_sha256": "a47a86898b776ac3b48d11c09f6f6959729dec8a62fd850dbcf938d79d7b9e6b"
+    },
+    {
+      "path": "scheduled.ifc",
+      "mode": "normalized",
+      "sha256": "cc980c08edb7ae47b45f6c087212015b22a3d17f68d2855477197ab0bf645109",
+      "rules": [
+        "R3"
+      ],
+      "cpsat_dates_masked_sha256": "f0ae1adb7154d15a67e912db69c3698226c44ce7683a809578ec4bad3958d1e1"
+    },
+    {
+      "path": "source.ifc",
+      "mode": "byte_exact",
+      "sha256": "d06a3a78649e0e401be7faeaf148321a317dcfb8aa11ba13211a38fc2680b467",
+      "rules": []
+    },
+    {
+      "path": "viewer.json",
+      "mode": "normalized",
+      "sha256": "0c1f9c27fb9838f1e292ec6ac149cb9683a3b27b99fb5026a6540e6095e11a5a",
+      "rules": [
+        "R3"
+      ],
+      "cpsat_dates_masked_sha256": "3697fd0b876a64e3a321c141dc76e008c2ce5e68f06e9cecbd8101a5d6ca18e0"
+    }
+  ]
+}

@@ -89,7 +89,9 @@ class ApiTests(unittest.TestCase):
 
     def test_acute_tip_limit_is_documented(self):
         limit = si().ACUTE_TIP_LIMIT
-        self.assertIn(limit["behaviour"], ("OVERLAP", "CONTACT_EDGE_OR_POINT"))
+        # Phase 1 closure: an unresolvable tip deeper than eps is refused (fail closed), no longer a contact.
+        # Previously: self.assertIn(limit["behaviour"], ("OVERLAP", "CONTACT_EDGE_OR_POINT"))
+        self.assertEqual(limit["behaviour"], "UNRESOLVED_PENETRATION")
         self.assertIsInstance(limit["min_resolvable_tip_width_m"], float)
         self.assertGreaterEqual(limit["min_resolvable_tip_width_m"], 0.0)
         self.assertTrue(limit["description"])
@@ -359,10 +361,11 @@ class RuleCBoundaryTableTests(unittest.TestCase):
         self.assertLess(width, EPS)                    # ... but the tip is narrower than eps at that depth
         limit = si().ACUTE_TIP_LIMIT
         r = classify(base, needle)
-        self.assertFalse(r.refused)
+        # Phase 1 closure: the unresolved tip is refused (fail closed). Previously: self.assertFalse(r.refused)
+        self.assertTrue(r.refused)
         self.assertEqual(r.classification, limit["behaviour"], limit)
-        if limit["behaviour"] == "CONTACT_EDGE_OR_POINT":
-            self.assertLess(width, limit["min_resolvable_tip_width_m"])
+        # Previously guarded by `if limit["behaviour"] == "CONTACT_EDGE_OR_POINT":`; now unconditional
+        self.assertLess(width, limit["min_resolvable_tip_width_m"])
         # a wide enough tip (the 54.7 degree sliver) is always resolved
         wide = gf.sliver_case("overlap", 1.1)
         self.assertGreater(np.sqrt(6.0) * wide.d_ach, limit["min_resolvable_tip_width_m"])
@@ -769,6 +772,294 @@ class VerifierAdditionsTests(unittest.TestCase):
         r = classify(a, b)
         self.assertEqual(r.classification, "CONTACT_FACE")
         self.assertAlmostEqual(r.contact_area_m2, 1.0, delta=1e-9)
+
+
+# ============================================================================= Phase 1 closure (appended)
+HARMLESS = ("CONTACT_FACE", "CONTACT_EDGE_OR_POINT", "DISJOINT")
+
+
+def penetration(result):
+    return result.diagnostics.get("penetration") or {}
+
+
+class FourOutcomeTests(unittest.TestCase):
+    """Task 1: (a) contact within rule C, (b) measured positive volume, (c) numerically unresolved penetration,
+    (d) unsupported geometry. Each is reported explicitly; (c) and (d) are refused and fail the model gate."""
+
+    def test_outcomes_and_class_sets_are_declared(self):
+        m = si()
+        self.assertIn("UNRESOLVED_PENETRATION", m.REFUSED_CLASSES)
+        self.assertNotIn("UNRESOLVED_PENETRATION", m.ALLOWED_CLASSES)
+        self.assertEqual(set(m.OUTCOMES), {"CONTACT_OR_DISJOINT_WITHIN_RULE_C", "MEASURED_POSITIVE_INTERSECTION",
+                                           "UNRESOLVED_PENETRATION", "UNSUPPORTED_GEOMETRY"})
+
+    def test_each_outcome_is_reported_on_the_pair_and_in_the_model_report(self):
+        base, needle, _ = gf.needle_pair(1e-4, 3e-8)
+        bad, _ = gf.bad_meshes()["M1_open"]
+        cases = {"CONTACT_OR_DISJOINT_WITHIN_RULE_C": (gf.cube([0, 0, 0]), gf.cube([1, 0, 0])),
+                 "MEASURED_POSITIVE_INTERSECTION": (gf.cube([0, 0, 0]), gf.cube([0.5, 0, 0])),
+                 "UNRESOLVED_PENETRATION": (base, needle),
+                 "UNSUPPORTED_GEOMETRY": (bad, gf.cube([1, 0, 0]))}
+        for outcome, (a, b) in cases.items():
+            with self.subTest(outcome=outcome):
+                r = classify(a, b)
+                self.assertEqual(r.outcome, outcome)
+                self.assertEqual(r.to_dict()["outcome"], outcome)
+                self.assertEqual(r.refused, outcome in ("UNRESOLVED_PENETRATION", "UNSUPPORTED_GEOMETRY"))
+        self.assertEqual(classify(gf.cube([0, 0, 0]), gf.cube([5, 0, 0])).outcome, "CONTACT_OR_DISJOINT_WITHIN_RULE_C")
+        self.assertEqual(classify(*gf.n10_pair(), max_cells=1).outcome, "UNSUPPORTED_GEOMETRY")
+
+
+class UnresolvedPenetrationTests(unittest.TestCase):
+    """Task 1 negative controls: a penetration deeper than eps that rule C cannot resolve into an inside-both cell
+    must never be reported as a harmless contact."""
+
+    def assert_unresolved(self, a, b, depth, label):
+        r = classify(a, b)
+        self.assertEqual(r.classification, "UNRESOLVED_PENETRATION", label)
+        self.assertTrue(r.refused, label)
+        self.assertEqual((r.volume_m3, r.contact_area_m2, r.overlap_band), (0.0, 0.0, None), label)
+        info = penetration(r)
+        self.assertTrue(info["detected"], label)
+        self.assertLessEqual(abs(info["max_penetration_depth_m"] - depth), 1e-12, (label, info))
+        self.assertGreater(info["max_penetration_depth_m"], EPS, label)
+        self.assertEqual(info["rule_c_inside_both_cells"], 0, label)
+        self.assertTrue(info["search_complete"], label)
+        self.assertEqual(len(info["deepest_point_m"]), 3, label)
+        return r
+
+    def test_needle_width_3e_8_depth_1e_4_is_unresolved_penetration(self):
+        base, needle, s = gf.needle_pair(1e-4, 3e-8)
+        self.assertEqual(s, -1e-4)
+        r = self.assert_unresolved(base, needle, 1e-4, "needle 3e-8 / 1e-4")
+        width = penetration(r)["unresolved_section_width_m"]
+        self.assertIsNotNone(width)
+        self.assertLess(width, EPS)                     # the tip is genuinely narrower than eps ...
+        self.assertGreater(width, 0.0)
+        self.assertGreater(penetration(r)["unresolved_volume_estimate_m3"], 0.0)   # ... and has positive volume
+        self.assertEqual(classify(needle, base).classification, "UNRESOLVED_PENETRATION")   # symmetric
+
+    def test_deep_narrow_needles_at_several_widths_and_angles_are_never_harmless(self):
+        for width in (3e-8, 3e-7, 9e-7):
+            for tilt in (0.0, 30.0, 60.0):
+                base, needle, s = gf.needle_pair(1e-4, width, tilt_deg=tilt)
+                label = f"needle width={width} tilt={tilt} s={s!r}"
+                with self.subTest(case=label):
+                    self.assertLess(s, -EPS)
+                    r = classify(base, needle)
+                    self.assertNotIn(r.classification, HARMLESS, label)
+                    self.assertIn(r.classification, ("OVERLAP", "UNRESOLVED_PENETRATION"), label)
+                    if r.classification == "UNRESOLVED_PENETRATION":
+                        self.assert_unresolved(base, needle, -s, label)
+
+    def test_untilted_needles_narrower_than_eps_are_all_unresolved(self):
+        for width in (3e-8, 3e-7, 9e-7):
+            base, needle, s = gf.needle_pair(1e-4, width)
+            with self.subTest(width=width):
+                self.assert_unresolved(base, needle, -s, f"needle width={width}")
+
+    def test_vertex_penetrating_by_0_9_1_0_and_1_1_eps(self):
+        for eps in (1e-6, 1e-5):
+            for factor, expected in ((0.9, "CONTACT_EDGE_OR_POINT"), (1.0, "CONTACT_EDGE_OR_POINT"),
+                                     (1.1, "UNRESOLVED_PENETRATION")):
+                base, needle, s, width = gf.needle_case(factor, eps=eps)
+                label = f"needle vertex {factor} eps (eps={eps:g}) s={s!r}"
+                with self.subTest(case=label):
+                    if factor == 1.0:
+                        self.assertEqual(s, -eps)                      # exactly eps in the built coordinates
+                    self.assertEqual(gf.rule_c_sign(s, eps), -1 if factor > 1.0 else 0)
+                    r = classify(base, needle, eps_len=eps)
+                    D_ACH_RECORD.append((label, s, expected, r.classification))
+                    self.assertEqual(r.classification, expected)
+                    self.assertEqual(r.refused, expected == "UNRESOLVED_PENETRATION")
+                    depth = penetration(r)["max_penetration_depth_m"]
+                    self.assertLessEqual(abs(depth - (-s)), 1e-15 + 1e-9 * eps, (label, depth))
+                    self.assertEqual(penetration(r)["detected"], factor > 1.0)
+
+    def test_thin_ridge_sliver_crossing_with_no_vertex_inside(self):
+        for rotation in (0.0, 30.0):
+            for depth, width in ((1e-5, 2e-7), (1e-4, 3e-8), (1.1e-6, 1e-8)):
+                base, wedge, s = gf.ridge_wedge_pair(depth, width, plan_rotation_deg=rotation)
+                label = f"ridge depth={depth} width={width} rotation={rotation}"
+                with self.subTest(case=label):
+                    self.assertEqual(s, -depth)
+                    r = self.assert_unresolved(base, wedge, depth, label)
+                    point = penetration(r)["deepest_point_m"]
+                    self.assertFalse(any(np.allclose(point, v, atol=1e-9) for v in wedge[0]), point)  # an edge point
+
+    def test_ridge_within_eps_stays_a_contact(self):
+        for factor in (0.5, 0.9, 1.0):
+            base, wedge, s = gf.ridge_wedge_pair(factor * EPS, 1e-8)
+            with self.subTest(factor=factor):
+                r = classify(base, wedge)
+                self.assertEqual(r.classification, "CONTACT_EDGE_OR_POINT")
+                self.assertFalse(r.refused)
+                self.assertLessEqual(penetration(r)["max_penetration_depth_m"], EPS)
+
+    def test_unresolved_penetration_fails_the_model_gate(self):
+        base, needle, _ = gf.needle_pair(1e-4, 3e-8)
+        r = si().qualify_model_pairs({"base": base, "needle": needle, "far": gf.cube([20, 0, 0])})
+        self.assertFalse(r.qualified)
+        self.assertEqual(r.counts, {"DISJOINT": 2, "UNRESOLVED_PENETRATION": 1})
+        document = r.to_dict()
+        json.dumps(document)
+        self.assertEqual(document["outcome_counts"], {"CONTACT_OR_DISJOINT_WITHIN_RULE_C": 2,
+                                                      "UNRESOLVED_PENETRATION": 1})
+        row = next(p for p in document["pairs"] if p["classification"] == "UNRESOLVED_PENETRATION")
+        self.assertTrue(row["refused"])
+        self.assertGreater(row["diagnostics"]["penetration"]["max_penetration_depth_m"], EPS)
+
+    def test_incomplete_depth_search_fails_closed(self):
+        r = classify(gf.cube([0, 0, 0]), gf.cube([1, 0, 0]), max_depth_evaluations=1)
+        self.assertEqual(r.classification, "UNRESOLVED_PENETRATION")
+        self.assertTrue(r.refused)
+        self.assertIn("penetration_search_incomplete", r.flags)
+        self.assertFalse(penetration(r)["search_complete"])
+
+    def test_legitimate_contacts_keep_their_class_and_report_depth_within_eps(self):
+        pairs = {"face": (gf.cube([0, 0, 0]), gf.cube([1, 0, 0])), "edge": (gf.cube([0, 0, 0]), gf.cube([1, 1, 0])),
+                 "vertex": (gf.cube([0, 0, 0]), gf.cube([1, 1, 1])),
+                 "S4-like column / slab": (gf.s4_like_column(), gf.s4_like_slab()),
+                 "L notch": (gf.l_prism(0.7), gf.box((1.0, 1.0, 0.0), (2.0, 2.0, 1.0))),
+                 "sub-tolerance strip": gf.sub_tolerance_face_strip_pair(), "exact eps gap": gf.exact_eps_offset_pair(),
+                 "sliver 0.9 eps": (gf.sliver_case("overlap", 0.9).a, gf.sliver_case("overlap", 0.9).b),
+                 "slab 0.9 eps": (gf.slab_case("overlap", 0.9).a, gf.slab_case("overlap", 0.9).b)}
+        for name, (a, b) in pairs.items():
+            with self.subTest(pair=name):
+                r = classify(a, b)
+                self.assertIn(r.classification, ("CONTACT_FACE", "CONTACT_EDGE_OR_POINT"))
+                self.assertFalse(r.refused)
+                self.assertFalse(penetration(r)["detected"])
+                self.assertLessEqual(penetration(r)["max_penetration_depth_m"], EPS)
+                self.assertTrue(penetration(r)["search_complete"])
+
+    def test_overlaps_are_not_relabelled(self):
+        for a, b in (gf.n10_pair(), (gf.cube([0, 0, 0]), gf.cube([1 - 1e-5, 0, 0])),
+                     (gf.sliver_case("overlap", 1.1).a, gf.sliver_case("overlap", 1.1).b)):
+            r = classify(a, b)
+            self.assertEqual(r.classification, "OVERLAP")
+            self.assertNotIn("penetration", r.diagnostics)      # the depth search runs only when no cell is resolved
+
+    def test_acute_tip_limit_documents_the_fail_closed_behaviour(self):
+        limit = si().acute_tip_limit(1e-5)
+        self.assertEqual(limit["behaviour"], "UNRESOLVED_PENETRATION")
+        self.assertIs(limit["refused"], True)
+        self.assertEqual(limit["min_resolvable_tip_width_m"], 1e-5)
+        self.assertIn("not AP-TOL", limit["description"])
+        self.assertIn("UNRESOLVED_PENETRATION", limit["description"])
+        self.assertIn("never", limit["description"])
+
+
+class ContactSurfaceTests(unittest.TestCase):
+    """Task 2: per-surface face-contact records (additive field; the pair class and total area are unchanged)."""
+
+    def test_single_face_contact_has_one_surface_record(self):
+        r = classify(gf.cube([0, 0, 0]), gf.cube([1, 0, 0]))
+        self.assertEqual(len(r.contact_surfaces), 1)
+        s = r.contact_surfaces[0]
+        self.assertEqual((s["plane_axis"], s["plane_coordinate_m"]), ("X", 1.0))
+        self.assertAlmostEqual(s["area_m2"], 1.0, delta=1e-12)
+        self.assertEqual(s["outward_normal_of_first_operand"], [1.0, 0.0, 0.0])
+        self.assertEqual(s["patches"], 1)
+        self.assertEqual(s["bbox_min_m"], [1.0, 0.0, 0.0])
+        self.assertEqual(s["bbox_max_m"], [1.0, 1.0, 1.0])
+        swapped = classify(gf.cube([1, 0, 0]), gf.cube([0, 0, 0])).contact_surfaces[0]
+        self.assertEqual(swapped["outward_normal_of_first_operand"], [-1.0, 0.0, 0.0])
+        self.assertEqual(swapped["area_m2"], s["area_m2"])
+
+    def test_s4_like_column_and_slab_have_three_surfaces(self):
+        r = classify(gf.s4_like_column(), gf.s4_like_slab())
+        got = sorted((gf.plane_label(s["plane_axis"], s["plane_coordinate_m"]), round(s["area_m2"], 12))
+                     for s in r.contact_surfaces)
+        self.assertEqual(got, [("X = -0.2", 0.09), ("Y = -0.2", 0.09), ("Z = 3.3", 0.2025)])
+        self.assertAlmostEqual(sum(s["area_m2"] for s in r.contact_surfaces), r.contact_area_m2, delta=1e-15)
+
+    def test_l_notch_has_two_surfaces_and_non_face_classes_have_none(self):
+        r = classify(gf.l_prism(0.7), gf.box((1.0, 1.0, 0.0), (2.0, 2.0, 1.0)))
+        self.assertEqual(len(r.contact_surfaces), 2)
+        self.assertEqual({s["plane_axis"] for s in r.contact_surfaces}, {"X", "Y"})
+        for a, b in ((gf.cube([0, 0, 0]), gf.cube([1, 1, 0])), (gf.cube([0, 0, 0]), gf.cube([0.5, 0, 0])),
+                     (gf.cube([0, 0, 0]), gf.cube([3, 0, 0])), gf.sub_tolerance_face_strip_pair()):
+            self.assertEqual(classify(a, b).contact_surfaces, ())
+
+    def test_oblique_plane_has_no_axis_label(self):
+        a = gf.cube([-0.5, -0.5, 0.0])
+        a = (a[0] @ gf.rotation_z(45).T, a[1])
+        b = (a[0] + [np.sqrt(0.5), np.sqrt(0.5), 0.0], a[1])
+        s = classify(a, b).contact_surfaces
+        self.assertEqual(len(s), 1)
+        self.assertIsNone(s[0]["plane_axis"])
+        self.assertAlmostEqual(s[0]["area_m2"], 1.0, delta=1e-9)
+
+    def test_model_level_surface_records_and_forbidden_words(self):
+        r = si().qualify_model_pairs({"a": gf.cube([0, 0, 0]), "b": gf.cube([1, 0, 0]), "c": gf.cube([0, 1, 0])})
+        records = r.contact_surface_records()
+        self.assertEqual([(x["element_a"], x["element_b"], x["plane_axis"]) for x in records],
+                         [("a", "b", "X"), ("a", "c", "Y")])
+        for record in records:
+            for key in record:
+                for word in FORBIDDEN_WORDS:
+                    self.assertNotIn(word, key.lower())
+        self.assertEqual(r.to_dict()["contact_surface_records"], records)
+
+
+@unittest.skipUnless(gf.CONTACT_REGISTER.is_file(), "S4 contact register absent from this checkout")
+class S4PerSurfaceReconciliationTests(unittest.TestCase):
+    """Task 2: per-surface comparison with the S4 contact register (16 V1 rows, 24 V2 rows), by element name and
+    by IFC GlobalId (the register's ``ifc_global_id``). Read-only; files are hash-checked first."""
+
+    @staticmethod
+    def register(version):
+        with gf.CONTACT_REGISTER.open(encoding="utf-8") as handle:
+            rows = [r for r in csv.DictReader(handle) if r["version"] == version]
+        return sorted((tuple(sorted((r["element_a"], r["element_b"]))), r["contact_plane"],
+                       round(float(r["contact_area_m2"]), 9)) for r in rows)
+
+    @staticmethod
+    def engine(model):
+        return sorted(((r["element_a"], r["element_b"]), gf.plane_label(r["plane_axis"], r["plane_coordinate_m"]),
+                       round(r["area_m2"], 9)) for r in model.contact_surface_records())
+
+    def check(self, key, version, rows):
+        path = gf.require_registered(key)
+        model = si().qualify_model_pairs(gf.world_meshes(path))
+        expected, got = self.register(version), self.engine(model)
+        self.assertEqual(len(expected), rows)
+        self.assertEqual(got, expected)
+        self.assertTrue(model.qualified)
+        self.assertEqual(model.counts.get("UNRESOLVED_PENETRATION", 0), 0)
+        for pair in model.pairs.values():
+            if pair.classification.startswith("CONTACT"):
+                self.assertLessEqual(penetration(pair)["max_penetration_depth_m"], EPS)
+        return model
+
+    def test_s4_v1_sixteen_surface_records(self):
+        self.check("S4_V1", "V1", 16)
+
+    def test_s4_v2_twenty_four_surface_records_and_the_eight_extra_are_column_slab_edge_faces(self):
+        model = self.check("S4_V2", "V2", 24)
+        v1 = {(p, plane) for p, plane, _ in self.register("V1")}
+        extra = [(p, plane, area) for p, plane, area in self.register("V2")
+                 if p[0].startswith("C") and p[1] == "S01" and not plane.startswith("Z")]
+        self.assertEqual(len(extra), 8)
+        self.assertTrue(all(area == 0.09 for _, _, area in extra))
+        self.assertTrue(all(p in {q for q, _ in v1} for p, _, _ in extra))    # same element pairs as in V1
+        self.assertEqual(len({p for p, _, _ in self.engine(model)}), 16)
+
+    def test_global_id_keyed_report_gives_the_same_surfaces(self):
+        from pmi_core.bim.geometry_qualified import qualify_ifc_model
+        register = json.loads(gf.CONTACT_REGISTER.with_name("S4_Face_Contact_Register.json").read_text(encoding="utf-8"))
+        for key, version in (("S4_V1", "V1"), ("S4_V2", "V2")):
+            with self.subTest(version=version):
+                report = qualify_ifc_model(gf.require_registered(key), include_pairs=True)
+                names = {g: row["name"] for g, row in report["elements"].items()}
+                guid_of = {e["pmi_element_id"]: e["ifc_global_id"] for e in register["elements"]
+                           if e["version"] == version}
+                self.assertEqual({names[g]: g for g in names}, guid_of)            # identities agree by GlobalId
+                got = sorted((tuple(sorted((names[r["element_a"]], names[r["element_b"]]))),
+                              gf.plane_label(r["plane_axis"], r["plane_coordinate_m"]), round(r["area_m2"], 9))
+                             for r in report["pairs"]["contact_surface_records"])
+                self.assertEqual(got, self.register(version))
 
 
 if __name__ == "__main__":

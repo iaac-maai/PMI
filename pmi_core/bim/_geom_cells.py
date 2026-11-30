@@ -245,6 +245,58 @@ def _compact(points, faces):
     return points[used], [[remap[i] for i in face] for face in faces]
 
 
+def point_triangle_distances(points, tri, unit, chunk=4096):
+    """Distance matrix (k, t) from ``points`` (k, 3) to every triangle of ``tri`` (t, 3, 3) (unit normals given)."""
+    points = np.atleast_2d(np.asarray(points, float))
+    k, t = len(points), len(tri)
+    out = np.empty((k, t))
+    step = max(1, chunk // max(t, 1))
+    for start in range(0, k, step):
+        p = points[start:start + step]
+        n = len(p)
+        d = point_triangle_distance(np.repeat(p, t, axis=0), np.tile(tri, (n, 1, 1)), np.tile(unit, (n, 1)))
+        out[start:start + n] = d.reshape(n, t)
+    return out
+
+
+def segment_mesh_distances(p, q, tri, unit, chunk=4096):
+    """Minimum distance (k,) from each segment ``p[i] q[i]`` to the triangles ``tri`` (0 where it crosses one)."""
+    p, q = np.atleast_2d(np.asarray(p, float)), np.atleast_2d(np.asarray(q, float))
+    k, t = len(p), len(tri)
+    out = np.empty(k)
+    step = max(1, chunk // max(t, 1))
+    for start in range(0, k, step):
+        a, b = p[start:start + step], q[start:start + step]
+        n = len(a)
+        d = segment_triangle_distance(np.repeat(a, t, axis=0), np.repeat(b, t, axis=0), np.tile(tri, (n, 1, 1)),
+                                      np.tile(unit, (n, 1)))
+        out[start:start + n] = d.reshape(n, t).min(axis=1)
+    return out
+
+
+def mesh_edges(faces):
+    """Unique undirected edges (e, 2) of the triangles ``faces`` (sorted vertex indices, sorted rows)."""
+    faces = np.asarray(faces)
+    if not len(faces):
+        return np.zeros((0, 2), int)
+    e = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    return np.unique(np.sort(e, axis=1), axis=0)
+
+
+def cell_min_face_width(cell):
+    """Smallest extent of a convex cell along its own face normals (an upper bound on its minimum width)."""
+    v, faces = cell
+    best = np.inf
+    for face in faces:
+        p = v[face]
+        n = np.cross(p[1:-1] - p[0], p[2:] - p[0]).sum(axis=0)     # Newell-type normal of the planar face
+        length = np.linalg.norm(n)
+        if length > 0.0:
+            s = v @ (n / length)
+            best = min(best, float(s.max() - s.min()))
+    return best
+
+
 def cell_volume(cell):
     v, faces = cell
     c = v.mean(axis=0)

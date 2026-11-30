@@ -40,9 +40,14 @@ were implemented to these tests (test-first):
         ``volume_m3 <= 1e-3 * min(volume_a, volume_b)`` else ``OVERLAP_LARGE``; ``None`` unless OVERLAP;
         informational only), ``tau_v`` (``eps_len`` x largest face area of the rule-C bbox-overlap box;
         reported only) and ``diagnostics`` (dict).
-    ``ACUTE_TIP_LIMIT``: dict with ``min_resolvable_tip_width_m`` (float), ``behaviour`` (``"OVERLAP"`` or
-        ``"CONTACT_EDGE_OR_POINT"``: the class returned for a tip that rule C cannot resolve) and
-        ``description`` (str). It documents the limitation of section 5.3 item 5.
+    ``ACUTE_TIP_LIMIT``: dict with ``min_resolvable_tip_width_m`` (float), ``behaviour`` (the class returned
+        for a tip that rule C cannot resolve; ``"UNRESOLVED_PENETRATION"`` since the Phase 1 closure, refused,
+        fail closed; it was ``"CONTACT_EDGE_OR_POINT"`` before) and ``description`` (str). It documents the
+        limitation of section 5.3 item 5.
+    Phase 1 closure (appended contract): ``UNRESOLVED_PENETRATION`` (refused) is returned when no inside-both
+        cell survives rule C but a vertex or edge point of one solid lies more than ``eps_len`` inside the other;
+        ``PairResult.outcome`` names one of the four outcomes in ``OUTCOMES``; ``PairResult.contact_surfaces``
+        lists per-plane face-contact records (plane, area, outward normal of the first operand).
     ``qualify_model_pairs(meshes, *, eps_len=1e-6, max_cells=20000) -> ModelPairsResult`` with
         ``qualified: bool`` (the gate: every pair is DISJOINT/CONTACT_*), ``pairs`` (``{(id_a, id_b):
         PairResult}`` for EVERY unordered pair, broad-phase rejects being DISJOINT with ``cells == 0``),
@@ -586,3 +591,47 @@ def exact_eps_offset_pair():
     """N1: A = [-1, 0] x [0, 1]^2, B = [1e-6, 1 + 1e-6] x [0, 1]^2: the built gap 1e-6 - 0 is exactly 1e-6 in
     float64, so rule C (|s| <= eps) makes the faces coincident."""
     return box((-1.0, 0.0, 0.0), (0.0, 1.0, 1.0)), box((1e-6, 0.0, 0.0), (1.0 + 1e-6, 1.0, 1.0))
+
+
+# ----------------------------------------------------------------------------- appended (Phase 1 closure: unresolved penetration)
+def rotation_x(degrees):
+    t = np.radians(degrees)
+    return np.array([[1.0, 0, 0], [0, np.cos(t), -np.sin(t)], [0, np.sin(t), np.cos(t)]])
+
+
+def needle_pair(depth, width, tilt_deg=0.0, height=1.0):
+    """Deep, narrow needle: a square pyramid (``acute_needle``) whose apex lies ``depth`` below the top face z = 0
+    of the base box [-3, 3]^2 x [-1, 0], and whose section is ``width`` wide (measured across the axis) at
+    ``depth`` from the apex. ``tilt_deg`` rotates the needle about the x axis through its apex (the apex stays
+    the deepest point, exactly at the built depth). Returns ``(base, needle, s)`` with ``s`` the built signed
+    apex offset (negative = below the face). FIXTURE built in code; not derived from any project."""
+    base = box((-3, -3, -1), (3, 3, 0.0))
+    needle = acute_needle(-depth, half_base=width * height / (2.0 * depth), height=height)
+    if tilt_deg:
+        apex = needle[0][0].copy()
+        needle = (apex + (needle[0] - apex) @ rotation_x(tilt_deg).T, needle[1])
+        needle[0][0] = apex
+    return base, needle, float(needle[0][:, 2].min())
+
+
+def ridge_wedge_pair(depth, width_at_face, length=4.0, height=1.0, plan_rotation_deg=0.0):
+    """Thin sliver crossing: a triangular prism lying along x with its knife edge (ridge) pointing down at
+    z = -depth, crossing the whole base box [-1, 1]^2 x [-1, 0] (ridge from x = -length/2 to +length/2, so both
+    ridge vertices are outside the base). The prism is ``width_at_face`` wide at the penetrated face z = 0. No
+    vertex of either solid lies inside the other; only the ridge edge penetrates. ``plan_rotation_deg`` rotates
+    the prism about the vertical axis through the origin. Returns ``(base, wedge, s)`` with ``s`` the built
+    ridge offset. FIXTURE built in code; not derived from any project."""
+    base = box((-1, -1, -1), (1, 1, 0.0))
+    half = width_at_face * height / (2.0 * depth)
+    zr, zt, x0, x1 = -depth, -depth + height, -length / 2.0, length / 2.0
+    v = np.array([[x0, 0.0, zr], [x0, -half, zt], [x0, half, zt],
+                  [x1, 0.0, zr], [x1, -half, zt], [x1, half, zt]], float)
+    f = np.array([[0, 1, 2], [3, 5, 4], [0, 3, 4], [0, 4, 1], [0, 2, 5], [0, 5, 3], [1, 4, 5], [1, 5, 2]], int)
+    if plan_rotation_deg:
+        v = v @ rotation_z(plan_rotation_deg).T          # z unchanged exactly (third row of R_z is e_z)
+    return base, (v, f), float(v[:, 2].min())
+
+
+def plane_label(axis, coordinate):
+    """Label in the S4 register style, e.g. ``'Z = 3.3'`` (coordinate printed with 12 significant digits)."""
+    return f"{axis} = {float(coordinate):.12g}"

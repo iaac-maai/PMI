@@ -22,6 +22,7 @@ A running record of development on the `development/pmi-autonomous` branch: comm
 | 2026-11-29 | `08d1b34` | verifier activation report | Safeguard-activation probe report committed separately. | — |
 | 2026-11-29 | `540482f` (lead) | `.gitattributes` + 118 delivery files | G2b: narrow `-text` rule; 89 files restored from the verified ZIPs; 113 CRLF originals re-stored byte-exactly; 4 S4 SVGs and Nandini's workbook added. | 320/320 ZIP members exact in blobs, working tree and fresh clones (`core.autocrlf` true and false); 83/83. |
 | 2026-11-30 | `a0d179e` | `tests/reference_outputs/three_element_frame/*`, `tests/test_reference_three_element_frame.py` | P0.2: frozen 3-element reference framework (13 byte-exact, 14 normalized under R1–R3; negative controls; CP-SAT drift classification). | 17/17; verifier CONDITIONAL PASS, V1 (D13 statement) closed by the lead in `87e88d4`. |
+| 2026-11-30 | (this commit) | `pmi_core/bim/{geometry_qualified,solid_intersection,_geom_cells}.py`, `tests/{geometry_fixtures,test_geometry_qualified,test_solid_intersection}.py`, T09 verifier report | Phase 1: qualified non-convex closed-polyhedron volume and rule-C solid intersection (new entry points; protected core untouched). S4 V1 12.320 / V2 13.510 m³, 16 face-contact pairs each, 0 overlaps; S1 originals refused (20 overlaps each). | New tests 58 + 78 = 136/136; reference 17/17; baseline 83/83 (runner prints FAIL only for an unrelated untracked teammate-B xlsx integrity drift); verifier CONDITIONAL PASS, V1–V3 closed by the implementer, suites re-run green by the lead. |
 
 Each commit's row is added in the working tree right after that commit and is committed with the next checkpoint, because a commit cannot record its own hash.
 
@@ -178,3 +179,14 @@ Integrity manifest `8aadedad…` covers 2,212 files; backups are in `outputs/int
 4. Run the new tests, the reference test and `run_baseline.py`.
 5. Request one Opus verifier review.
 6. Commit.
+
+### 2026-11-30 (later): Phase 1 implemented
+
+Phase 1 (T09) code and tests are committed locally; see the commit log row. Verifier: CONDITIONAL PASS, V1–V3 closed. The lead re-ran the suites; the verifier's condensed report is `docs/verification/2026-11-30_T09_phase1_geometry_verifier_report.md`. A targeted closure re-check by the independent verifier was not run.
+
+**Open:**
+- B6 S4 hash registration (depends on G2) and the S4 qualification report document.
+- Phase 2 (T12) not started; T04′, T11, T06′, T13 pending.
+- An untracked `workbooks/v3/PMI_S4_Hypothetical_Engineering_Config_v3.xlsx` under the teammate B `speckle_structural_test_01` folder appeared at 09:45 and makes `run_baseline.py` print FAIL (integrity ADDED). Origin unknown; not touched; manifest not re-recorded.
+- NF14–NF16 are cited but defined nowhere in the repository (verifier N8).
+- Known limits: genus 0, planar faces only; acute tips narrower than ε_L resolve to CONTACT_EDGE_OR_POINT (fail-open by design, exposed as `acute_tip_limit`); no scaling test beyond S4; mutation testing was by code reading only.

@@ -93,7 +93,7 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 
 ### T09 · P0 (priority 1) · Geometry assessment and implementation proposal
 
-- **Status:** assessment done (`24ff2f6`, verifier READY FOR IMPLEMENTATION). **Phase 1 implementation is next**, in a fresh session (see the session handover in `docs/development_handover.md`).
+- **Status:** Phase 1 implemented 2026-11-30 (verifier CONDITIONAL PASS, V1–V3 closed; see the commit log). Remaining: B6 S4 hash registration, the qualification report, then Phase 2 (T12).
 - **Owner:** BIM/Speckle specialist (assessment); lead developer (implementation).
 - **Dependencies:** Ahmed's S4 package (read only).
 - **Scope:** reproduce, independently, the V1/V2 geometry facts (non-convex V2 columns, the 50 mm projection, the bbox guard). Propose a qualified non-convex volume and solid-intersection method behind a **new** entry point (R0 behaviour unchanged), with the computational tolerance of D12 (units, numerical precision, kernel; separate from AP-TOL), bboxes as the broad phase, and negative controls. Ahmed's envelope and geometry are not modified.

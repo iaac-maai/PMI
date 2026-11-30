@@ -3,10 +3,12 @@
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
 
 from pmi_core.bim.geometry_qualified import qualify_ifc_model
 from pmi_core.construction import engineering_input as engineering
 from pmi_core.construction import resource_lifecycle as lifecycle
+from pmi_core.construction.classification import classify
 from pmi_core.construction.dependencies import dependency_issues, package_dependencies
 from pmi_core.construction.engine import OPERATIONS
 from pmi_core.construction.library import load_library
@@ -45,7 +47,7 @@ def read_source(path, expected_sha256):
             raise ValueError(f"STOREY_CONTAINMENT_CONFLICT {gid}")
         material = get_material(element)
         elements[gid] = {
-            "name": element.Name, "storey_global_id": containers[0].GlobalId,
+            "name": element.Name, "storey_global_id": containers[0].GlobalId, "ifc_class": element.is_a(),
             "family": IFC_FAMILIES.get(element.is_a()),
             "material_name": material.Name if material is not None and material.is_a("IfcMaterial") else None,
         }
@@ -87,6 +89,14 @@ def qualify_multistorey(source, document, version, *, reservations=(), retention
                             ("family", "FAMILY_CONFLICT"), ("material_name", "STRENGTH_MISMATCH")):
             if elements[gid][field] != getattr(contract.elements[gid], field):
                 report["source_issues"].append(f"{code} {gid}")
+    classifications = _classifications(storeys, elements)
+    for gid, element in sorted(contract.elements.items()):
+        if gid in classifications and engineering.route_construction_method(element).candidate:
+            classification = classifications[gid]
+            if classification["family"] != element.family:
+                report["source_issues"].append(f"METHOD_FAMILY_NOT_SUPPORTED {gid}")
+            elif classification["category"] not in ("cast_in_place_concrete", "concrete_method_unstated"):
+                report["source_issues"].append(f"METHOD_NOT_APPLICABLE {gid}")
     if report["source_issues"]:
         return report
 
@@ -102,17 +112,32 @@ def qualify_multistorey(source, document, version, *, reservations=(), retention
     library = load_library()
     specification = assessment.validation.model.concrete_specification
     report["catalogue_issues"] = _catalogue_issues(contract, specification, library)
+    report["library_provenance"] = {"version": library.version, "hashes": dict(library.hashes)}
     report["qualification_passed"] = not report["catalogue_issues"]
     if report["catalogue_issues"]:
         return report
-    report["packages"], report["dependencies"] = _packages(contract, storeys, geometry, library)
+    report["packages"], report["dependencies"] = _packages(
+        contract, storeys, geometry, library, classifications)
     report["support_relationships"] = [asdict(row) for row in contract.support_relationships]
     report["dependency_events"] = engineering.dependency_edges(contract)
     report["holds"] = [asdict(row) for row in contract.holds]
     report["resources"] = [asdict(row) for row in contract.resources]
+    report["stop_end_bundles"] = [
+        {**asdict(bundle), "requirement": "stop_end_installation_and_removal", "unit": "m2",
+         "required_events": ["FORM", "STRIP"],
+         "quantity_by_scenario": {
+             key: asdict(quantity.temporary_stop_end_m2)
+             for key, quantity in contract.elements[bundle.element_global_id].formwork.items()}}
+        for bundle in contract.stop_end_bundles]
     if reservations or retention_edges:
-        graph = _lifecycle(contract, tuple(reservations), tuple(retention_edges))
-        report["resource_lifecycle"] = asdict(lifecycle.analyze(graph))
+        try:
+            graph = _lifecycle(contract, tuple(reservations), tuple(retention_edges))
+        except ValueError as exc:
+            report["resource_lifecycle"] = asdict(lifecycle.Analysis(
+                "INVALID", "bundle_validation", issues=[lifecycle.Issue(
+                    "RESOURCE_RESERVATION_CONFLICT", "reservations", str(exc))]))
+        else:
+            report["resource_lifecycle"] = asdict(lifecycle.analyze(graph))
     return report
 
 
@@ -133,8 +158,23 @@ def _catalogue_issues(contract, specification, library):
     return issues
 
 
-def _packages(contract, storeys, geometry, library):
+def _classifications(storeys, elements):
+    spatial = {gid: SimpleNamespace(id=gid, name=row["name"], ifc_class="IfcBuildingStorey", container_id=None)
+               for gid, row in storeys.items()}
+    results = {}
+    for gid, row in elements.items():
+        element = SimpleNamespace(id=gid, name=row["name"], ifc_class=row["ifc_class"],
+                                  container_id=row["storey_global_id"])
+        materials = [SimpleNamespace(id=gid, name=row["material_name"])] if row["material_name"] else []
+        results[gid] = classify(element, materials, spatial)
+    return results
+
+
+def _packages(contract, storeys, geometry, library, classifications):
     packages, edges = [], []
+    approvals_by_item = {}
+    for approval, row in library.tables["approvals"].items():
+        approvals_by_item.setdefault(row["item"], []).append(approval)
     for gid, element in sorted(contract.elements.items()):
         route = engineering.route_construction_method(element)
         if not route.candidate:
@@ -142,13 +182,15 @@ def _packages(contract, storeys, geometry, library):
         sid = element.storey_global_id
         pid = stable_id(contract.source_sha256, gid, "T12", element.family)
         activities = {op: stable_id(pid, op) for op in OPERATIONS}
+        rules = classifications[gid]["rule_ids"]
+        evidence_rule = "CR05" if "CR05" in rules else "CR06"
         package = {
             "id": pid, "status": "candidate", "element_global_id": gid, "family": element.family,
             "storey_global_id": sid, "storey_name": storeys[sid]["name"],
             "pmi_storey_id": stable_id(contract.source_sha256, sid),
             "source_sha256": contract.source_sha256, "strength_designation": route.strength_designation,
             "construction_method": route.method, "method_provenance": asdict(element.construction_method.provenance),
-            "evidence_rule_id": route.evidence_rule_id, "routing_rule_id": route.routing_rule_id,
+            "evidence_rule_id": evidence_rule, "routing_rule_id": route.routing_rule_id,
             "approval_state": "PENDING",
             "pending_approval_ids": [*route.pending_approval_ids,
                                      *(["AP-CR13"] if element.family == "SLAB" else [])],
@@ -156,10 +198,8 @@ def _packages(contract, storeys, geometry, library):
             "formwork": {scenario: asdict(quantity) for scenario, quantity in element.formwork.items()},
             "reinforcement": asdict(element.reinforcement) if element.reinforcement else None,
             "geometry_volume_m3": geometry["elements"][gid]["qualified_volume_m3"],
-            "activities": [{"id": activities[op], "work_item": suffix if op in ("cure", "strip")
-                            else f"{element.family}-{suffix}", "quantity_basis": basis, "unit": unit,
-                            "required_input_ids": list(inputs)}
-                           for op, (suffix, _, basis, unit, inputs) in OPERATIONS.items()],
+            "activities": [_activity(op, activities[op], element.family, approvals_by_item, rules)
+                           for op in OPERATIONS],
         }
         packages.append(package)
         edges.extend(package_dependencies(activities, element.family, library, element.package_sequence.value, None))
@@ -169,6 +209,25 @@ def _packages(contract, storeys, geometry, library):
     return packages, edges
 
 
+def _activity(operation, activity_id, family, approvals_by_item, rules):
+    suffix, kind, basis, unit, input_ids = OPERATIONS[operation]
+    work_item = suffix if operation in ("cure", "strip") else f"{family}-{suffix}"
+    required = list(input_ids)
+    if family == "SLAB" and operation in ("form", "strip"):
+        required.append("UI21")
+    if work_item == "COL-CONC":
+        required.append("UI22")
+    approval_keys = {*rules, "CR05", work_item}
+    if family == "SLAB":
+        approval_keys.add("CR13")
+    approvals = {approval for key in approval_keys for approval in approvals_by_item.get(key, ())}
+    if operation == "place":
+        approvals.add("AP-TOL")
+    return {"id": activity_id, "work_item": work_item, "kind": kind, "quantity_basis": basis,
+            "unit": unit, "required_input_ids": required, "schedulable": False,
+            "approval_state": "PENDING", "pending_approval_ids": sorted(approvals)}
+
+
 def _lifecycle(contract, reservations, retention_edges):
     events = tuple(lifecycle.element_event(gid, event)
                    for gid in sorted(contract.elements) for event in lifecycle.EVENT_NAMES)
@@ -176,9 +235,39 @@ def _lifecycle(contract, reservations, retention_edges):
     edges.extend((row["predecessor"], row["successor"]) for row in engineering.dependency_edges(contract))
     edges.extend(retention_edges)
     pools = []
+    reservations = list(reservations)
     for pool in contract.resources:
         capacity = pool.capacity
+        if capacity.state == "SYNTHETIC_SET_PER_ELEMENT":
+            for gid, set_id in capacity.element_sets:
+                synthetic_pool = f"{pool.pool_id}/{set_id}"
+                pools.append(lifecycle.ResourcePool(synthetic_pool, 1))
+                reservations.append(_complete_set_reservation(gid, synthetic_pool))
+            continue
         value = (capacity.count if capacity.state == "FINITE" else None if capacity.state == "UNCONSTRAINED"
                  else lifecycle.MISSING)
         pools.append(lifecycle.ResourcePool(pool.pool_id, value))
-    return lifecycle.LifecycleGraph(events, tuple(edges), tuple(pools), reservations)
+    categories = {p.pool_id: p.category for p in contract.resources}
+    for bundle in contract.stop_end_bundles:
+        owned = _complete_set_reservation(bundle.element_global_id, bundle.owner_pool_id)
+        same_element = [
+            reservation for reservation in reservations
+            if categories.get(reservation.pool_id) in ("stop_end_sets", "formwork_sets")
+            and (reservation.acquire_event.startswith(bundle.element_global_id + ":")
+                 or reservation.release_event.startswith(bundle.element_global_id + ":"))
+        ]
+        if same_element:
+            if len(same_element) != 1 or any(
+                getattr(same_element[0], field) != getattr(owned, field)
+                for field in ("pool_id", "units", "acquire_event", "release_event")
+            ):
+                raise ValueError(f"Bundled stop-end needs exactly one owner reservation: {bundle.element_global_id}")
+        else:
+            reservations.append(owned)
+    return lifecycle.LifecycleGraph(events, tuple(edges), tuple(pools), tuple(reservations))
+
+
+def _complete_set_reservation(gid, pool_id):
+    return lifecycle.Reservation(
+        f"{pool_id}/{gid}", pool_id, 1, lifecycle.element_event(gid, "FORM"), lifecycle.element_event(gid, "STRIP")
+    )

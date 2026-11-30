@@ -1412,12 +1412,38 @@
           "items": {
             "$ref": "#/$defs/pool"
           }
+        },
+        "stop_end_bundles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stop_end_bundle"
+          }
         }
       },
       "required": [
         "source_sha256",
         "storeys",
         "elements"
+      ]
+    },
+    "stop_end_bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "element_global_id": {
+          "$ref": "#/$defs/global_id"
+        },
+        "owner_pool_id": {
+          "$ref": "#/$defs/text"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "element_global_id",
+        "owner_pool_id",
+        "provenance"
       ]
     }
   }

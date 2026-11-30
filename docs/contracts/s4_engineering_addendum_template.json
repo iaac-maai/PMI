@@ -1,0 +1,232 @@
+{
+  "template_version": "pmi-s4-engineering-addendum/1",
+  "scope": "hypothetical_fixture_only",
+  "real_project_eligible": false,
+  "execution_authorized": false,
+  "approval_state": "PENDING",
+  "instructions": "Return only the applicable grouped declarations. Keep null values unresolved. Use the candidate GlobalIds and interface IDs. Preserve source references and distinguish hypothetical declarations from physical design decisions.",
+  "fields": [
+    {
+      "path": "concrete_specification.specification_id",
+      "type": "string",
+      "unit": null,
+      "applies": "V1 and V2",
+      "permitted": "Nonempty common identifier, or separate declaration if specifications differ",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.design_code_designation.value",
+      "type": "string",
+      "unit": null,
+      "applies": "V1 and V2",
+      "permitted": "Full declared design-code designation corresponding to C30/37",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.consistency.value",
+      "type": "string",
+      "unit": null,
+      "applies": "V1 and V2",
+      "permitted": "Declared consistency class",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.max_aggregate_mm.value",
+      "type": "number",
+      "unit": "mm",
+      "applies": "V1 and V2",
+      "permitted": "Finite and greater than zero",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.exposure_classes.value",
+      "type": "array of strings",
+      "unit": null,
+      "applies": "V1 and V2",
+      "permitted": "One or more declared exposure class codes",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.strength_correspondence_basis.value",
+      "type": "string",
+      "unit": null,
+      "applies": "V1 and V2",
+      "permitted": "Reasoned correspondence with reference, no assumed HA-30 equivalence",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.catalogue_selection.value",
+      "type": "object",
+      "unit": null,
+      "applies": "V1 and V2, by COL/BEAM/SLAB",
+      "permitted": "Explicit BCCA identifier for each named family, with catalogue evidence",
+      "value": null
+    },
+    {
+      "path": "concrete_specification.curing_method.value",
+      "type": "string",
+      "unit": null,
+      "applies": "V1 and V2",
+      "permitted": "Method with conditions in separate intake field",
+      "value": null
+    },
+    {
+      "path": "intake.curing.conditions_assumed",
+      "type": "object or text",
+      "unit": null,
+      "applies": "V1 and V2, by family when needed",
+      "permitted": "Specific assumed conditions; report temperature unit if supplied",
+      "value": null
+    },
+    {
+      "path": "intake.release.criterion",
+      "type": "object",
+      "unit": null,
+      "applies": "V1 and V2, by family and side/soffit where distinct",
+      "permitted": "Declared time-based criterion or strength criterion with value and unit; placeholders are software-only",
+      "value": null
+    },
+    {
+      "path": "versions.<version>.elements.<global_id>.specification_id",
+      "type": "string",
+      "unit": null,
+      "applies": "Each in-scope V1/V2 element",
+      "permitted": "Must reference the declared specification",
+      "value": null
+    },
+    {
+      "path": "versions.<version>.elements.<global_id>.<declaration>.provenance",
+      "type": "object",
+      "unit": null,
+      "applies": "Each unresolved declaration",
+      "permitted": "declared_by, declared_on (ISO date), evidence_ref, input_state hypothetical_fixture and approval_state PENDING",
+      "value": null
+    },
+    {
+      "path": "versions.<version>.holds.<element>-inspection.hours_basis.value",
+      "type": "enum",
+      "unit": null,
+      "applies": "Every V1/V2 inspection hold",
+      "permitted": [
+        "inspector_working_time",
+        "elapsed_hold"
+      ],
+      "value": null
+    },
+    {
+      "path": "versions.<version>.holds.<element>-inspection.duration_hours.value",
+      "type": "number",
+      "unit": "h",
+      "applies": "Every V1/V2 inspection hold",
+      "permitted": "Finite and greater than zero for substantive intake",
+      "value": null
+    },
+    {
+      "path": "versions.<version>.holds.<element>-inspection.criterion.value",
+      "type": "string or object",
+      "unit": null,
+      "applies": "Every V1/V2 inspection hold",
+      "permitted": "Nonempty condition and evidence",
+      "value": null
+    },
+    {
+      "path": "versions.<version>.holds.<element>-strip.duration_hours.value | intake.strip.<element>.productivity",
+      "type": "number or object",
+      "unit": "h or m2/crew_h",
+      "applies": "Every V1/V2 STRIP, grouping permitted with explicit element applicability",
+      "permitted": "Positive explicit effort, or positive productivity with area basis. Mark whether bundled stop-end work is covered.",
+      "value": null
+    },
+    {
+      "path": "joint_preparation.<interface_id>.method",
+      "type": "string",
+      "unit": null,
+      "applies": "Each declared V1/V2 interface or explicit group",
+      "permitted": "Nonempty preparation method",
+      "value": null
+    },
+    {
+      "path": "joint_preparation.<interface_id>.effort",
+      "type": "object",
+      "unit": "crew_h or m2/crew_h",
+      "applies": "Each declared V1/V2 interface or explicit group",
+      "permitted": "basis explicit_effort or productivity, value greater than zero, matching unit",
+      "value": null
+    },
+    {
+      "path": "joint_preparation.<interface_id>.inspection",
+      "type": "object",
+      "unit": null,
+      "applies": "Each declared V1/V2 interface or explicit group",
+      "permitted": "Nonempty condition and evidence_ref; include continuity details in the method or accompanying evidence",
+      "value": null
+    },
+    {
+      "path": "joint_preparation.<interface_id>.dependencies",
+      "type": "object",
+      "unit": null,
+      "applies": "Each declared V1/V2 interface",
+      "permitted": "Explicit after endpoint POUR, RELEASE or STRIP and before endpoint FORM or POUR on distinct declared elements",
+      "value": null
+    },
+    {
+      "path": "joint_preparation.<interface_id>.provenance",
+      "type": "object",
+      "unit": null,
+      "applies": "Each declared V1/V2 interface or explicit group",
+      "permitted": "Declarer, ISO date, evidence_ref, hypothetical_fixture, PENDING",
+      "value": null
+    },
+    {
+      "path": "intake.dependency_candidates.<link>.lag_minutes",
+      "type": "number",
+      "unit": "min",
+      "applies": "Each named V1/V2 link including four V2 stop-end removals",
+      "permitted": "Finite and nonnegative; zero additional elapsed lag is proposed only for the V2 stop-end links",
+      "value": null
+    },
+    {
+      "path": "intake.dependency_candidates.<link>.lag_basis",
+      "type": "enum",
+      "unit": null,
+      "applies": "Each named V1/V2 link",
+      "permitted": [
+        "elapsed",
+        "working"
+      ],
+      "value": null
+    },
+    {
+      "path": "intake.dependency_candidates.<link>.provenance",
+      "type": "object",
+      "unit": null,
+      "applies": "Each named V1/V2 link",
+      "permitted": "Confirm declared_by, ISO date, evidence_ref and version applicability",
+      "value": null
+    },
+    {
+      "path": "versions.<version>.resources.READY-MIX.capacity.state",
+      "type": "enum",
+      "unit": null,
+      "applies": "Both versions",
+      "permitted": "Confirm v5's explicit UNCONSTRAINED decision; FINITE for declared capacity or MISSING when undecided",
+      "value": null
+    },
+    {
+      "path": "intake.concrete_supply.throughput_m3_per_h",
+      "type": "number",
+      "unit": "m3/h",
+      "applies": "Where a finite delivery constraint applies",
+      "permitted": "Finite and greater than zero; retain MISSING where no numeric finding is supplied",
+      "value": null
+    },
+    {
+      "path": "intake.staged_supply_or_restart",
+      "type": "object",
+      "unit": null,
+      "applies": "Both versions or explicit per-version applicability",
+      "permitted": "Explicit manual-handling, batch, staged-supply or restart rule with quantities, units and evidence where applicable",
+      "value": null
+    }
+  ]
+}

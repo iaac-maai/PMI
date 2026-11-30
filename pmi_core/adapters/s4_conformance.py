@@ -1,5 +1,6 @@
 """Check the PMI-side boundary before handing hypothetical output to Ahmed's S4 adapter."""
 
+from copy import deepcopy
 from datetime import datetime
 from math import isfinite
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -61,3 +62,31 @@ def schedule_issues(schedule, manifest, *, source_sha256, approval_ids, known_gl
     if not isinstance(schedule.get("capacity_checks"), list):
         issues.append("CAPACITY_CHECKS_MISSING")
     return issues
+
+
+def with_capacity_display(adapted, schedule):
+    """Pass audited capacity data through to a compatible S4 summary without mutating it."""
+    rows = schedule.get("capacity_checks")
+    summary = adapted.get("summary")
+    if (adapted.get("status") != "AVAILABLE" or not isinstance(summary, dict) or not isinstance(rows, list)
+            or not summary.get("source_ifc_sha256")
+            or summary["source_ifc_sha256"] != schedule.get("source_ifc_sha256")):
+        return adapted
+    resource_input = deepcopy(summary.get("resource_input") or {})
+    if not isinstance(resource_input, dict):
+        resource_input = {}
+    for check in rows:
+        if not isinstance(check, dict) or check.get("status") != "PASS":
+            continue
+        rid, periods = check.get("resource_id"), check.get("capacity_periods")
+        if not isinstance(rid, str) or not isinstance(periods, list) or not periods:
+            continue
+        capacities = [p.get("capacity") if isinstance(p, dict) else None for p in periods]
+        if not all(type(c) in (int, float) and isfinite(c) and c >= 0 for c in capacities):
+            continue
+        if all(c == capacities[0] for c in capacities):
+            item = resource_input.setdefault(rid, {})
+            if isinstance(item, dict) and item.get("capacity") is None:
+                item["capacity"] = capacities[0]
+    return {**adapted, "summary": {**summary, "resource_input": resource_input,
+                                  "capacity_checks": deepcopy(rows)}}

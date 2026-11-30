@@ -67,6 +67,88 @@ class MultistoreyTests(unittest.TestCase):
         self.assertEqual(len(after), 2)
         self.assertFalse(before & after)
 
+    def test_legacy_cr05_package_semantics_match_with_normalized_ids(self):
+        from pmi_core.adapters.ifc import import_ifc
+        from pmi_core.construction.engine import build_construction
+        from pmi_core.construction.library import load_library
+
+        designation = "Cast-in-place concrete"
+        model = ifcopenshell.open(str(self.source))
+        model.by_type("IfcMaterial")[0].Name = designation
+        model.write(str(self.source))
+        self.register["source_sha256"] = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        self.document["concrete_specification"]["strength_designation"] = designation
+        for element in self.register["elements"].values():
+            element["material_name"] = designation
+
+        imported = import_ifc(self.source, project_id="synthetic-t12-oracle")
+        self.assertTrue(imported.is_valid, imported.issues)
+        legacy = build_construction(imported, load_library(),
+                                    sequences={e.id: "cage_first" for e in imported.elements})
+        proposed = self.qualify()
+        self.assertEqual(proposed["source_issues"], [])
+        self.assertEqual(len(legacy["packages"]), len(proposed["packages"]))
+        proposed_activities = [a for pkg in proposed["packages"] for a in pkg["activities"]]
+        self.assertEqual({pkg["evidence_rule_id"] for pkg in proposed["packages"]}, {"CR05"})
+        fields = ("work_item", "kind", "schedulable")
+        def activities(rows):
+            return sorted(tuple(a[k] for k in fields) + (tuple(a["required_input_ids"]),) for a in rows)
+        def edges(rows, nodes):
+            index = {a["id"]: a["work_item"] for a in nodes}
+            return sorted((index[e["predecessor_id"]], index[e["successor_id"]],
+                           e["rule_id"], e["relation"], e["state"], e["option"] or "") for e in rows)
+        self.assertEqual(activities(legacy["activities"]), activities(proposed_activities))
+        self.assertEqual(edges(legacy["dependencies"], legacy["activities"]),
+                         edges(proposed["dependencies"], proposed_activities))
+
+    def test_legacy_three_family_package_activity_equivalence(self):
+        from pmi_core.adapters.ifc import import_ifc
+        from pmi_core.construction.engine import build_construction
+        from pmi_core.construction.library import load_library
+        from research.implementation.stage5_2.create_frame import create_frame
+
+        path = self.source.with_name("three-family.ifc")
+        create_frame(path)
+        ifc = ifcopenshell.open(str(path))
+        ifc.by_type("IfcBuildingStorey")[0].Elevation = 0.0
+        ifc.write(str(path))
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        storeys, elements = multistorey.read_source(path, digest)
+        doc = b.valid_document()
+        doc["concrete_specification"]["strength_designation"] = "Cast-in-place concrete"
+        prior = doc["versions"]["V1"]["elements"]
+        representative = {"COL": b.C1, "BEAM": b.B1, "SLAB": b.S1}
+        contract = {}
+        sequences = {}
+        for gid, raw in elements.items():
+            family = raw["family"]
+            item = dict(prior[representative[family]])
+            item.update({key: raw[key] for key in ("family", "storey_global_id", "material_name")})
+            item["support_boundary"] = b.missing("No engineering support declaration in this oracle fixture")
+            contract[gid] = item
+            sequences[gid] = item["package_sequence"]["value"]
+        doc["versions"] = {"V1": {"source_sha256": digest, "storeys": list(storeys.values()), "elements": contract}}
+
+        legacy_model = import_ifc(path, project_id="synthetic-three-family")
+        legacy = build_construction(legacy_model, load_library(),
+                                    sequences={e.id: sequences[e.global_id] for e in legacy_model.elements})
+        result = multistorey.qualify_multistorey(path, doc, "V1")
+        self.assertTrue(result["qualification_passed"], result["source_issues"])
+        self.assertEqual(sorted(r["family"] for r in legacy["packages"]), ["BEAM", "COL", "SLAB"])
+        self.assertEqual(sorted(r["family"] for r in result["packages"]), ["BEAM", "COL", "SLAB"])
+        proposed = [a for p in result["packages"] for a in p["activities"]]
+
+        def activity_signature(rows):
+            return sorted((a["work_item"], a["kind"], a["schedulable"], tuple(a["required_input_ids"])) for a in rows)
+
+        def link_signature(snapshot, rows):
+            ids = {a["id"]: a["work_item"] for a in rows}
+            return sorted((ids[e["predecessor_id"]], ids[e["successor_id"]],
+                           e["rule_id"], e["relation"], e["state"]) for e in snapshot["dependencies"])
+
+        self.assertEqual(activity_signature(legacy["activities"]), activity_signature(proposed))
+        self.assertEqual(link_signature(legacy, legacy["activities"]), link_signature(result, proposed))
+
     def test_storey_and_source_mismatches_stop_package_candidates(self):
         self.register["elements"][b.C2]["storey_global_id"] = self.register["storeys"][0]["storey_global_id"]
         result = self.qualify()

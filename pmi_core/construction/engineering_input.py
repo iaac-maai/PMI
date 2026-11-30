@@ -252,6 +252,13 @@ class Hold:
 
 
 @dataclass(frozen=True)
+class StopEndBundle:
+    element_global_id: str
+    owner_pool_id: str
+    provenance: Provenance | None
+
+
+@dataclass(frozen=True)
 class VersionInput:
     label: str
     source_sha256: str
@@ -261,6 +268,7 @@ class VersionInput:
     contact_evidence: tuple
     holds: tuple
     resources: tuple
+    stop_end_bundles: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -929,9 +937,38 @@ def _dependency_pairs(relationships):
                    element_event(rel.supported_global_id, rel.dependency.successor_event))
 
 
+def _parse_stop_end_bundles(ctx, raw, path, elements, resources):
+    if not isinstance(raw, list):
+        ctx.add("INVALID_TYPE", path, "Expected a list of stop-end bundle declarations.")
+        return ()
+    formwork_pools = {pool.pool_id for pool in resources if pool.category == "formwork_sets"}
+    bundles = {}
+    for i, row in enumerate(raw):
+        rpath = f"{path}[{i}]"
+        if _obj(ctx, row, rpath, required=("element_global_id", "owner_pool_id", "provenance")) is None:
+            continue
+        gid, owner = row.get("element_global_id"), row.get("owner_pool_id")
+        provenance = _provenance(ctx, row.get("provenance", _ABSENT), _join(rpath, "provenance"))
+        if not isinstance(gid, str) or gid not in elements:
+            ctx.add("UNKNOWN_ELEMENT", _join(rpath, "element_global_id"), "Bundle refers to an unknown element.")
+            continue
+        if not isinstance(owner, str) or owner not in formwork_pools:
+            ctx.add("INVALID_BUNDLE_OWNER", _join(rpath, "owner_pool_id"), "Owner must be a declared formwork pool.")
+            continue
+        if gid in bundles:
+            ctx.add("DUPLICATE_STOP_END_OWNER", rpath, "An element can have only one stop-end owner.")
+            continue
+        quantities = (row.temporary_stop_end_m2 for row in elements[gid].formwork.values())
+        if not any(q.state == "PROVIDED" and _is_number(q.value) and q.value > 0 for q in quantities):
+            ctx.add("STOP_END_QUANTITY_REQUIRED", rpath, "Bundle must carry a separately declared positive stop-end area.")
+            continue
+        bundles[gid] = StopEndBundle(gid, owner, provenance)
+    return tuple(bundles.values())
+
+
 def _parse_version(ctx, label, raw, path, scenario_ids, spec_id):
     if _obj(ctx, raw, path, required=("source_sha256", "storeys", "elements"),
-            optional=("support_relationships", "contact_evidence", "holds", "resources")) is None:
+            optional=("support_relationships", "contact_evidence", "holds", "resources", "stop_end_bundles")) is None:
         return None
     sha = raw.get("source_sha256")
     if "source_sha256" in raw and (not isinstance(sha, str) or not SHA256.match(sha)):
@@ -974,7 +1011,13 @@ def _parse_version(ctx, label, raw, path, scenario_ids, spec_id):
             if set(given) != needed or len(set(given.values())) != len(given):
                 ctx.add("PROP_SET_COVERAGE_INCOMPLETE", _join(_join(path, "resources"), pool.pool_id),
                         "The prop-set abstraction must give every prop-requiring element its own set and nothing else.")
-    return VersionInput(label, sha, storeys, elements, relationships, contacts, holds, resources)
+    props = [p for p in resources if p.category == "props"]
+    if len(props) > 1 and any(p.capacity.state == "SYNTHETIC_SET_PER_ELEMENT" for p in props):
+        ctx.add("DUPLICATE_PROP_COVERAGE", _join(path, "resources"),
+                "One opt-in per-element prop pool must own all abstract set allocations.")
+    bundles = _parse_stop_end_bundles(ctx, raw.get("stop_end_bundles", []),
+                                     _join(path, "stop_end_bundles"), elements, resources)
+    return VersionInput(label, sha, storeys, elements, relationships, contacts, holds, resources, bundles)
 
 
 # ---------------------------------------------------------------- public API
@@ -1121,6 +1164,7 @@ def readiness(model):
 
 def _readiness_version(add, base, version, primary):
     stop_end_demand = props_demand = False
+    bundled_stop_ends = {b.element_global_id for b in version.stop_end_bundles}
     for gid, element in sorted(version.elements.items()):
         path = f"{base}.elements.{gid}"
         if element.specification_id is None:
@@ -1147,7 +1191,7 @@ def _readiness_version(add, base, version, primary):
                     if value.state == "MISSING":
                         add("FORMWORK_QUANTITY_MISSING", f"{path}.formwork.{primary}.{name}", f"{name} is MISSING.")
                     elif value.state == "PROVIDED" and name == "temporary_stop_end_m2" and _is_number(value.value) \
-                            and value.value > 0:
+                            and value.value > 0 and gid not in bundled_stop_ends:
                         stop_end_demand = True
         if element.reinforcement is None or element.reinforcement.total_kg.state == "MISSING" \
                 or element.reinforcement.boq_ref is None:

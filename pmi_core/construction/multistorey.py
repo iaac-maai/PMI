@@ -1,0 +1,184 @@
+"""Qualification and work-package candidates for the T12 research path."""
+
+from dataclasses import asdict
+from hashlib import sha256
+from pathlib import Path
+
+from pmi_core.bim.geometry_qualified import qualify_ifc_model
+from pmi_core.construction import engineering_input as engineering
+from pmi_core.construction import resource_lifecycle as lifecycle
+from pmi_core.construction.dependencies import dependency_issues, package_dependencies
+from pmi_core.construction.engine import OPERATIONS
+from pmi_core.construction.library import load_library
+from pmi_core.schemas.bim import stable_id
+
+IFC_FAMILIES = {"IfcColumn": "COL", "IfcBeam": "BEAM", "IfcSlab": "SLAB"}
+
+
+def read_source(path, expected_sha256):
+    """Read the exact registered IFC4 bytes and identify direct storey containment."""
+    import ifcopenshell
+    from ifcopenshell.util.element import get_material
+    from ifcopenshell.util.unit import calculate_unit_scale
+
+    data = Path(path).read_bytes()
+    if sha256(data).hexdigest() != expected_sha256:
+        raise ValueError("SOURCE_SHA_MISMATCH")
+    model = ifcopenshell.file.from_string(data.decode("utf-8"))
+    if model.schema != "IFC4":
+        raise ValueError("SOURCE_SCHEMA_UNSUPPORTED")
+    scale = calculate_unit_scale(model)
+    storeys = {}
+    for storey in model.by_type("IfcBuildingStorey"):
+        gid = storey.GlobalId
+        if not gid or gid in storeys:
+            raise ValueError("DUPLICATE_OR_MISSING_STOREY_GLOBALID")
+        storeys[gid] = {"storey_global_id": gid, "name": storey.Name,
+                       "elevation_m": storey.Elevation * scale if storey.Elevation is not None else None}
+    elements = {}
+    for element in model.by_type("IfcElement"):
+        gid = element.GlobalId
+        if not gid or gid in elements:
+            raise ValueError("DUPLICATE_OR_MISSING_GLOBALID")
+        containers = [r.RelatingStructure for r in element.ContainedInStructure]
+        if len(containers) != 1 or not containers[0].is_a("IfcBuildingStorey"):
+            raise ValueError(f"STOREY_CONTAINMENT_CONFLICT {gid}")
+        material = get_material(element)
+        elements[gid] = {
+            "name": element.Name, "storey_global_id": containers[0].GlobalId,
+            "family": IFC_FAMILIES.get(element.is_a()),
+            "material_name": material.Name if material is not None and material.is_a("IfcMaterial") else None,
+        }
+    return storeys, elements
+
+
+def qualify_multistorey(source, document, version, *, reservations=(), retention_edges=()):
+    """Build qualification evidence and untimed candidates from a single contract version."""
+    assessment = engineering.assess(document)
+    report = {
+        **assessment.to_dict(), "version": version, "inputs_ready": assessment.ready,
+        "qualification_passed": False, "ready": False, "execution_authorized": False,
+        "source_issues": [], "storeys": [], "packages": [], "dependencies": [],
+    }
+    if not assessment.validation.ok:
+        return report
+    contract = assessment.validation.model.versions.get(version)
+    if contract is None:
+        report["source_issues"].append("VERSION_NOT_DECLARED")
+        return report
+    report["source_sha256"] = contract.source_sha256
+    try:
+        storeys, elements = read_source(source, contract.source_sha256)
+    except (ValueError, RuntimeError, OSError) as exc:
+        report["source_issues"].append(str(exc))
+        return report
+
+    declared = {row.storey_global_id: row for row in contract.storeys}
+    if set(storeys) != set(declared):
+        report["source_issues"].append("STOREY_SET_MISMATCH")
+    else:
+        for gid, storey in storeys.items():
+            if asdict(declared[gid]) != storey:
+                report["source_issues"].append(f"STOREY_DEFINITION_CONFLICT {gid}")
+    if set(elements) != set(contract.elements):
+        report["source_issues"].append("ELEMENT_SET_MISMATCH")
+    for gid in sorted(set(elements) & set(contract.elements)):
+        for field, code in (("storey_global_id", "STOREY_CONTAINMENT_CONFLICT"),
+                            ("family", "FAMILY_CONFLICT"), ("material_name", "STRENGTH_MISMATCH")):
+            if elements[gid][field] != getattr(contract.elements[gid], field):
+                report["source_issues"].append(f"{code} {gid}")
+    if report["source_issues"]:
+        return report
+
+    geometry = qualify_ifc_model(source, include_pairs=True)
+    if geometry["source_sha256"] != contract.source_sha256 or not geometry["pairs"]["qualified"]:
+        report["source_issues"].append("GEOMETRY_NOT_QUALIFIED")
+        return report
+    for gid, storey in sorted(storeys.items()):
+        report["storeys"].append({**storey, "source_sha256": contract.source_sha256,
+                                  "pmi_storey_id": stable_id(contract.source_sha256, gid),
+                                  "element_global_ids": sorted(
+                                      k for k, e in elements.items() if e["storey_global_id"] == gid)})
+    library = load_library()
+    specification = assessment.validation.model.concrete_specification
+    report["catalogue_issues"] = _catalogue_issues(contract, specification, library)
+    report["qualification_passed"] = not report["catalogue_issues"]
+    if report["catalogue_issues"]:
+        return report
+    report["packages"], report["dependencies"] = _packages(contract, storeys, geometry, library)
+    report["support_relationships"] = [asdict(row) for row in contract.support_relationships]
+    report["dependency_events"] = engineering.dependency_edges(contract)
+    report["holds"] = [asdict(row) for row in contract.holds]
+    report["resources"] = [asdict(row) for row in contract.resources]
+    if reservations or retention_edges:
+        graph = _lifecycle(contract, tuple(reservations), tuple(retention_edges))
+        report["resource_lifecycle"] = asdict(lifecycle.analyze(graph))
+    return report
+
+
+def _catalogue_issues(contract, specification, library):
+    if specification is None or specification.catalogue_selection.state != "PROVIDED":
+        return []
+    designation = specification.design_code_designation.value
+    issues = []
+    if not designation:
+        return ["DESIGNATION_MISSING_FOR_CATALOGUE_SELECTION"]
+    for family in sorted({element.family for element in contract.elements.values()}):
+        code = specification.catalogue_selection.value.get(family)
+        if code is None:
+            continue  # the engineering assessment already reports the missing family
+        row = library.tables["catalogue"].get((f"{family}-CONC", code))
+        if row is None or designation not in row["bcca_summary"].split() or row["bcca_unit"] != "m3":
+            issues.append(f"CATALOGUE_GRADE_MISMATCH {family} {code}")
+    return issues
+
+
+def _packages(contract, storeys, geometry, library):
+    packages, edges = [], []
+    for gid, element in sorted(contract.elements.items()):
+        route = engineering.route_construction_method(element)
+        if not route.candidate:
+            continue
+        sid = element.storey_global_id
+        pid = stable_id(contract.source_sha256, gid, "T12", element.family)
+        activities = {op: stable_id(pid, op) for op in OPERATIONS}
+        package = {
+            "id": pid, "status": "candidate", "element_global_id": gid, "family": element.family,
+            "storey_global_id": sid, "storey_name": storeys[sid]["name"],
+            "pmi_storey_id": stable_id(contract.source_sha256, sid),
+            "source_sha256": contract.source_sha256, "strength_designation": route.strength_designation,
+            "construction_method": route.method, "method_provenance": asdict(element.construction_method.provenance),
+            "evidence_rule_id": route.evidence_rule_id, "routing_rule_id": route.routing_rule_id,
+            "approval_state": "PENDING",
+            "pending_approval_ids": [*route.pending_approval_ids,
+                                     *(["AP-CR13"] if element.family == "SLAB" else [])],
+            "specification_id": element.specification_id,
+            "formwork": {scenario: asdict(quantity) for scenario, quantity in element.formwork.items()},
+            "reinforcement": asdict(element.reinforcement) if element.reinforcement else None,
+            "geometry_volume_m3": geometry["elements"][gid]["qualified_volume_m3"],
+            "activities": [{"id": activities[op], "work_item": suffix if op in ("cure", "strip")
+                            else f"{element.family}-{suffix}", "quantity_basis": basis, "unit": unit,
+                            "required_input_ids": list(inputs)}
+                           for op, (suffix, _, basis, unit, inputs) in OPERATIONS.items()],
+        }
+        packages.append(package)
+        edges.extend(package_dependencies(activities, element.family, library, element.package_sequence.value, None))
+    issues = dependency_issues([a["id"] for p in packages for a in p["activities"]], edges)
+    if issues:
+        raise ValueError(f"Invalid package dependency graph: {issues}")
+    return packages, edges
+
+
+def _lifecycle(contract, reservations, retention_edges):
+    events = tuple(lifecycle.element_event(gid, event)
+                   for gid in sorted(contract.elements) for event in lifecycle.EVENT_NAMES)
+    edges = [edge for gid in sorted(contract.elements) for edge in lifecycle.chain_edges(gid)]
+    edges.extend((row["predecessor"], row["successor"]) for row in engineering.dependency_edges(contract))
+    edges.extend(retention_edges)
+    pools = []
+    for pool in contract.resources:
+        capacity = pool.capacity
+        value = (capacity.count if capacity.state == "FINITE" else None if capacity.state == "UNCONSTRAINED"
+                 else lifecycle.MISSING)
+        pools.append(lifecycle.ResourcePool(pool.pool_id, value))
+    return lifecycle.LifecycleGraph(events, tuple(edges), tuple(pools), reservations)

@@ -1,0 +1,22 @@
+{
+  "registration_version": "pmi-s4-source-registration/1",
+  "scope": "hypothetical_fixture_only",
+  "purpose": "option_a_compatibility_testing",
+  "real_project_eligible": false,
+  "execution_authorized": false,
+  "g2_checkpoint": "9e595cedd1f6f90fb4854327b1f531bd7ec726f7",
+  "verified_checkout_autocrlf": [
+    true,
+    false
+  ],
+  "sources": {
+    "V1": {
+      "path": "research/teammateA_handover/latest_speckle_transfer/15_S4_Computational_IFC/ifc/S4_V1_computational_IFC4.ifc",
+      "sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109"
+    },
+    "V2": {
+      "path": "research/teammateA_handover/latest_speckle_transfer/15_S4_Computational_IFC/ifc/S4_V2_computational_IFC4.ifc",
+      "sha256": "bb97ad7012741bce0fb72627d82c0a6c989e6ae0a5c3831276b2d0da08319cbc"
+    }
+  }
+}

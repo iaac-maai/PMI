@@ -181,3 +181,4 @@ The result is reported as `CPSAT_DATE_DRIFT_VALID_ALTERNATIVE` or `CPSAT_DATE_DR
 - **Temporary paths.** URIs are matched literally. A temporary directory path that needs percent-encoding in a file URI would fail loudly (`R1_UNEXPECTED_EVIDENCE_REFERENCE`), not silently.
 - **Drift fixture.** The CP-SAT drift tests use mutated copies of the fresh run. In the three freeze runs and in the test runs so far, CP-SAT dates have been identical.
 - **Legacy discovery.** `discover -s tests` also collects this module, which starts one pipeline run. It is not part of the 83-test accepted baseline.
+D13: Nine-element scheduling execution is not authorized. This reference covers only the Speckle-milestone 3-element synthetic frame and authorizes nothing beyond it.

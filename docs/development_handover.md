@@ -17,6 +17,11 @@ A running record of development on the `development/pmi-autonomous` branch: comm
 | 2026-11-29 | `0d60e44` | `docs/development_handover.md` | Additive protected-manifest update for the authorized teammate deliveries; M-A Option A (test-only), verifier-report storage and T04/T06 re-scope decisions. | 324 additions checked against the supplied hashes; 83/83 `COMPLETE_BASELINE_PASS` (2,203 files). Documentation only. |
 | 2026-11-29 | `afd11e9` | `guid_audit.py`, `test_guid_audit.py`, M5 handover, 2 verifier reports | T02: offline M5 GUID set audit. | 45/45 in both environments; verifier PASS after condition closure; 83/83 baseline. |
 | 2026-11-29 | `5eb71d6` | `link_table.py`, `test_link_table.py`, M4-A contract, verifier report | T03: offline M4-A link-table contract and validator. | 91/91 in both environments, 0 skipped; verifier PASS after condition closure; 83/83 baseline. |
+| 2026-11-29 | `046429f`, `74227b1`, `defc09a`, `6966e12`, `b3e1bba`, `24ff2f6` | docs | T01 run-book and rehearsal; decisions D1–D13; T09/T12 assessments and the implementation plan; Phase 0 recovery proposal; Nandini request; T09 boundary-rule corrections. | Verifier reviews in `docs/verification/`. T09 READY FOR IMPLEMENTATION. Documentation only. |
+| 2026-11-29 | `f45eb0c`…`fe42aff` (lead) | teammate deliveries | The lead committed the S3/S4 deliveries and fast-forwarded the development branch to `fe42aff`. `main` = `origin/main` = `fe42aff` (pushed by the lead outside the autonomous session). | Branch recovery verified; no autonomous change on `main`. |
+| 2026-11-29 | `08d1b34` | verifier activation report | Safeguard-activation probe report committed separately. | — |
+| 2026-11-29 | `540482f` (lead) | `.gitattributes` + 118 delivery files | G2b: narrow `-text` rule; 89 files restored from the verified ZIPs; 113 CRLF originals re-stored byte-exactly; 4 S4 SVGs and Nandini's workbook added. | 320/320 ZIP members exact in blobs, working tree and fresh clones (`core.autocrlf` true and false); 83/83. |
+| 2026-11-30 | `a0d179e` | `tests/reference_outputs/three_element_frame/*`, `tests/test_reference_three_element_frame.py` | P0.2: frozen 3-element reference framework (13 byte-exact, 14 normalized under R1–R3; negative controls; CP-SAT drift classification). | 17/17; verifier CONDITIONAL PASS, V1 (D13 statement) closed by the lead in `87e88d4`. |
 
 Each commit's row is added in the working tree right after that commit and is committed with the next checkpoint, because a commit cannot record its own hash.
 
@@ -31,6 +36,7 @@ The accepted 83/83 baseline (2026-11-29) is the reference for all future develop
 | 2026-11-29 | `1087229` | Full accepted set | 83/83 OK | Baseline. Working tree unchanged by the run. |
 | 2026-11-29 | `ca4866e` (activation) | Full accepted set | 83/83, `COMPLETE_BASELINE_PASS` | First run with the corrected runner (exact 83, 0 skips, status and protected-file fingerprints unchanged; 1,879 files, the 21 untracked evidence paths identical). An earlier run in the same session reported FAIL because the independent verifier wrote its activation report into the repository during the run. That was the runner's change detection working correctly, not a test defect; the rerun with no concurrent agents passed. Registered hashes 9/9, with the documented G2 fresh-clone exception. |
 | 2026-11-29 | `26b414a` + working tree (manifest update) | Full accepted set | 83/83, `COMPLETE_BASELINE_PASS` | After the additive manifest update: 2,203 protected files match, the 21 original paths are identical, status unchanged. New-module suites (not part of the baseline): `test_guid_audit` 45/45 and `test_link_table` 91/91 in both `.venv` and `.venv-planning`. Registered hashes 9/9 with the G2 exception. |
+| 2026-11-30 | `87e88d4` + P0.1 active + manifest `8aadedad…` | Full accepted set + safeguards | 83/83, `COMPLETE_BASELINE_PASS` — **Phase 0 accepted** | 2,212 protected files match. Manifest delta from `fd959a94…` (backed up byte-exactly in `outputs/integrity_manifest_history/`) is exactly the 5 approved replacements + 9 approved additions. Provenance 9/9 + G2 exception. `guid_audit` 45/45 and `link_table` 91/91 (both environments); reference framework 17/17; guard 64 run (63 pass, 1 skipped: file symlinks need Developer Mode/admin on Windows); git hooks 10/10; runner and integrity 21/21. `main` = `origin/main` = `fe42aff`; stash unchanged; 21 original evidence paths identical. |
 
 ## Environment notes
 
@@ -106,6 +112,69 @@ Standing constraints: all 88 engineering approvals stay PENDING (75 register row
 
 At the end of each working session, update this section.
 
-**2026-11-29:** setup only; no application code changed.
-- **Done:** G1 fix, maintainer documentation, line-ending analysis, G2 handover and the 83/83 baseline.
-- **Next:** the authorized items at the top of [task_queue.md](task_queue.md), once the lead authorizes development.
+### 2026-11-30: Phase 0 accepted; start a fresh session for Phase 1
+
+**State.** Branch `development/pmi-autonomous` at the Phase 0 checkpoint (see the commit log). `main` = `origin/main` = `fe42aff`, untouched. The tooling configuration is frozen. P0.1 is active:
+- the four core files are protected (`pmi_core/bim/geometry.py`, `adapters/ifc.py`, `construction/classification.py`, `construction/engine.py`);
+- the frozen reference is protected (`tests/reference_outputs/**`, `tests/test_reference_three_element_frame.py`);
+- the branch safeguard is active;
+- subagents are denied approval-required files.
+
+Integrity manifest `8aadedad…` covers 2,212 files; backups are in `outputs/integrity_manifest_history/`. All 88 approvals PENDING, AP-TOL unset, M-A open (Option A for compatibility testing only), real-project eligibility false, **D13 in force: no nine-element estimation or scheduling**.
+
+**Done.**
+- **T02** M5 GUID audit and **T03** M4-A link table (verifier PASS).
+- **T01** run-book and rehearsal: documentation complete. The lead's manual walkthrough is in progress: M1 PASS, **M2 open**, waiting for the lead to confirm the COL-REBAR row click and the line `04 Jan, 08:00 – 04 Jan, 08:25 CET`. Log: `docs/demo_walkthrough_2026-11-29.md`.
+- **T09** (READY FOR IMPLEMENTATION) and **T12** assessments.
+- **G2b** teammate byte integrity.
+- **P0.1** protection, **P0.2** frozen reference, and the combined manifest.
+
+**Open approvals and blockers.**
+- B3b: Nandini's engineering inputs. The request `docs/handover/2026-11-29_Nandini_engineering_decision_request.md` is ready for the lead to forward.
+- B3c / D13: nine-element scheduling is not authorized.
+- B4: G2 (`speckle_frame.ifc` committed bytes). B6: S4 hash registration after G2.
+- B5: Ahmed's manual viewer protocols not run.
+- Deferred by the lead: usage proposals E and F (agent `model:` fields; narrowing guard false positives).
+
+**Phase 1 objective** (T09, approved decisions D1 and D12): new modules `pmi_core/bim/geometry_qualified.py` and `pmi_core/bim/solid_intersection.py`, with no edits to the protected core files.
+- **Qualified closed-polyhedron volume:** closure, orientation, manifold and single-shell checks; no near-duplicate vertices; non-degenerate triangles; no self-intersection.
+- **Intersection:** bbox broad phase, then a narrow phase under the single coincidence rule C (ε_L = 1e-6 m, applied to plane merge, cell split, broad phase, coplanarity and clip box). Classes: DISJOINT / CONTACT_FACE / CONTACT_EDGE_OR_POINT / OVERLAP. τ_V is a reported flag only.
+- **Acceptance** (`docs/proposals/T09_geometry_assessment_and_proposal.md` §6–§7):
+  - S4 V1 and V2 qualify, with 0 overlaps;
+  - the S1 originals are refused, with exactly 20 overlaps each;
+  - the controls N1–N11 and M1–M8 behave as specified;
+  - §7 item 2a boundary tests at d = ε_L exactly and ±10 %, applied to the achieved d, with the thin-cell fixture ≈ 2.025e-7 m³ classed OVERLAP;
+  - OpenCASCADE cross-checks in tests, including both S4 models;
+  - verifier notes N2–N4 and NF14–NF16 carried into the tests as acceptance criteria;
+  - R0, the 3-element reference (17/17) and the 83/83 baseline unchanged;
+  - one independent verifier review.
+
+  Phase 2 (T12) follows the same pattern.
+
+**Approved resource-efficient strategy** (lead, 2026-11-30):
+- per-call agent models: Sonnet for routine work, Opus for complex geometry and maths and for critical verification, Haiku for light checks;
+- sequential by default;
+- one full review per deliverable, plus targeted closure checks for blocking findings only;
+- concise reports, with evidence in files;
+- fresh sessions at milestones.
+
+**Recommended models.**
+
+| Task | Model |
+|---|---|
+| Phase 1 geometry core (narrow phase, rule C, self-intersection) | Opus |
+| Phase 1 test scaffolding and fixtures | Sonnet |
+| Phase 1 verifier review | Opus |
+| Phase 2 T12 implementation | Sonnet |
+| Phase 2 review | Opus |
+| T04′ conformance, T11 proposal, T06′ ADR (web access allowed), T13 intake | Sonnet |
+| Status, hash and inventory checks; closure re-checks | Haiku |
+| Lead session | Sonnet by default; switch to Opus for the Phase 1 design of rule C and the narrow phase |
+
+**Exact next action.** In a fresh session on `development/pmi-autonomous`:
+1. Read this section and the T09 proposal §5.3–§7.
+2. Write the Phase 1 tests first: fixtures, controls, and the 2a boundary table.
+3. Implement `pmi_core/bim/geometry_qualified.py`, then `solid_intersection.py`.
+4. Run the new tests, the reference test and `run_baseline.py`.
+5. Request one Opus verifier review.
+6. Commit.

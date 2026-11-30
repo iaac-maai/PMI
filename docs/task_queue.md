@@ -93,7 +93,7 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 
 ### T09 · P0 (priority 1) · Geometry assessment and implementation proposal
 
-- **Status:** in progress (approved 2026-11-29; D1 and D12).
+- **Status:** assessment done (`24ff2f6`, verifier READY FOR IMPLEMENTATION). **Phase 1 implementation is next**, in a fresh session (see the session handover in `docs/development_handover.md`).
 - **Owner:** BIM/Speckle specialist (assessment); lead developer (implementation).
 - **Dependencies:** Ahmed's S4 package (read only).
 - **Scope:** reproduce, independently, the V1/V2 geometry facts (non-convex V2 columns, the 50 mm projection, the bbox guard). Propose a qualified non-convex volume and solid-intersection method behind a **new** entry point (R0 behaviour unchanged), with the computational tolerance of D12 (units, numerical precision, kernel; separate from AP-TOL), bboxes as the broad phase, and negative controls. Ahmed's envelope and geometry are not modified.
@@ -152,3 +152,6 @@ Prioritized work for `development/pmi-autonomous`, created 2026-11-29. Status va
 | 2026-11-29 | 83/83 regression baseline recorded | [test_baseline.md](test_baseline.md) |
 | 2026-11-29 | T02 M5 GUID set audit | `afd11e9`; [verifier reports](verification/) |
 | 2026-11-29 | T03 M4-A link-table contract and validator | `5eb71d6`; [verifier reports](verification/) |
+| 2026-11-29 | G2b teammate-delivery byte integrity (`.gitattributes -text`, restoration from the ZIPs) | `540482f` (lead) |
+| 2026-11-30 | P0.2 frozen 3-element reference framework | `a0d179e`, `87e88d4` |
+| 2026-11-30 | **Phase 0 accepted**: P0.1 protection active, combined manifest `8aadedad…`, 83/83 `COMPLETE_BASELINE_PASS` | [handover log](development_handover.md) |

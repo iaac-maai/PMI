@@ -12,6 +12,7 @@ from pmi_core.construction.classification import classify
 from pmi_core.construction.dependencies import dependency_issues, package_dependencies
 from pmi_core.construction.engine import OPERATIONS
 from pmi_core.construction.library import load_library
+from pmi_core.construction.joint_preparation import package_joint_preparation
 from pmi_core.schemas.bim import stable_id
 
 IFC_FAMILIES = {"IfcColumn": "COL", "IfcBeam": "BEAM", "IfcSlab": "SLAB"}
@@ -54,7 +55,8 @@ def read_source(path, expected_sha256):
     return storeys, elements
 
 
-def qualify_multistorey(source, document, version, *, reservations=(), retention_edges=()):
+def qualify_multistorey(source, document, version, *, reservations=(), retention_edges=(),
+                         joint_preparation=None, required_interface_ids=()):
     """Build qualification evidence and untimed candidates from a single contract version."""
     assessment = engineering.assess(document)
     report = {
@@ -119,6 +121,7 @@ def qualify_multistorey(source, document, version, *, reservations=(), retention
     report["packages"], report["dependencies"] = _packages(
         contract, storeys, geometry, library, classifications)
     report["support_relationships"] = [asdict(row) for row in contract.support_relationships]
+    report["catalogue_options"] = _catalogue_options(report["packages"], library)
     report["dependency_events"] = engineering.dependency_edges(contract)
     report["holds"] = [asdict(row) for row in contract.holds]
     report["resources"] = [asdict(row) for row in contract.resources]
@@ -129,6 +132,15 @@ def qualify_multistorey(source, document, version, *, reservations=(), retention
              key: asdict(quantity.temporary_stop_end_m2)
              for key, quantity in contract.elements[bundle.element_global_id].formwork.items()}}
         for bundle in contract.stop_end_bundles]
+    if joint_preparation is not None or required_interface_ids:
+        report["joint_preparation"] = package_joint_preparation(
+            joint_preparation if joint_preparation is not None else [], contract, report["packages"],
+            required_interface_ids=required_interface_ids)
+        for package in report["packages"]:
+            package["joint_activity_ids"] = [
+                key for activity in report["joint_preparation"]["activities"]
+                if activity.get("package_id") == package["id"]
+                for key in (activity["id"], activity["inspection_activity_id"])]
     if reservations or retention_edges:
         try:
             graph = _lifecycle(contract, tuple(reservations), tuple(retention_edges))
@@ -184,6 +196,7 @@ def _packages(contract, storeys, geometry, library, classifications):
         activities = {op: stable_id(pid, op) for op in OPERATIONS}
         rules = classifications[gid]["rule_ids"]
         evidence_rule = "CR05" if "CR05" in rules else "CR06"
+        local_edges = package_dependencies(activities, element.family, library, element.package_sequence.value, None)
         package = {
             "id": pid, "status": "candidate", "element_global_id": gid, "family": element.family,
             "storey_global_id": sid, "storey_name": storeys[sid]["name"],
@@ -198,18 +211,30 @@ def _packages(contract, storeys, geometry, library, classifications):
             "formwork": {scenario: asdict(quantity) for scenario, quantity in element.formwork.items()},
             "reinforcement": asdict(element.reinforcement) if element.reinforcement else None,
             "geometry_volume_m3": geometry["elements"][gid]["qualified_volume_m3"],
-            "activities": [_activity(op, activities[op], element.family, approvals_by_item, rules)
+            "activities": [_activity(op, activities[op], element.family, approvals_by_item, rules, local_edges)
                            for op in OPERATIONS],
         }
         packages.append(package)
-        edges.extend(package_dependencies(activities, element.family, library, element.package_sequence.value, None))
+        edges.extend(local_edges)
     issues = dependency_issues([a["id"] for p in packages for a in p["activities"]], edges)
     if issues:
         raise ValueError(f"Invalid package dependency graph: {issues}")
     return packages, edges
 
 
-def _activity(operation, activity_id, family, approvals_by_item, rules):
+def _catalogue_options(packages, library):
+    by_work = {}
+    for (work, _), row in library.tables["catalogue"].items():
+        by_work.setdefault(work, []).append(row)
+    return [{**row, "activity_id": activity["id"], "work_item": activity["work_item"],
+             "edition": "BCCA2023_V02", "region": "Andalucia", "currency": "EUR",
+             "allocation_status": "pending_variant_and_measurement_approval"}
+            for package in packages for activity in package["activities"]
+            for row in by_work.get(activity["work_item"], ())
+            if row["bcca_unit"].replace(chr(178), "2") == activity["unit"]]
+
+
+def _activity(operation, activity_id, family, approvals_by_item, rules, edges):
     suffix, kind, basis, unit, input_ids = OPERATIONS[operation]
     work_item = suffix if operation in ("cure", "strip") else f"{family}-{suffix}"
     required = list(input_ids)
@@ -217,7 +242,17 @@ def _activity(operation, activity_id, family, approvals_by_item, rules):
         required.append("UI21")
     if work_item == "COL-CONC":
         required.append("UI22")
-    approval_keys = {*rules, "CR05", work_item}
+    dependency_rules = sorted({e["rule_id"] for e in edges
+                               if activity_id in (e["predecessor_id"], e["successor_id"])})
+    controls = {"rebar": ["DC05"], "form": ["DC02"], "place": ["DC03", "DC08"],
+                "cure": ["DC03"], "strip": ["DC01", "DC02"]}[operation]
+    if family == "SLAB":
+        controls.append("DC04")
+    if work_item in ("BEAM-CONC", "SLAB-CONC"):
+        controls.append("DC06")
+    if work_item in ("COL-CONC", "SLAB-CONC"):
+        controls.append("DC07")
+    approval_keys = {*rules, "CR05", work_item, *dependency_rules, *controls}
     if family == "SLAB":
         approval_keys.add("CR13")
     approvals = {approval for key in approval_keys for approval in approvals_by_item.get(key, ())}
@@ -225,7 +260,8 @@ def _activity(operation, activity_id, family, approvals_by_item, rules):
         approvals.add("AP-TOL")
     return {"id": activity_id, "work_item": work_item, "kind": kind, "quantity_basis": basis,
             "unit": unit, "required_input_ids": required, "schedulable": False,
-            "approval_state": "PENDING", "pending_approval_ids": sorted(approvals)}
+            "approval_state": "PENDING", "pending_approval_ids": sorted(approvals),
+            "dependency_rule_ids": dependency_rules, "control_ids": controls}
 
 
 def _lifecycle(contract, reservations, retention_edges):

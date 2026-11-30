@@ -149,6 +149,25 @@ class MultistoreyTests(unittest.TestCase):
         self.assertEqual(activity_signature(legacy["activities"]), activity_signature(proposed))
         self.assertEqual(link_signature(legacy, legacy["activities"]), link_signature(result, proposed))
 
+        def canonical_metadata(rows):
+            keys = ("work_item", "dependency_rule_ids", "control_ids", "pending_approval_ids")
+            return sorted(tuple(tuple(row[k]) if isinstance(row[k], list) else row[k] for k in keys) for row in rows)
+
+        def canonical_catalogue(rows):
+            import json
+            return sorted(json.dumps({k: v for k, v in row.items() if k != "activity_id"}, sort_keys=True)
+                          for row in rows)
+
+        self.assertEqual(canonical_metadata(legacy["activities"]), canonical_metadata(proposed))
+        self.assertEqual(canonical_catalogue(legacy["catalogue_options"]),
+                         canonical_catalogue(result["catalogue_options"]))
+        self.assertEqual(sorted((row["work_item"], str(row["basis"]), str(row["unit"]))
+                                for row in legacy["quantity_requirements"]),
+                         sorted((row["work_item"], str(row["quantity_basis"]), str(row["unit"]))
+                                for row in proposed))
+        self.assertEqual(sorted(round(row["geometry_volume_m3"], 6) for row in result["packages"]), [0.48, 0.8, 2.4])
+
+
     def test_storey_and_source_mismatches_stop_package_candidates(self):
         self.register["elements"][b.C2]["storey_global_id"] = self.register["storeys"][0]["storey_global_id"]
         result = self.qualify()

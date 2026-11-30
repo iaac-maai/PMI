@@ -139,6 +139,23 @@ class S4ConformanceTests(unittest.TestCase):
             finally:
                 browser.close()
 
+    def test_local_producer_bundle_passes_through_existing_ahmed_adapter(self):
+        from pmi_core.adapters.s4_handoff import load_renderer_bundle, offline_identity
+
+        crosswalk = S4 / "reports/S4_Identity_Crosswalk.csv"
+        identity = offline_identity(crosswalk.read_bytes(), {
+            version: {"source_sha256": next(iter(row["expected_sha256"])),
+                      "element_global_ids": row["by_gid"]}
+            for version, row in self.identity.items()})
+        fixture = S4 / "app/tests/fixtures/synthetic_schedules/V1/viewer.json"
+        (self.folder / "viewer.json").write_bytes(fixture.read_bytes())
+        self.adapt()
+        result = load_renderer_bundle("V1", self.folder, crosswalk, identity,
+                                      {approval["approval_id"] for approval in self.approvals}, self.adapter)
+        self.assertEqual(result["status"], "CONFORMANT")
+        self.assertEqual(result["viewer_payload"]["summary"]["capacity_checks"], [])
+        self.assertEqual(result["official_speckle_viewer"], "not_run")
+
     def test_legacy_fixture_source_is_rejected_by_both_boundaries(self):
         self.schedule["source_ifc_sha256"] = R0
         self.assertIn("SOURCE_HASH_MISMATCH", self.review())

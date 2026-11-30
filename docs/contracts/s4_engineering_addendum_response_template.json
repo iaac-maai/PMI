@@ -1,0 +1,19 @@
+{
+  "contract_version": "pmi-s4-engineering-addendum-response/1",
+  "workbook_sha256": "26d4bf437c0c42808f9977d0b957a51a612dd37efc2e343fc4dadc51daea18e6",
+  "bindings": {
+    "V1": {
+      "source_sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+      "candidate_sha256": "2f60422176f0515ad4b3881917a68fc3ecfee61102e92c048b935214870064ed"
+    },
+    "V2": {
+      "source_sha256": "bb97ad7012741bce0fb72627d82c0a6c989e6ae0a5c3831276b2d0da08319cbc",
+      "candidate_sha256": "2fc16e16cc0a540e7802114b6f85117deb005d8b620f2f4cf567772fec33abfb"
+    }
+  },
+  "shared_specification": null,
+  "element_declarations": [],
+  "links": {},
+  "joints": {},
+  "operating_inputs": {}
+}

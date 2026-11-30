@@ -190,3 +190,25 @@ Phase 1 (T09) code and tests are committed locally; see the commit log row. Veri
 - An untracked `workbooks/v3/PMI_S4_Hypothetical_Engineering_Config_v3.xlsx` under the teammate B `speckle_structural_test_01` folder appeared at 09:45 and makes `run_baseline.py` print FAIL (integrity ADDED). Origin unknown; not touched; manifest not re-recorded.
 - NF14–NF16 are cited but defined nowhere in the repository (verifier N8).
 - Known limits: genus 0, planar faces only; acute tips narrower than ε_L resolve to CONTACT_EDGE_OR_POINT (fail-open by design, exposed as `acute_tip_limit`); no scaling test beyond S4; mutation testing was by code reading only.
+
+### 2026-11-30 (evening): Nandini S4 addendum support package (Claude Code session)
+
+Reconciliation: HEAD and local `main` both at `a483a666`; stash@{0} intact. The nine-file Phase 2 review candidate matches its fingerprints (candidate JSON `16b7f160…`, eight LF hashes). The candidate files and `outputs/pmi_s4_v5_phase2/intake_report.json` (`20f74a9d…`) were read only. A stray untracked repo-root file, whose name is a mistyped worktree command for `PMI-main`, was left untouched.
+
+Deliverable: `docs/handover/nandini_s4_addendum_support/` (generator in `build/`). ZIP: `outputs/nandini_s4_addendum_support/PMI_S4_addendum_support_package_20261130.zip`, SHA-256 `b9c591a9df1972cb9827dd9ffe5f18cabf1127c8a4913b8bcf16ed78c7821bd8`, 23 entries.
+
+Checks:
+- Counts: V1 16 interfaces and 16 links; V2 24 interfaces and 20 links, 4 of them stop-end links.
+- Contract copies are byte-identical.
+- The example validates against the derived JSON Schema; an HA-25 code is refused.
+- Importer dry run on a detached copy: 46 ledger changes, base unchanged, 7/7 negative controls refused, 3/3 provenance examples accepted.
+- No S4 estimation, duration, cost, CPM or CP-SAT was run (D13).
+
+Findings for the lead:
+- **STRIP-F1**: HYP-FORM capacity is a headcount, but production treats one unit as one crew.
+- **STRIP-F2**: the `standard_and_bundled` area excludes ADD-COL-PANEL (0.18 m² per column).
+- **J-F1**: the eight V2 cap-face interfaces are not bound to a contact plane.
+- **C-F1**: catalogue codes are checked by pattern only.
+- **O-F1**: there is no restart field; inspection criterion is a production requirement but not a core blocker.
+
+Not committed (awaiting authorization).

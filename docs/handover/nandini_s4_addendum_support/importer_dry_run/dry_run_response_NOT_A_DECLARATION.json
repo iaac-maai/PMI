@@ -1,0 +1,273 @@
+{
+  "contract_version": "pmi-s4-engineering-addendum-response/1",
+  "workbook_sha256": "26d4bf437c0c42808f9977d0b957a51a612dd37efc2e343fc4dadc51daea18e6",
+  "bindings": {
+    "V1": {
+      "source_sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+      "candidate_sha256": "2f60422176f0515ad4b3881917a68fc3ecfee61102e92c048b935214870064ed"
+    },
+    "V2": {
+      "source_sha256": "bb97ad7012741bce0fb72627d82c0a6c989e6ae0a5c3831276b2d0da08319cbc",
+      "candidate_sha256": "2fc16e16cc0a540e7802114b6f85117deb005d8b620f2f4cf567772fec33abfb"
+    }
+  },
+  "shared_specification": {
+    "versions": [
+      "V1",
+      "V2"
+    ],
+    "value": {
+      "specification_id": "EXAMPLE-ONLY-SPEC",
+      "strength_designation": "C30/37",
+      "design_code_designation": {
+        "state": "PROVIDED",
+        "value": "EXAMPLE ONLY - replace with the full declared design-code designation",
+        "label": "PLACEHOLDER",
+        "provenance": {
+          "declared_by": "PMI structural example (not a declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "Structural example only; replace with the declaring document and section",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "consistency": {
+        "state": "MISSING",
+        "reason": "Example of an unresolved field: leave MISSING (or omit) until declared"
+      },
+      "max_aggregate_mm": {
+        "state": "PROVIDED",
+        "value": 1,
+        "label": "PLACEHOLDER",
+        "provenance": {
+          "declared_by": "PMI structural example (not a declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "Structural test value 1 mm shows the positive-number type only; it is not a proposal",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "exposure_classes": {
+        "state": "PROVIDED",
+        "value": [
+          "EXAMPLE-CLASS"
+        ],
+        "label": "PLACEHOLDER",
+        "provenance": {
+          "declared_by": "PMI structural example (not a declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "Structural example only; a non-empty list of declared exposure class codes",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "strength_correspondence_basis": {
+        "state": "MISSING",
+        "reason": "No C30/37 to HA-30 correspondence is assumed; declare a reasoned basis with reference or leave MISSING"
+      },
+      "curing_method": {
+        "state": "PROVIDED",
+        "value": "EXAMPLE ONLY - curing method name; conditions belong in operating_inputs.curing_conditions",
+        "label": "PLACEHOLDER",
+        "provenance": {
+          "declared_by": "PMI structural example (not a declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "Structural example only",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "catalogue_selection": {
+        "state": "PROVIDED",
+        "value": {
+          "COL": "05HHP99999",
+          "BEAM": "05HHP99999",
+          "SLAB": "05HHP99999"
+        },
+        "label": "PLACEHOLDER",
+        "provenance": {
+          "declared_by": "PMI structural example (not a declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "05HHP99999 is a pattern-valid code that does not exist in BCCA2023; replace with declared items",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "candidates": [
+        {
+          "code": "05HHP00103",
+          "designation": "HA-30",
+          "status": "CANDIDATE_ONLY",
+          "equivalence_to_strength_designation": "NOT_ASSUMED",
+          "provenance": {
+            "declared_by": "Nandini, v5 workbook delivery",
+            "declared_on": "2026-11-30",
+            "evidence_ref": "PMI_S4_Hypothetical_Engineering_Config_v5.xlsx Concrete_Spec!A2:D7",
+            "input_state": "hypothetical_fixture",
+            "approval_state": "PENDING",
+            "approval_ids": []
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "declared_by": "PMI structural example (not a declaration)",
+      "declared_on": "2026-11-30",
+      "evidence_ref": "Structural example of shared_specification; not for import as an engineering decision",
+      "input_state": "hypothetical_fixture",
+      "approval_state": "PENDING",
+      "approval_ids": []
+    }
+  },
+  "element_declarations": [
+    {
+      "versions": [
+        "V1",
+        "V2"
+      ],
+      "selector": {
+        "family": "COL"
+      },
+      "fields": {
+        "specification_id": "EXAMPLE-ONLY-SPEC"
+      },
+      "provenance": {
+        "declared_by": "PMI importer dry run (illustrative; not an engineering declaration)",
+        "declared_on": "2026-11-30",
+        "evidence_ref": "Dry run: specification applicability by family",
+        "input_state": "hypothetical_fixture",
+        "approval_state": "PENDING",
+        "approval_ids": []
+      }
+    },
+    {
+      "versions": [
+        "V1",
+        "V2"
+      ],
+      "selector": {
+        "family": "BEAM"
+      },
+      "fields": {
+        "specification_id": "EXAMPLE-ONLY-SPEC"
+      },
+      "provenance": {
+        "declared_by": "PMI importer dry run (illustrative; not an engineering declaration)",
+        "declared_on": "2026-11-30",
+        "evidence_ref": "Dry run: specification applicability by family",
+        "input_state": "hypothetical_fixture",
+        "approval_state": "PENDING",
+        "approval_ids": []
+      }
+    },
+    {
+      "versions": [
+        "V1",
+        "V2"
+      ],
+      "selector": {
+        "family": "SLAB"
+      },
+      "fields": {
+        "specification_id": "EXAMPLE-ONLY-SPEC"
+      },
+      "provenance": {
+        "declared_by": "PMI importer dry run (illustrative; not an engineering declaration)",
+        "declared_on": "2026-11-30",
+        "evidence_ref": "Dry run: specification applicability by family",
+        "input_state": "hypothetical_fixture",
+        "approval_state": "PENDING",
+        "approval_ids": []
+      }
+    }
+  ],
+  "links": {},
+  "joints": {},
+  "operating_inputs": {
+    "V1": {
+      "supply": {
+        "value": {
+          "state": "UNCONSTRAINED"
+        },
+        "provenance": {
+          "declared_by": "PMI importer dry run (illustrative; not an engineering declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "Dry run of Nandini's proposed software-test hypothesis; not a supplier fact",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "staged_supply": null,
+      "curing_conditions": null,
+      "release_criterion": null
+    },
+    "V2": {
+      "supply": {
+        "value": {
+          "state": "UNCONSTRAINED"
+        },
+        "provenance": {
+          "declared_by": "PMI importer dry run (illustrative; not an engineering declaration)",
+          "declared_on": "2026-11-30",
+          "evidence_ref": "Dry run of Nandini's proposed software-test hypothesis; not a supplier fact",
+          "input_state": "hypothetical_fixture",
+          "approval_state": "PENDING",
+          "approval_ids": []
+        }
+      },
+      "staged_supply": null,
+      "curing_conditions": null,
+      "release_criterion": null
+    }
+  },
+  "link_rules": [
+    {
+      "targets": {
+        "V2": [
+          {
+            "predecessor_global_id": "1q9w92yLH2X9pK57tttiAJ",
+            "predecessor_event": "STRIP",
+            "successor_global_id": "1_XSb_$xrF_ecL9LBCzt20",
+            "successor_event": "FORM"
+          },
+          {
+            "predecessor_global_id": "3300177xbB3P5AOMkNew$$",
+            "predecessor_event": "STRIP",
+            "successor_global_id": "1_XSb_$xrF_ecL9LBCzt20",
+            "successor_event": "FORM"
+          },
+          {
+            "predecessor_global_id": "3iaIMNC$99zwYSETIMq3JB",
+            "predecessor_event": "STRIP",
+            "successor_global_id": "1_XSb_$xrF_ecL9LBCzt20",
+            "successor_event": "FORM"
+          },
+          {
+            "predecessor_global_id": "0FdNrAFPL18BaX$wvtF$nG",
+            "predecessor_event": "STRIP",
+            "successor_global_id": "1_XSb_$xrF_ecL9LBCzt20",
+            "successor_event": "FORM"
+          }
+        ]
+      },
+      "fields": {
+        "lag_minutes": 0,
+        "lag_basis": "elapsed"
+      },
+      "provenance": {
+        "declared_by": "PMI importer dry run (illustrative; not an engineering declaration)",
+        "declared_on": "2026-11-30",
+        "evidence_ref": "Dry run of Nandini's proposed zero additional elapsed minutes after completed stop-end removal; Release_vs_Strip!A8:E8",
+        "input_state": "hypothetical_fixture",
+        "approval_state": "PENDING",
+        "approval_ids": []
+      }
+    }
+  ]
+}

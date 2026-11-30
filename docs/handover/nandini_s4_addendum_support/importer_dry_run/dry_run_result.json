@@ -1,0 +1,143 @@
+{
+  "purpose": "Importer dry run on a detached in-memory copy; no candidate file was written or changed.",
+  "provenance_examples": {
+    "workbook_derived": "ACCEPTED",
+    "catalogue_derived": "ACCEPTED",
+    "addendum_hypothesis": "ACCEPTED"
+  },
+  "strip_productivity_type_probe": {
+    "accepted": true,
+    "stored_at": "intake.accepted_addendum_inputs.strip_productivity.<GlobalId>",
+    "stored_keys": [
+      "area_basis",
+      "crew_pool_id",
+      "provenance",
+      "unit",
+      "value"
+    ]
+  },
+  "importer": "pmi_core.construction.engineering_addendum.apply_addendum",
+  "importer_sha256_lf": "79250f769d42e334bc0c1a5821a938e3da17f57f20c03f0087ea4198c3ad1fd6",
+  "base_report_sha256": "20f74a9d766261223bd350d1ca8b36d49b532913d3280ad6f1de2b46c1826d96",
+  "base_unchanged": true,
+  "response_sha256": "bb1b2515f40a6136cdec63bdbdb47f4e746cc0b95cdc515051f94c494855464f",
+  "ledger_changes": 46,
+  "ledger_paths": [
+    "V1:concrete_specification",
+    "V1:element_evidence.0FdNrAFPL18BaX$wvtF$nG.specification_id",
+    "V1:element_evidence.0yu823q8TCXRmHtxVGiqct.specification_id",
+    "V1:element_evidence.0zxRDM5ED8AxdTswzzoyhG.specification_id",
+    "V1:element_evidence.1TfS0F2fP69P_MghhltJby.specification_id",
+    "V1:element_evidence.1_XSb_$xrF_ecL9LBCzt20.specification_id",
+    "V1:element_evidence.1q9w92yLH2X9pK57tttiAJ.specification_id",
+    "V1:element_evidence.2USON08CPAZuDsNPCYG6me.specification_id",
+    "V1:element_evidence.3300177xbB3P5AOMkNew$$.specification_id",
+    "V1:element_evidence.3iaIMNC$99zwYSETIMq3JB.specification_id",
+    "V1:elements.0FdNrAFPL18BaX$wvtF$nG.specification_id",
+    "V1:elements.0yu823q8TCXRmHtxVGiqct.specification_id",
+    "V1:elements.0zxRDM5ED8AxdTswzzoyhG.specification_id",
+    "V1:elements.1TfS0F2fP69P_MghhltJby.specification_id",
+    "V1:elements.1_XSb_$xrF_ecL9LBCzt20.specification_id",
+    "V1:elements.1q9w92yLH2X9pK57tttiAJ.specification_id",
+    "V1:elements.2USON08CPAZuDsNPCYG6me.specification_id",
+    "V1:elements.3300177xbB3P5AOMkNew$$.specification_id",
+    "V1:elements.3iaIMNC$99zwYSETIMq3JB.specification_id",
+    "V1:operating_inputs.supply",
+    "V1:shared_specification_provenance",
+    "V2:concrete_specification",
+    "V2:element_evidence.0FdNrAFPL18BaX$wvtF$nG.specification_id",
+    "V2:element_evidence.0yu823q8TCXRmHtxVGiqct.specification_id",
+    "V2:element_evidence.0zxRDM5ED8AxdTswzzoyhG.specification_id",
+    "V2:element_evidence.1TfS0F2fP69P_MghhltJby.specification_id",
+    "V2:element_evidence.1_XSb_$xrF_ecL9LBCzt20.specification_id",
+    "V2:element_evidence.1q9w92yLH2X9pK57tttiAJ.specification_id",
+    "V2:element_evidence.2USON08CPAZuDsNPCYG6me.specification_id",
+    "V2:element_evidence.3300177xbB3P5AOMkNew$$.specification_id",
+    "V2:element_evidence.3iaIMNC$99zwYSETIMq3JB.specification_id",
+    "V2:elements.0FdNrAFPL18BaX$wvtF$nG.specification_id",
+    "V2:elements.0yu823q8TCXRmHtxVGiqct.specification_id",
+    "V2:elements.0zxRDM5ED8AxdTswzzoyhG.specification_id",
+    "V2:elements.1TfS0F2fP69P_MghhltJby.specification_id",
+    "V2:elements.1_XSb_$xrF_ecL9LBCzt20.specification_id",
+    "V2:elements.1q9w92yLH2X9pK57tttiAJ.specification_id",
+    "V2:elements.2USON08CPAZuDsNPCYG6me.specification_id",
+    "V2:elements.3300177xbB3P5AOMkNew$$.specification_id",
+    "V2:elements.3iaIMNC$99zwYSETIMq3JB.specification_id",
+    "V2:links.0FdNrAFPL18BaX$wvtF$nG:STRIP:1_XSb_$xrF_ecL9LBCzt20:FORM.confirmed_declaration",
+    "V2:links.1q9w92yLH2X9pK57tttiAJ:STRIP:1_XSb_$xrF_ecL9LBCzt20:FORM.confirmed_declaration",
+    "V2:links.3300177xbB3P5AOMkNew$$:STRIP:1_XSb_$xrF_ecL9LBCzt20:FORM.confirmed_declaration",
+    "V2:links.3iaIMNC$99zwYSETIMq3JB:STRIP:1_XSb_$xrF_ecL9LBCzt20:FORM.confirmed_declaration",
+    "V2:operating_inputs.supply",
+    "V2:shared_specification_provenance"
+  ],
+  "per_version": {
+    "V1": {
+      "core_blocker_codes_after": {
+        "CONCRETE_FIELD_MISSING": 2,
+        "INSPECTION_BASIS_MISSING": 9,
+        "HOLD_DURATION_MISSING": 9
+      },
+      "accepted_operating_inputs": [
+        "supply"
+      ],
+      "missing_operating_inputs": [
+        "curing_conditions",
+        "release_criterion",
+        "staged_supply"
+      ],
+      "confirmed_links": 0,
+      "unconfirmed_links": 16,
+      "execution_authorized": false
+    },
+    "V2": {
+      "core_blocker_codes_after": {
+        "CONCRETE_FIELD_MISSING": 2,
+        "INSPECTION_BASIS_MISSING": 9,
+        "HOLD_DURATION_MISSING": 9
+      },
+      "accepted_operating_inputs": [
+        "supply"
+      ],
+      "missing_operating_inputs": [
+        "curing_conditions",
+        "release_criterion",
+        "staged_supply"
+      ],
+      "confirmed_links": 4,
+      "unconfirmed_links": 16,
+      "execution_authorized": false
+    }
+  },
+  "negative_controls": {
+    "ha25_catalogue_code": {
+      "refused": true,
+      "message": "Invalid projected core for V1: [Issue(code='HA25_SUBSTITUTION_REFUSED', path='concrete_specification.catalogue_selection.value.COL', message='HA-25 codes must not be substituted.')]"
+    },
+    "unknown_link_identity": {
+      "refused": true,
+      "message": "Unknown version-specific dependency"
+    },
+    "zero_hour_inspection_duration": {
+      "refused": true,
+      "message": "Invalid value: value"
+    },
+    "unconstrained_supply_with_throughput": {
+      "refused": true,
+      "message": "Supply throughput is only valid for FINITE"
+    },
+    "strip_productivity_wrong_unit": {
+      "refused": true,
+      "message": "Expected m2/crew_h"
+    },
+    "approved_state_in_provenance": {
+      "refused": true,
+      "message": "Addendum provenance must identify a dated hypothetical PENDING declaration"
+    },
+    "candidate_digest_mismatch": {
+      "refused": true,
+      "message": "Candidate digest mismatch: V1"
+    }
+  },
+  "real_project_eligible": false,
+  "execution_authorized": false
+}

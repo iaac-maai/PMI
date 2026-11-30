@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pmi-s4-addendum-support/shared_specification/1",
+  "title": "shared_specification in pmi-s4-engineering-addendum-response/1",
+  "description": "Derived from pmi_core/construction/engineering_input.py (_parse_concrete, _declared, _provenance, _parse_candidate, _declared_selection) and engineering_addendum.py at base a483a666 with the fingerprinted review candidate. The Python validators are authoritative; this schema documents them. Curing conditions and the release criterion are NOT part of this object: declare them in operating_inputs.<V>.curing_conditions and operating_inputs.<V>.release_criterion. Set the whole shared_specification to null to leave it unresolved.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "additionalProperties": false,
+  "required": [
+    "versions",
+    "value",
+    "provenance"
+  ],
+  "properties": {
+    "versions": {
+      "description": "Applicable versions; non-empty, unique, each bound in bindings.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "V1",
+          "V2"
+        ]
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "null",
+          "description": "null records nothing; the specification stays MISSING."
+        },
+        {
+          "$ref": "#/$defs/concrete_specification"
+        }
+      ]
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "concrete_specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specification_id",
+        "strength_designation"
+      ],
+      "properties": {
+        "specification_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier referenced by every element's specification_id (declare via element_declarations). Any non-empty string; elements must use exactly this value."
+        },
+        "strength_designation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Material strength class as named in the model, e.g. C30/37 (Ahmed S1 model property, v5 Concrete_Spec!B2)."
+        },
+        "design_code_designation": {
+          "$ref": "#/$defs/declared_text",
+          "description": "Full design-code designation corresponding to the strength class. Absent or MISSING => blocker CONCRETE_FIELD_MISSING (UI08)."
+        },
+        "consistency": {
+          "$ref": "#/$defs/declared_text",
+          "description": "Declared consistency class. Absent or MISSING => CONCRETE_FIELD_MISSING."
+        },
+        "max_aggregate_mm": {
+          "$ref": "#/$defs/declared_positive_number",
+          "description": "Maximum aggregate size in millimetres (unit implied by the field name; no unit key). Finite and > 0."
+        },
+        "exposure_classes": {
+          "$ref": "#/$defs/declared_string_list",
+          "description": "One or more declared exposure class codes."
+        },
+        "strength_correspondence_basis": {
+          "$ref": "#/$defs/declared_text",
+          "description": "Reasoned correspondence between the strength designation and any catalogue item, with reference. No HA-30 equivalence is assumed."
+        },
+        "curing_method": {
+          "$ref": "#/$defs/declared_text",
+          "description": "Curing method name. Conditions go in operating_inputs.curing_conditions."
+        },
+        "catalogue_selection": {
+          "$ref": "#/$defs/declared_catalogue_selection",
+          "description": "Explicit BCCA concrete item per family. Production requires state PROVIDED and an exact match with the run's concrete catalogue. Absent => CATALOGUE_NOT_SELECTED."
+        },
+        "candidates": {
+          "type": "array",
+          "description": "Optional catalogue candidates kept as evidence only. They never imply a selection or equivalence.",
+          "items": {
+            "$ref": "#/$defs/catalogue_candidate"
+          }
+        }
+      }
+    },
+    "declared_missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "const": "MISSING"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "description": "Unresolved. Must not carry value or label. Omitting the field has the same effect."
+    },
+    "declared_provided_base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "value",
+        "provenance"
+      ],
+      "properties": {
+        "state": {
+          "const": "PROVIDED"
+        },
+        "value": {},
+        "label": {
+          "enum": [
+            "HYPOTHETICAL",
+            "PLACEHOLDER",
+            "SYNTHETIC_FIXTURE",
+            "CANDIDATE_ONLY"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "declared_text": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/declared_missing"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/declared_provided_base"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "declared_positive_number": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/declared_missing"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/declared_provided_base"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "declared_string_list": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/declared_missing"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/declared_provided_base"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "declared_catalogue_selection": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/declared_missing"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/declared_provided_base"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "enum": [
+                      "COL",
+                      "BEAM",
+                      "SLAB"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^05HH[PJL][0-9]{5}$",
+                    "not": {
+                      "enum": [
+                        "05HHP00003",
+                        "05HHJ00003",
+                        "05HHL00003"
+                      ]
+                    },
+                    "description": "BCCA2023 concrete item. HA-25 codes are refused (HA25_SUBSTITUTION_REFUSED). The validator checks the pattern only, not that the item exists or applies; existence and applicability are engineering evidence."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "catalogue_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "designation",
+        "status",
+        "equivalence_to_strength_designation",
+        "provenance"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^05HH[PJL][0-9]{5}$"
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Designations beginning HA-25 are refused."
+        },
+        "family": {
+          "enum": [
+            "COL",
+            "BEAM",
+            "SLAB"
+          ]
+        },
+        "status": {
+          "const": "CANDIDATE_ONLY"
+        },
+        "equivalence_to_strength_designation": {
+          "const": "NOT_ASSUMED",
+          "description": "ASSUMED is refused (EQUIVALENCE_ASSUMED)."
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_by",
+        "declared_on",
+        "evidence_ref",
+        "input_state",
+        "approval_state"
+      ],
+      "properties": {
+        "declared_by": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "declared_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "input_state": {
+          "const": "hypothetical_fixture"
+        },
+        "approval_state": {
+          "const": "PENDING"
+        },
+        "approval_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AP-[A-Z0-9][A-Z0-9-]*$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "structure": {
+    "required": {
+      "declared_by": "non-empty string (person and role)",
+      "declared_on": "ISO date YYYY-MM-DD (actual declaration date)",
+      "evidence_ref": "non-empty string naming the exact source document and location",
+      "input_state": "exactly \"hypothetical_fixture\"",
+      "approval_state": "exactly \"PENDING\""
+    },
+    "optional": {
+      "approval_ids": "list of strings matching ^AP-[A-Z0-9][A-Z0-9-]*$ (default []); referencing an approval does not approve it"
+    },
+    "rejected": "any other key; approval_state other than PENDING; input_state other than hypothetical_fixture; missing provenance on a provided value"
+  },
+  "examples": {
+    "workbook_derived": {
+      "declared_by": "Nandini Rathod",
+      "declared_on": "2026-11-30",
+      "evidence_ref": "PMI_S4_Hypothetical_Engineering_Config_v5.xlsx (sha256 26d4bf437c0c42808f9977d0b957a51a612dd37efc2e343fc4dadc51daea18e6) Release_vs_Strip!A8:E8",
+      "input_state": "hypothetical_fixture",
+      "approval_state": "PENDING",
+      "approval_ids": [
+        "AP-DR09"
+      ]
+    },
+    "catalogue_derived": {
+      "declared_by": "Nandini Rathod",
+      "declared_on": "2026-11-30",
+      "evidence_ref": "BCCA2023_V02.bc3 (sha256 bee06981c4447c6b07a3434a6a4d934de11a7498687b0bf3462ba2ce36b7817d) item 05HED00001 DESENCOFRADO ELEM. HORM. A REVESTIR ENC. CON MADERA, m2: TO00400 0.03 h/m2, TP00100 0.15 h/m2",
+      "input_state": "hypothetical_fixture",
+      "approval_state": "PENDING",
+      "approval_ids": []
+    },
+    "addendum_hypothesis": {
+      "declared_by": "Nandini Rathod",
+      "declared_on": "2026-11-30",
+      "evidence_ref": "S4 engineering addendum response (pmi-s4-engineering-addendum-response/1), 2026-11-30: new hypothetical declaration made in this addendum; not derived from the v5 workbook",
+      "input_state": "hypothetical_fixture",
+      "approval_state": "PENDING",
+      "approval_ids": []
+    }
+  }
+}

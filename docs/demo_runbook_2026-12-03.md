@@ -63,6 +63,7 @@ Use **Clear selection** between steps if needed.
 | Symptom | Action |
 |---|---|
 | Browser shows `Error response · 404 · Not Found` | The address contains extra text, most often a query string added by a link (observed in the 2026-11-29 walkthrough: `http://127.0.0.1:8771/?utm_source=chatgpt.com`). Type `http://127.0.0.1:8771/` by hand. The server is fine; do not restart it. |
+| The yellow banner "CONTROLLED HYPOTHETICAL DEMONSTRATION — NOT AUTHORIZED FOR CONSTRUCTION USE." is missing | **Stop the demonstration.** Do not present the affected viewer as validated. Check the selected application and reference data. Use the previously validated fallback only if its safety banner is visible. |
 | `OSError` / address already in use on start | Port 8771 is taken. Start with `--port 8772` and open that port instead. |
 | `Fresh bundle digest mismatch`, `Unexpected viewer provenance or approval status` or `Viewer geometry and schedule links differ` | **Stop. Do not work around it.** This is the integrity gate. Switch to the backup screenshots. Afterwards, compare the registered digests as described in `docs/line_endings_and_provenance.md`. |
 | `fresh milestone application run exited with 1`, with `Expected a fresh output and the registered IFC source` | The source IFC bytes do not match the registered hash. This is what a fresh clone currently produces (finding G2). Run from the reviewed working copy, and switch to the backup screenshots. |

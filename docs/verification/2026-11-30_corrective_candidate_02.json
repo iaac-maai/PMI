@@ -1,0 +1,104 @@
+{
+  "contract": "pmi-phase2-review-candidate/1",
+  "candidate": "corrective-02",
+  "base_commit": "5e6efccf5e4bf75ccb822b405a26b6743c093f5c",
+  "supersedes_candidates": [
+    "9e36d5cb8c630be314f54f23037321c938459159876503b163b84caa13ef2ee7"
+  ],
+  "supersedes_rejected_candidate": "16b7f160656ba0c8551b888a8425fa9e99dd77d163525be1ffbaad37ec7c0e19",
+  "rejected_candidate_preserved_at": "outputs/phase2_rejected_candidate_16b7f160/",
+  "protection_manifest_sha256": "b321a33e82cc261f9f9aef3557e5208a85911cca4f511b7cb495dc4fc3bcbbde",
+  "scope": "synthetic_only",
+  "d13_active": true,
+  "independent_acceptance": "pending",
+  "files": [
+    {
+      "path": "docs/contracts/s4_engineering_addendum_response_v2.md",
+      "sha256_lf": "a14250246744aa8e353f78c4c62f2a0418cf6a11000375dc57474942bd727b17"
+    },
+    {
+      "path": "docs/proposals/2026-11-30_additive_manifest_proposal_R2_nandini.md",
+      "sha256_lf": "2fec296356abb094032ce9648a913b7de6cacdb9525ac95e74602651c5d57c7e"
+    },
+    {
+      "path": "docs/proposals/2026-11-30_protected_change_authorization_request.md",
+      "sha256_lf": "f8ca3747233f5d5540b48760033b1f329e888e8512df13678dd12d5a92ee4fa6"
+    },
+    {
+      "path": "docs/verification/2026-11-30_corrective_candidate_02.md",
+      "sha256_lf": "c24ce2e50a74e1187c7ba2c9d1ab0915d367be368bb9e630f8b4cb5cd5ecba20"
+    },
+    {
+      "path": "pmi_core/construction/catalogue_registry.py",
+      "sha256_lf": "348575b34d5539b1f9d69d2d968c41c5ee0e246e29c8cb077c484b924e85b783"
+    },
+    {
+      "path": "pmi_core/construction/engineering_addendum.py",
+      "sha256_lf": "0086c8882723e72c9130e2128a983805f0472d529b44c46f5836ba30666596f6"
+    },
+    {
+      "path": "pmi_core/construction/formed_area.py",
+      "sha256_lf": "0e353205c17750673602f05edb92561211e5e08bab55d3dc654c19b6fd4ec490"
+    },
+    {
+      "path": "pmi_core/construction/joint_access.py",
+      "sha256_lf": "5726e010a72d540fc6ef723b0d1a7fbd8628d8f9783c748d16dc153769f56458"
+    },
+    {
+      "path": "pmi_core/construction/joint_face_binding.py",
+      "sha256_lf": "43a4922b30447921d0fcf265fbf5cf2d24e45815f059b0a8dc58bee42da2b7f4"
+    },
+    {
+      "path": "pmi_core/construction/joint_preparation.py",
+      "sha256_lf": "8344c25bf4e9413aa8c4811ed87c13aa9b055dfa8e919de85ddb43a53c5c54c5"
+    },
+    {
+      "path": "pmi_core/construction/multistorey.py",
+      "sha256_lf": "155705251dfcf4d1dd8094a817f6139aa7c91fe63552f03299da7374209f494e"
+    },
+    {
+      "path": "pmi_core/construction/production_handoff.py",
+      "sha256_lf": "41a03d785c5978af6e79347290b9efd983506f29a72ff3844187436ce8c5f071"
+    },
+    {
+      "path": "pmi_core/construction/s4_application.py",
+      "sha256_lf": "0f64155c20925aceca2db858921bef3191badde5e93fa7e6bba575e1be76b30e"
+    },
+    {
+      "path": "pmi_core/construction/workforce.py",
+      "sha256_lf": "b944c10157fd7e95adcef1d5ad29f7ba61d7ac515238a24fa3e5f163f3d0aac0"
+    },
+    {
+      "path": "tests/test_addendum_v2.py",
+      "sha256_lf": "2e195bd506d557399412f7f1ab770e8908569c7561a55e3341052fcade29ca41"
+    },
+    {
+      "path": "tests/test_catalogue_registry.py",
+      "sha256_lf": "0ff2c3b96f2aff41c4159c81d067a6a0b75a0ef245338438b5aba9cd5f27e3d5"
+    },
+    {
+      "path": "tests/test_formed_area.py",
+      "sha256_lf": "677104fb784934fd2b06b871601c66f8ab11785b53e712831cbf47b57d47ce6e"
+    },
+    {
+      "path": "tests/test_generalized_production.py",
+      "sha256_lf": "a50b499eb3f1a7309206fb0944967fbe5f18f563d37173393ecf2092783cb0a6"
+    },
+    {
+      "path": "tests/test_joint_access.py",
+      "sha256_lf": "92a973088408f12e5a9efd903b1cdef3d777792e3024aa1079ed3a189e939b1b"
+    },
+    {
+      "path": "tests/test_joint_face_binding.py",
+      "sha256_lf": "aefd7f830e22191eed10a355f99ecf8739c7de1c79bab000b2cb3407f6131276"
+    },
+    {
+      "path": "tests/test_s4_application_integration.py",
+      "sha256_lf": "31eccf15f5202367b9a1899034d94b818486b8675cdf36bb14225e6d1b30d8a3"
+    },
+    {
+      "path": "tests/test_workforce.py",
+      "sha256_lf": "9cad9bc609c9accc57e6671daab0434f29afa8c785b45b8411f15d4e87a623e8"
+    }
+  ]
+}

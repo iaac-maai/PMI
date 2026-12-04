@@ -1,0 +1,73 @@
+[
+  {
+    "retained_path": "data/raw/IFC4.x-specification-models-main/models/basic-geometric-shape/extruded-solid/extruded-solid.ifc",
+    "source_sha256": "c488f0367106a17289468409531b1b687f72c25cea8e1b46924f59972ad7a8e9",
+    "ifc_bytes": 5428,
+    "expected_status": "unsupported_units",
+    "observed": {
+      "coverage": "unsupported_units",
+      "prediction": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "fixture prototype supports metre units only"
+      }
+    },
+    "median_ms": 0.18419999832985923
+  },
+  {
+    "retained_path": "data/raw/IFC4.x-specification-models-main/models/tessellated-shape/slab-tessellated-unique-vertices/slab-tessellated-unique-vertices.ifc",
+    "source_sha256": "b1611154ea511526e5de5a58ea90e6cfb5abb2d8a6294d8c5f63cd6e297e912b",
+    "ifc_bytes": 5060,
+    "expected_status": "partial",
+    "observed": {
+      "scope": "hypothetical_fixture_only",
+      "real_project_eligible": false,
+      "geometry_sha256": "b1611154ea511526e5de5a58ea90e6cfb5abb2d8a6294d8c5f63cd6e297e912b",
+      "coverage": "partial",
+      "elements": 0,
+      "supported_volume_m3": 0,
+      "class_counts": {
+        "IfcColumn": 0,
+        "IfcBeam": 0,
+        "IfcSlab": 0,
+        "IfcFooting": 0,
+        "IfcWall": 0
+      },
+      "unsupported_elements": 1,
+      "prediction": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "no qualified mapping from IFC features to registered model descriptors"
+      }
+    },
+    "median_ms": 3.4536999992269557
+  },
+  {
+    "retained_path": "data/raw/IFC4.x-specification-models-main/models/tessellated-shape/beam-curved-i-shape-tessellated/beam-curved-i-shape-tessellated.ifc",
+    "source_sha256": "aaf49fa0c33cb7d19d53b9d5f6e8a3f2d7c79356238eff3b973a10f2cfff0fd7",
+    "ifc_bytes": 356818,
+    "expected_status": "partial",
+    "observed": {
+      "scope": "hypothetical_fixture_only",
+      "real_project_eligible": false,
+      "geometry_sha256": "aaf49fa0c33cb7d19d53b9d5f6e8a3f2d7c79356238eff3b973a10f2cfff0fd7",
+      "coverage": "partial",
+      "elements": 0,
+      "supported_volume_m3": 0,
+      "class_counts": {
+        "IfcColumn": 0,
+        "IfcBeam": 0,
+        "IfcSlab": 0,
+        "IfcFooting": 0,
+        "IfcWall": 0
+      },
+      "unsupported_elements": 1,
+      "prediction": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "no qualified mapping from IFC features to registered model descriptors"
+      }
+    },
+    "median_ms": 1271.122900001501
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "fixtures": [
+    "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7",
+    "e88b3d057599a0df9f2d06b6da4ff03036d482bcf343ee8b3d44a849565d5077"
+  ],
+  "mlp_batch_abs_error": 0.0,
+  "cache_bytes_equivalent": true,
+  "cpu_runtime": "3.14.7 (main, Sep  1 2026, 14:17:30) [MSC v.1944 64 bit (AMD64)]",
+  "note": "CPM and CP-SAT excluded from the multistorey profile"
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PMI S4 untimed engineering and dependency evidence",
+  "type": "object",
+  "required": ["schema_version", "project_id", "scope", "purpose", "evidence_version", "source_inputs", "versions", "execution_authorized", "real_project_eligible", "approval_state", "d13_active", "qualification_status"],
+  "properties": {
+    "project_id": {"const": "s4"},
+    "scope": {"const": "hypothetical_fixture_only"},
+    "purpose": {"const": "option_a_compatibility_testing"},
+    "evidence_version": {"$ref": "#/$defs/sha256"},
+    "source_inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}}
+    },
+    "execution_authorized": {"const": false},
+    "real_project_eligible": {"const": false},
+    "approval_state": {"const": "ALL_PENDING"},
+    "qualification_status": {"const": "blocked"},
+    "d13_active": {"const": true}
+  },
+  "oneOf": [
+    {
+      "required": ["revision_impact_register", "nandini_unresolved_input_register"],
+      "properties": {
+        "schema_version": {"const": "pmi-s4-engineering-evidence-v1"},
+        "versions": {"type": "object", "required": ["V1", "V2"], "additionalProperties": false,
+          "properties": {"V1": {"$ref": "#/$defs/evidence"}, "V2": {"$ref": "#/$defs/evidence"}}}
+      }
+    },
+    {
+      "properties": {
+        "schema_version": {"const": "pmi-s4-dependency-preview-v1"},
+        "versions": {"type": "object", "required": ["V1", "V2"], "additionalProperties": false,
+          "properties": {"V1": {"$ref": "#/$defs/preview"}, "V2": {"$ref": "#/$defs/preview"}}}
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "globalId": {"type": "string", "pattern": "^[0-3][0-9A-Za-z_$]{21}$"},
+    "measure": {
+      "type": "object",
+      "required": ["value", "unit", "classification", "source_ref", "approval_state"],
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"enum": ["m2", "m3", "kg"]},
+        "classification": {"enum": ["calculated", "authored", "sourced", "hypothetical", "synthetic", "unresolved", "approved"]},
+        "source_ref": {"type": ["string", "object"]},
+        "approval_state": {"const": "PENDING"}
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["global_id", "pmi_element_id", "pmi_application_id", "revision", "source_sha256", "ifc_class", "quantities", "qualification_status", "activity_package", "missing_inputs"],
+      "properties": {
+        "global_id": {"$ref": "#/$defs/globalId"},
+        "pmi_element_id": {"type": "string"},
+        "pmi_application_id": {"type": "string"},
+        "revision": {"enum": ["V1", "V2"]},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "ifc_class": {"enum": ["IfcColumn", "IfcBeam", "IfcSlab"]},
+        "qualification_status": {"const": "blocked"},
+        "missing_inputs": {"type": "array"},
+        "quantities": {
+          "type": "object", "required": ["net_concrete", "formed_area", "reinforcement"],
+          "properties": {
+            "net_concrete": {"$ref": "#/$defs/measure", "properties": {"unit": {"const": "m3"}, "classification": {"const": "calculated"}}},
+            "formed_area": {"$ref": "#/$defs/measure", "properties": {"unit": {"const": "m2"}, "classification": {"const": "hypothetical"}}},
+            "reinforcement": {"$ref": "#/$defs/measure", "properties": {"unit": {"const": "kg"}, "classification": {"const": "synthetic"}}}
+          }
+        },
+        "activity_package": {"type": "object", "required": ["id", "status", "activities"], "properties": {"status": {"const": "untimed_preview"},
+          "activities": {"type": "array", "items": {"type": "object", "required": ["duration", "schedulable"], "properties": {"duration": {"type": "null"}, "schedulable": {"const": false}}}}
+        }}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["revision", "source_sha256", "elements", "totals", "readiness"],
+      "properties": {
+        "revision": {"enum": ["V1", "V2"]},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "elements": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/element"}},
+        "readiness": {"type": "object", "required": ["schedule_eligible", "publication_eligible", "production_dependency_graph_ready"],
+          "properties": {"schedule_eligible": {"const": false}, "publication_eligible": {"const": false}, "production_dependency_graph_ready": {"const": false}}}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "revision", "source_sha256", "predecessor", "successor", "role", "relation", "lag_minutes", "lag_basis", "calendar_id", "declaration_provenance", "workbook_provenance"],
+      "properties": {
+        "revision": {"enum": ["V1", "V2"]},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "role": {"enum": ["support", "resource_retention", "stop_end_removal"]},
+        "relation": {"const": "FS"},
+        "lag_minutes": {"type": "integer", "minimum": 0},
+        "lag_basis": {"enum": ["elapsed", "working"]},
+        "calendar_id": {"type": ["string", "null"]}
+      },
+      "if": {"properties": {"lag_basis": {"const": "elapsed"}}},
+      "then": {"properties": {"calendar_id": {"type": "null"}}},
+      "else": {"properties": {"calendar_id": {"type": "string", "minLength": 1}}}
+    },
+    "preview": {
+      "type": "object",
+      "required": ["revision", "source_sha256", "cross_element_dependencies", "executable_cross_element_dependencies", "horizontal_reachability", "joint_obligations", "inventory", "execution_authorized"],
+      "properties": {
+        "revision": {"enum": ["V1", "V2"]},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "cross_element_dependencies": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+        "executable_cross_element_dependencies": {"const": []},
+        "execution_authorized": {"const": false},
+        "horizontal_reachability": {"type": "array", "minItems": 8, "maxItems": 8},
+        "joint_obligations": {"type": "array", "items": {"type": "object", "required": ["execution_authorized"], "properties": {"execution_authorized": {"const": false}}}}
+      }
+    }
+  }
+}

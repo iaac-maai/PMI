@@ -1,0 +1,110 @@
+{
+  "byte_stable": true,
+  "fixtures": [
+    {
+      "bytes": 6259,
+      "counts_per_class": {
+        "IfcBeam": 2,
+        "IfcColumn": 3,
+        "IfcSlab": 1
+      },
+      "description": "Single-level L-layout frame: 3 columns 0.30x0.50, 2 beams 0.25x0.40, 1 L-shaped slab 0.18 m, no footings; 2.9 m top.",
+      "expected_phase_properties": [
+        "no foundation phase (no IfcFooting, nothing below the lowest vertical base)",
+        "single level: must not produce floor-by-floor phases",
+        "1 lift of vertical elements (3 columns), 1 deck (2 beams + slab)",
+        "plan footprint is not square; columns are 0.30x0.50 (non-square)"
+      ],
+      "file": "small_frame.ifc",
+      "independent_of_s4": true,
+      "revised_variant": "small_frame_revised(): C2 resized to 0.50x0.70, C3 removed, beam B3 added (GlobalIds of unchanged elements are identical)",
+      "schema": "IFC4",
+      "scope": "hypothetical_fixture_only",
+      "sha256": "2b07b4776fe43ac294f0d96142e58a0630906c4312a4ff7298fda470db164311",
+      "storeys": [
+        {
+          "elevation_m": 0.0,
+          "name": "Level 1"
+        }
+      ],
+      "synthetic": true
+    },
+    {
+      "bytes": 35980,
+      "counts_per_class": {
+        "IfcBeam": 18,
+        "IfcColumn": 18,
+        "IfcFooting": 7,
+        "IfcSlab": 3,
+        "IfcWall": 3
+      },
+      "description": "3 storeys (elevations 0, 3.2, 6.0; top 8.8): 6 pad footings + 1 strip footing, C-shaped 3-wall core continuous 0..8.8 m, 6 perimeter columns/storey, 6 beams/storey (2 full x-beams, 2 edge y-beams, 2 y-beam stubs touching the core); SI metre units, slab per storey with core opening, roof slab on top.",
+      "expected_phase_properties": [
+        "foundation phase present (IfcFooting, top at z=0)",
+        "repeated lifts: 3 lifts of 6 columns with the same footprint (repeated structural cycle)",
+        "3 decks (slab tops at 3.2, 6.0, 8.8); non-uniform storey heights (3.2, 2.8, 2.8)",
+        "structural core: 3 walls continuous across all storeys (wall_stack), not split per storey",
+        "storey 2 is deliberately named 'Level 99': phases must be driven by geometry not names",
+        "roof/top deck: the top slab above the last lift",
+        "no column lies in the core; walls are wall stack, not column stack"
+      ],
+      "file": "multistorey_core.ifc",
+      "independent_of_s4": true,
+      "revised_variant": "multistorey_core_extra_storey(): adds a 4th storey at 8.8 m with roof at 11.4 m",
+      "schema": "IFC4",
+      "scope": "hypothetical_fixture_only",
+      "sha256": "f338d057473842497725e1bee80df9d0782d093eaa1fa4391f5cffb66dcad25a",
+      "storeys": [
+        {
+          "elevation_m": 0.0,
+          "name": "Level 1"
+        },
+        {
+          "elevation_m": 3.2,
+          "name": "Level 99"
+        },
+        {
+          "elevation_m": 6.0,
+          "name": "Level 3"
+        }
+      ],
+      "synthetic": true
+    },
+    {
+      "bytes": 6306,
+      "counts_per_class": {
+        "IfcBeam": 1,
+        "IfcColumn": 2,
+        "IfcSlab": 1,
+        "IfcStair": 1,
+        "IfcWall": 1,
+        "IfcWindow": 1
+      },
+      "description": "Edge cases: IfcWall + IfcSlab pair (concrete), steel IfcBeam, IfcStair, IfcWindow, IfcColumn with no representation, IfcColumn with no storey containment.",
+      "expected_phase_properties": [
+        "unsupported list must contain: E-Steel-Beam (non-concrete material), E-Stair and E-Window (unsupported classes), E-Column-NoRep (geometry failure)",
+        "supported elements: E-Wall, E-Slab, E-Column-NoStorey (storey_global_id null)",
+        "no foundation phase; the wall supports the slab (contact at z=2.8)",
+        "nothing may be silently dropped or invented for the unsupported elements"
+      ],
+      "file": "edge_cases.ifc",
+      "independent_of_s4": true,
+      "schema": "IFC4",
+      "scope": "hypothetical_fixture_only",
+      "sha256": "28f2b46cf8ab6979556ebd4eebc10abfb27737500a1068a9da332ab37500f6e3",
+      "storeys": [
+        {
+          "elevation_m": 0.0,
+          "name": "Level 1"
+        }
+      ],
+      "synthetic": true
+    }
+  ],
+  "generator": "make_fixtures.py (ifcopenshell 0.9.0.post1)",
+  "globalid_derivation": "uuid5(NAMESPACE_URL 'pmi-fixtures/synthetic/autonomous-construction/20261202', '<file>/<class>/<name>')",
+  "manifest_version": "pmi-fixtures/1",
+  "real_project_eligible": false,
+  "scope": "hypothetical_fixture_only",
+  "statement": "These fixtures are SYNTHETIC, authored by make_fixtures.py, INDEPENDENT of S4 (no shared geometry, GlobalIds or dimensions) and hypothetical_fixture_only. No engineering approval, validation, duration, cost or schedule is implied."
+}

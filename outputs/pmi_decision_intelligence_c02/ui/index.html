@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMI — Building connections.</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/landing.css"><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/workspaces.css">
+<link rel="stylesheet" href="/css/impact.css"><link rel="stylesheet" href="/css/presentation.css"><link rel="stylesheet" href="/css/workflow.css"><link rel="stylesheet" href="/css/decision.css"><link rel="stylesheet" href="/css/assessment.css">
+<script defer src="/plotly.js"></script>
+<script defer src="/js/store.js"></script><script defer src="/js/intro.js"></script><script defer src="/js/shell.js"></script>
+<script defer src="/js/model.js"></script><script defer src="/js/benchmark_data.js"></script><script defer src="/js/engineering.js"></script>
+<script defer src="/js/readiness.js"></script><script defer src="/js/construction.js"></script><script defer src="/js/impact.js"></script><script defer src="/js/planning.js"></script><script defer src="/js/research.js"></script>
+<script defer src="/js/connector.js"></script><script defer src="/js/nnviz.js"></script><script defer src="/js/viewer3d.js"></script><script defer src="/js/lifecycle.js"></script><script defer src="/js/memory.js"></script><script defer src="/js/requests.js"></script><script defer src="/js/compare.js"></script><script defer src="/js/pm.js"></script><script defer src="/js/client.js"></script><script defer src="/js/prediction.js"></script>
+<script defer src="/js/assessment.js"></script><script defer src="/js/decision.js"></script>
+</head>
+<body class="mode-intro">
+
+<!-- ================= LANDING ================= -->
+<div id="intro-scroll">
+  <section id="stage" aria-label="PMI introduction">
+    <div id="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hline a" aria-hidden="true"></div><div class="hline b" aria-hidden="true"></div>
+    <canvas id="canvas" role="img" aria-label="Three stepped Gantt bars become spatial planes and assemble into an architectural massing"></canvas>
+
+    <header id="topbar">
+      <a id="wordmark" href="#" aria-label="PMI">PMI<b>.</b></a>
+      <nav aria-label="Introduction">
+        <button type="button" id="nav-platform">Platform</button>
+        <button type="button" id="nav-about">About</button>
+        <button type="button" class="enter" id="nav-enter">Enter ↗</button>
+      </nav>
+    </header>
+
+    <div id="headline">
+      <h1>Building<br>connections<em>.</em></h1>
+      <p>One model. Multiple dimensions.</p>
+    </div>
+    <div id="scrollcue" class="caps">Scroll to explore ↓</div>
+    <button type="button" id="skip" class="btn quiet">Skip introduction</button>
+
+    <div id="workspace-tags" aria-label="Workspaces">
+      <button type="button" data-go="model"><span class="n">01</span><span>Model Intelligence<br><small>Compare two IFC revisions in 3D</small></span></button>
+      <button type="button" data-go="eng"><span class="n">02</span><span>Engineering Intelligence<br><small>Quantities, packages and declarations, from the evidence service</small></span></button>
+      <button type="button" data-go="construct"><span class="n">03</span><span>Construction Intelligence<br><small>Phases, WBS and sequence generated from the model</small></span></button>
+      <button type="button" data-go="life"><span class="n">04</span><span>Project Lifecycle<br><small>RIBA stages, revisions and the declared programme</small></span></button>
+      <button type="button" data-go="mem"><span class="n">05</span><span>Project Memory<br><small>Revisions, requests, decisions and RACI</small></span></button>
+      <button type="button" data-go="ai"><span class="n">06</span><span>AI Research<br><small>Research evidence and validation evidence</small></span></button>
+      <button type="button" data-go="decide"><span class="n">07</span><span>Decision Intelligence<br><small>Priorities, alternatives and recorded decisions</small></span></button>
+      <button type="button" id="enter-big" class="btn accent">Enter the platform ↗</button>
+    </div>
+
+    <div id="phases" role="group" aria-label="Animation phases">
+      <button type="button" data-p="0">Gantt modules</button>
+      <button type="button" data-p="0.3">Spatial transformation</button>
+      <button type="button" data-p="0.62">Assembly</button>
+      <button type="button" data-p="1">Workspace</button>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+
+    <section id="about" hidden aria-label="About PMI">
+      <div class="cols">
+        <h2>Time is a<br>dimension of<br>the model.</h2>
+        <div class="txt">
+          <p>PMI — Project Management Intelligence — is an IAAC research prototype. It connects an architectural model, the engineering knowledge attached to it, the schedule that follows from both, and the machine-learning research that studies construction durations.</p>
+          <p>Everything shown here is a research demonstration on hypothetical fixtures. The building in this animation is a brand identity model, not an uploaded IFC model.</p>
+          <p class="small">Real-project scheduling is not authorized. Engineering approvals remain pending.</p>
+          <p><button type="button" class="btn" id="about-close">Close</button></p>
+        </div>
+      </div>
+    </section>
+  </section>
+</div>
+
+<!-- ================= APPLICATION SHELL ================= -->
+<div id="app">
+  <header id="appbar">
+    <button type="button" class="wordmark" id="home" aria-label="PMI, back to the introduction">PMI<b>.</b></button>
+    <nav id="tabs" role="tablist" aria-label="Workspaces">
+      <button role="tab" id="tab-pm" data-view="pm" aria-selected="false" aria-controls="view-pm" hidden><span class="n">01</span>Dashboard</button>
+      <button role="tab" id="tab-model" data-view="model" aria-selected="true" aria-controls="view-model"><span class="n">01</span>Model Intelligence</button>
+      <button role="tab" id="tab-eng" data-view="eng" aria-selected="false" aria-controls="view-eng"><span class="n">02</span>Engineering Intelligence</button>
+      <button role="tab" id="tab-construct" data-view="construct" aria-selected="false" aria-controls="view-construct"><span class="n">03</span>Construction Intelligence</button>
+      <button role="tab" id="tab-life" data-view="life" aria-selected="false" aria-controls="view-life"><span class="n">04</span>Project Lifecycle</button>
+      <button role="tab" id="tab-mem" data-view="mem" aria-selected="false" aria-controls="view-mem"><span class="n">05</span>Project Memory</button>
+      <button role="tab" id="tab-ai" data-view="ai" aria-selected="false" aria-controls="view-ai"><span class="n">06</span>AI Research</button>
+      <button role="tab" id="tab-client" data-view="client" aria-selected="false" aria-controls="view-client" hidden>Your project</button>
+      <button role="tab" id="tab-decide" data-view="decide" aria-selected="false" aria-controls="view-decide"><span class="n">07</span>Decision Intelligence</button>
+      <button role="tab" id="tab-inbox" data-view="inbox" aria-selected="false" aria-controls="view-inbox">Assigned requests<span class="wf-count"></span></button>
+    </nav>
+    <div id="context" aria-label="Project context">
+      <label class="field"><span class="caps">Project</span>
+        <select id="ctx-project" aria-label="Project" title="S4 concrete frame: the registered IFC4 pair with engineering evidence. External upload: any other IFC, architecture only.">
+          <option value="s4">S4 concrete frame</option>
+          <option value="external">External upload</option>
+        </select></label>
+      <label class="field"><span class="caps">Revision</span>
+        <select id="ctx-rev" aria-label="Revision"><option value="V1">V1</option><option value="V2">V2</option></select></label>
+    </div>
+  </header>
+
+  <main id="views">
+    <!-- 01 Model Intelligence -->
+    <section class="view fill" id="view-model" role="tabpanel" aria-labelledby="tab-model">
+      <div class="view-head">
+        <div><div class="caps eyebrow">01 · Model Intelligence</div><h1>What changed between two models</h1></div>
+        <div id="mi-gate"><span class="chip info">Architectural comparison</span><span class="chip pending">Engineering qualification required</span></div>
+      </div>
+      <form id="mi-upload" class="panel" aria-label="IFC upload">
+        <div class="mi-files">
+          <label class="field"><span class="caps">Original IFC</span><input type="file" id="original" accept=".ifc" required><span class="info" id="original-info">IFC2X3 or IFC4 · up to 12 MiB</span></label>
+          <label class="field"><span class="caps">Revised IFC</span><input type="file" id="revised" accept=".ifc" required><span class="info" id="revised-info">IFC2X3 or IFC4 · up to 12 MiB</span></label>
+        </div>
+        <div id="mi-loaded" hidden><span class="caps muted">Loaded</span> <b id="mi-loaded-text"></b></div>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="analyze">Analyze revisions</button>
+          <button type="button" class="btn" id="load-s4" title="Load the registered S4 V1/V2 reference pair from the evidence service">Load S4 reference pair</button>
+          <button type="button" class="btn accent" id="mi-generate" disabled title="Generate construction phases from the chosen or loaded model(s)">Generate construction phases →</button>
+          <button type="reset" class="btn" id="reset">Clear uploads</button>
+          <button type="button" class="btn quiet" id="mi-toggle" hidden>Change files</button>
+        </div>
+      </form>
+      <p id="mi-status" role="status">Choose the original and revised IFC files, or load the registered S4 reference pair.</p>
+      <div id="mi-impact" class="impact-bar" hidden>
+        <p id="mi-impact-status" role="status"></p>
+        <button type="button" class="btn primary" id="mi-impact-open" hidden>View construction impact</button>
+        <button type="button" class="btn" id="mi-impact-analyze">Analyze construction impact</button>
+      </div>
+      <div id="mi-main">
+        <section class="panel" id="mi-viewport" aria-label="Model viewport">
+          <div id="mi-controls">
+            <label class="field inline"><span class="caps">View</span>
+              <select id="side"><option value="overlay">Comparison overlay</option><option value="original">Original</option><option value="revised">Revised</option></select></label>
+            <label class="inline"><input id="isolate" type="checkbox"> Isolate changes</label>
+            <label class="field inline"><span class="caps">Class</span><select id="class"><option value="">All classes</option></select></label>
+            <span class="grow"></span>
+            <button type="button" class="btn" id="fit">Fit Model</button><button type="button" class="btn quiet" id="clear">Reset selection</button>
+          </div>
+          <div id="viewer"><div class="empty"><div><b>No model loaded</b>Upload an original and a revised IFC, or load the registered S4 pair.</div></div></div>
+          <div id="legend" aria-label="Comparison legend"></div>
+        </section>
+        <aside id="mi-rail" aria-label="Revision summary, register and inspector">
+          <section class="panel" id="mi-summary" aria-label="Revision summary"><span class="muted">Revision summary appears after a comparison is loaded.</span></section>
+          <section class="panel" id="mi-register">
+            <div class="panel-head"><h2>Change register</h2><span id="row-count" class="caps muted"></span>
+              <label class="field inline"><span class="caps">Category</span><select id="category"><option value="">All</option></select></label>
+              <button type="button" class="btn quiet" id="download" disabled>Export JSON</button></div>
+            <div class="reg-cols" aria-hidden="true"><span>Element</span><span>Category</span><span>Class</span></div>
+            <div class="reg-body" id="rows" role="listbox" aria-label="Changed elements"></div>
+          </section>
+          <section class="panel" id="mi-inspector" aria-label="Selected element inspector">
+            <div class="panel-head"><h2>Element inspector</h2><span class="caps muted" id="insp-conf"></span>
+              <button type="button" class="btn quiet" id="insp-focus" aria-pressed="false" title="Give the inspector more room">Expand</button></div>
+            <div class="panel-body" id="detail" aria-live="polite"><p class="muted">Select a row or a model element to inspect its original and revised evidence.</p></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 Engineering Intelligence -->
+    <section class="view" id="view-eng" role="tabpanel" aria-labelledby="tab-eng" hidden></section>
+
+    <!-- 03 Construction Intelligence (autonomous generation from the uploaded model) -->
+    <section class="view fill" id="view-construct" role="tabpanel" aria-labelledby="tab-construct" hidden>
+      <div class="view-head">
+        <div><div class="caps eyebrow">03 · Construction Intelligence</div><h1 id="cn-heading">A construction sequence, generated from the model</h1></div>
+        <div id="cn-chips" style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip info">Untimed generated sequence</span><span class="chip blocked">Not a schedule</span></div>
+      </div>
+      <form id="cn-source" class="panel" aria-label="Model source for construction generation">
+        <div class="cn-files">
+          <label class="field"><span class="caps">Original IFC</span><input type="file" id="cn-original" accept=".ifc"><span class="info" id="cn-original-info">IFC2X3 or IFC4 · up to 12 MiB</span></label>
+          <label class="field"><span class="caps">Revised IFC (optional)</span><input type="file" id="cn-revised" accept=".ifc"><span class="info" id="cn-revised-info">Add a revision to compare construction intelligence</span></label>
+        </div>
+        <div id="cn-loaded" hidden><span class="caps muted">Generated for</span> <b id="cn-loaded-text"></b></div>
+        <div class="actions">
+          <button type="submit" class="btn accent" id="cn-generate">Generate construction phases</button>
+          <button type="button" class="btn" id="cn-use-model" disabled>Use Model Intelligence files</button>
+          <button type="button" class="btn" id="cn-load-s4">Load S4 reference pair</button>
+          <button type="reset" class="btn quiet" id="cn-reset">Clear</button>
+          <button type="button" class="btn quiet" id="cn-toggle" hidden>Change files</button>
+          <span id="cn-sidebar" role="group" aria-label="Revision shown" hidden><button type="button" data-side="original" aria-pressed="true">Original</button><button type="button" data-side="revised" aria-pressed="false">Revised</button></span>
+        </div>
+      </form>
+      <p id="cn-status" role="status">Choose an IFC model (and optionally a revision), or load the registered S4 pair, then generate. Phases, WBS, activities and dependencies are outputs of the engine, not inputs.</p>
+      <div id="cn-main">
+        <aside id="cn-tree" class="panel" aria-label="Generated construction hierarchy">
+          <div class="panel-head"><h2>Construction hierarchy</h2><button type="button" class="btn quiet" id="cn-export-wbs" disabled>Export WBS</button></div>
+          <div id="cn-tree-body" class="tr" role="tree"><p class="muted" style="padding:10px">The generated phase hierarchy (project, phase, zone, work package, element group, activity) appears here.</p></div>
+        </aside>
+        <section id="cn-center" class="panel" aria-label="Construction sequence viewport">
+          <div id="cn-controls">
+            <label class="field inline"><span class="caps">Mode</span><select id="cn-mode"><option value="model">Model comparison</option><option value="sequence" selected>Construction sequence</option><option value="impact" disabled>Construction impact</option></select></label>
+            <label class="inline"><input id="cn-hide-upcoming" type="checkbox"> Hide upcoming</label>
+            <label class="inline" id="cn-impact-isolate" hidden><input id="cn-only-affected" type="checkbox"> Isolate affected elements</label>
+            <span class="grow"></span>
+            <button type="button" class="btn quiet" id="cn-tree-toggle" aria-pressed="false" title="Show the generated WBS hierarchy">Hierarchy</button>
+            <button type="button" class="btn" id="cn-seq-expand" aria-pressed="false" title="Give the untimed construction sequence the full width">Expand sequence</button>
+            <button type="button" class="btn" id="cn-fit">Fit Model</button><button type="button" class="btn quiet" id="cn-clear">Reset selection</button>
+          </div>
+          <div id="cn-brief" role="status" aria-live="polite"></div>
+          <div id="cn-viewer"><div class="empty"><div><b>No construction sequence yet</b>Generate construction phases to see the uploaded building appear in its generated order.</div></div></div>
+          <div id="cn-legend" aria-label="Sequence legend"></div>
+          <div id="cn-seq">
+            <div class="bar">
+              <button type="button" class="btn quiet" id="cn-first" title="Reset to the start" disabled>⏮ Reset</button>
+              <button type="button" class="btn quiet" id="cn-prev" title="Previous stage" disabled>◀ Prev</button>
+              <button type="button" class="btn primary" id="cn-play" aria-pressed="false" disabled>▶ Play</button>
+              <button type="button" class="btn quiet" id="cn-next" title="Next stage" disabled>Next ▶</button>
+              <input id="cn-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Construction sequence stage" disabled>
+              <span id="cn-stage-label">Stage 0</span>
+            </div>
+            <div id="cn-stage-note" class="muted">Stages are dependency layers of the generated graph, not calendar time. Logically parallel work is not resource-feasible work.</div>
+            <div id="cn-strip" aria-label="Phase spans over dependency layers"></div>
+          </div>
+        </section>
+        <aside id="cn-rail" class="panel" aria-label="Inspector, activities, graph, readiness and comparison">
+          <div id="cn-tabs" role="tablist">
+            <button role="tab" data-pane="inspect" aria-selected="true">Inspector</button><button role="tab" data-pane="acts" aria-selected="false">Activities</button>
+            <button role="tab" data-pane="graph" aria-selected="false">Graph</button><button role="tab" data-pane="ready" aria-selected="false">Readiness</button>
+            <button role="tab" data-pane="cmp" aria-selected="false">Compare</button>
+            <button role="tab" data-pane="predict" aria-selected="false" id="cn-predict-tab">Predict</button>
+            <button role="tab" data-pane="impact" aria-selected="false" id="cn-impact-tab" hidden>Impact</button>
+          </div>
+          <div class="cn-pane" id="cn-pane"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 04 Controlled reference -->
+    <section class="view fill" id="view-plan" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <div class="view-head">
+        <div><nav class="crumb caps" aria-label="Breadcrumb"><button type="button" id="cp-back" class="btn quiet">← AI Research</button><span>06 · AI Research › Validation Evidence › Controlled Reference</span></nav><h1>A separate, authenticated reference schedule</h1></div>
+        <div id="cp-chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div id="cp-banner" class="notice info" role="note"></div>
+      <div id="cp-main">
+        <aside id="cp-rail">
+          <div class="panel"><div class="panel-head"><h2>Reference status</h2></div><div class="panel-body" id="cp-status"><p class="muted">Checking authenticated R0…</p></div></div>
+          <div class="panel"><div class="panel-head"><h2>How to read it</h2></div><div class="panel-body how">
+            <p>Select an activity in the Gantt to highlight the element it builds; select an element in 3D to see its activities. Press Play to run the sequence.</p>
+            <p class="muted">Cost and approval information appear inside the viewer only where the controlled reference supports them.</p></div></div>
+          <div class="panel tint"><div class="panel-head"><h2>Separate identities</h2></div><div class="panel-body how">
+            <p><b>Controlled fallback</b> is a different fixture with its own objective, launched separately and never mixed with R0.</p>
+            <p><b>Uploaded or S4 models</b> from Model Intelligence are not construction schedules.</p></div></div>
+          <div class="cp-actions"><button type="button" class="btn" id="planning-retry">Check R0 again</button><a class="btn quiet" id="open-r0" href="http://127.0.0.1:8765/" target="_blank" rel="noopener" hidden>Open R0 in a tab</a>
+            <button type="button" class="btn quiet" id="cp-wide" aria-pressed="false">Widen viewer</button></div>
+        </aside>
+        <section id="cp-stage" class="panel" aria-label="Authenticated R0 planning viewer">
+          <div id="cp-empty"><div><b>Authenticated R0 is not running</b><p class="muted">Start it with the jury launcher, then use “Check R0 again”. This pane shows the unmodified registered viewer; nothing here is simulated.</p></div></div>
+          <iframe id="r0-frame" title="Authenticated R0 planning viewer" hidden></iframe>
+          <div id="cp-split" hidden title="Drag to resize" aria-hidden="true"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 05 AI Research -->
+    <section class="view" id="view-ai" role="tabpanel" aria-labelledby="tab-ai" hidden></section>
+    <section class="view fill" id="view-life" role="tabpanel" aria-labelledby="tab-life" hidden><div id="lc-root"></div></section>
+    <section class="view" id="view-mem" role="tabpanel" aria-labelledby="tab-mem" hidden><div class="view-head"><h1>Project Memory</h1></div><div id="mem-root"></div></section>
+    <section class="view" id="view-client" role="tabpanel" aria-labelledby="tab-client" hidden><div class="view-head"><h1>Your project</h1></div><div id="client-root"></div></section>
+    <section class="view" id="view-pm" role="tabpanel" aria-labelledby="tab-pm" hidden><div class="view-head"><h1>Project management</h1></div><div id="pm-root"></div></section>
+    <section class="view" id="view-decide" role="tabpanel" aria-labelledby="tab-decide" hidden><div class="view-head"><div><div class="caps eyebrow">Decision Intelligence</div><h1>How should we respond to this change?</h1></div><div><span class="chip pending">Preliminary calculations</span> <span class="chip blocked">No qualified engineering inputs</span></div></div><div id="di-root"></div></section>
+    <section class="view" id="view-inbox" role="tabpanel" aria-labelledby="tab-inbox" hidden><div class="view-head"><h1>Assigned requests</h1></div><div id="inbox-root"></div></section>
+  </main>
+
+  <footer id="statusbar">
+    <span>Scope · <b>hypothetical fixtures only</b></span><span>Real-project use · <b>not eligible</b></span><span>Engineering approvals · <b>88 pending</b></span><span>D13 · <b>active</b></span><span>Official experiment · <b>pending</b></span>
+    <span id="sb-loaded" class="grow-right"></span>
+  </footer>
+</div>
+</body>
+</html>

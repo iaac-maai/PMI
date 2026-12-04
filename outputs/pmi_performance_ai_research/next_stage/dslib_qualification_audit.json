@@ -1,0 +1,34 @@
+{
+  "eligible_for_timestamp_review_projects": 53,
+  "working_families": 17,
+  "family_provenance": "conservative name/phase groups; singleton independence unverified",
+  "dated_chronological_projects": 53,
+  "tracking_sheets": 458,
+  "summary_rows_recovered_in_preview": 458,
+  "projects_last_report_at_100_percent": 53,
+  "projects_with_reported_completion_transition": 53,
+  "observed_summary_cell_counts": {
+    "Baseline Start": 458,
+    "Baseline End": 458,
+    "Actual Duration": 458,
+    "Percentage Completed": 458,
+    "Earned Value (EV)": 458,
+    "Planned Value (PV)": 458
+  },
+  "tracking_header_counts": {
+    "Baseline Start": 458,
+    "Baseline End": 458,
+    "Actual Start": 458,
+    "Actual Duration": 458,
+    "Remaining Duration": 458,
+    "Percentage Completed": 458,
+    "Resource Demand": 458,
+    "Earned Value (EV)": 458,
+    "Planned Value (PV)": 458
+  },
+  "verified_finish_labels": 0,
+  "verified_publication_times": 0,
+  "eligible_for_proposed_exact_target_experiment": 0,
+  "grouping_file_sha256": "3fc52805d7ee8cf13166abddb9dda8085927c13ad3b2b1bed891a60de791576a",
+  "scope": "read-only metadata and summary completeness; no labels or feature values exported"
+}

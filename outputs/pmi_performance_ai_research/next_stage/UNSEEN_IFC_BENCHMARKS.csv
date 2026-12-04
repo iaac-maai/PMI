@@ -1,0 +1,4 @@
+elements,ifc_bytes,contacts,geometry_fresh_ms,full_contacts_ms,sweep_contacts_ms,incremental_contacts_ms,cache_hit_ms,graph_full_ms,graph_reuse_ms,edges_reused,graph_nodes_invalidated
+32,12957,15,33.207,0.2625,0.0353,0.0366,0.0171,0.0161,0.0076,14,5
+288,112505,143,280.9481,21.4034,0.7775,0.4348,0.0291,0.1019,0.0479,142,5
+1536,611109,767,4438.5539,1344.0869,48.6239,18.8892,0.1106,2.3665,0.9736,766,5

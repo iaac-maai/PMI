@@ -1,0 +1,21 @@
+{
+  "name": "pmi-cloud-local-synthetic",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pmi-synthetic-local",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "IFC",
+      "bucket_name": "pmi-synthetic-local-private"
+    }
+  ]
+}

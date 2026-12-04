@@ -1,0 +1,16 @@
+{
+  "scope": "generated chronological synthetic smoke only",
+  "device": "cuda",
+  "fit_sequences": 48,
+  "evaluation_sequences": 16,
+  "optimizer_steps": 24,
+  "mae_synthetic_days": {
+    "persistence": 6.480452121482214,
+    "trend": 20.609404642538646,
+    "ridge": 6.110782263941957,
+    "mlp": 18.67402458190918,
+    "gru": 14.174910545349121,
+    "lstm": 25.343212127685547,
+    "lstm_layer_norm": 10.253308296203613
+  }
+}

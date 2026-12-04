@@ -1,0 +1,236 @@
+{
+  "development_rows": 40,
+  "development_distinct_project_ids": 39,
+  "heldout_distinct_project_ids": 10,
+  "heldout_overlap_project_ids": [],
+  "folds": [
+    {
+      "repeat": 1,
+      "fold": 1,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 1,
+      "fold": 5,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 2,
+      "fold": 5,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 3,
+      "fold": 1,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 3,
+      "fold": 2,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 3,
+      "fold": 3,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 3,
+      "fold": 4,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "repeat": 3,
+      "fold": 5,
+      "test_rows_match_oof": true,
+      "fit_val_test_row_intersections": [
+        0,
+        0,
+        0
+      ],
+      "fit_val_test_project_intersections": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "repeat_groups": [
+    "Pr29"
+  ]
+}

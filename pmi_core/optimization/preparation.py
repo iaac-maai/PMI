@@ -1,4 +1,6 @@
 """Calendar, resource and precedence preparation."""
+from bisect import bisect_left
+from dataclasses import dataclass
 from datetime import date
 from graphlib import TopologicalSorter
 from math import isfinite
@@ -28,6 +30,23 @@ def available(calendar, origin, limit, tick):
     return build_windows(calendar, origin, limit, tick)
 
 
+@dataclass(frozen=True)
+class WorkingLag:
+    minutes: int
+    windows: tuple
+    arrivals: tuple
+
+
+def _working_lag(windows, minutes, origin, limit, tick):
+    ticks = [(minute - origin) // tick for left, right in windows for minute in range(left, right, tick)]
+    horizon = (limit - origin) // tick
+    arrivals = []
+    for finish in range(horizon + 1):
+        index = bisect_left(ticks, finish) + minutes // tick - 1
+        arrivals.append(ticks[index] + 1 if index < len(ticks) else horizon + 1)
+    return WorkingLag(minutes, tuple(windows), tuple(arrivals))
+
+
 def prepare(problem, *, registry, ignored_exceptions=None):
     """Validate the normalized controlled input and build individual start domains."""
     require(problem["scope"] == "hypothetical_fixture_only", "Controlled inputs only.")
@@ -39,7 +58,7 @@ def prepare(problem, *, registry, ignored_exceptions=None):
         "scope", "objective", "timezone", "tick_minutes", "project_start", "horizon_end",
         "project_calendar", "calendar_exceptions", "resources", "activities", "dependencies",
         "deadlines", "fixture_exceptions", "pending_approvals", "cost", "cpm_baseline_minutes",
-        "reservations", "strength_events", "inspection_pass_events", "release_events",
+        "reservations", "strength_events", "inspection_pass_events", "release_events", "lag_calendars",
     })
     from .advanced import normalize, split_policy
     from .capacity_dates import capacity_periods
@@ -73,11 +92,11 @@ def prepare(problem, *, registry, ignored_exceptions=None):
                     activity_id=key, resource_id=rid)
     known_ids = set(ids)
     for edge in problem["dependencies"]:
-        supported(edge, {"predecessor", "successor", "relation", "lag_minutes", "lag_basis", "rule_id"})
+        supported(edge, {"predecessor", "successor", "relation", "lag_minutes", "lag_basis", "rule_id", "lag_calendar"})
         left, right = edge["predecessor"], edge["successor"]
         require(left in known_ids and right in known_ids, "Unknown dependency endpoint.")
         lag = edge["lag_minutes"]
-        require(edge["relation"] == "FS" and edge["lag_basis"] == "elapsed"
+        require(edge["relation"] == "FS" and edge["lag_basis"] in {"elapsed", "working"}
                 and type(lag) in (int, float) and isfinite(lag) and lag >= 0,
                 f"Unsupported dependency {left} ? {right}.", "UNSUPPORTED_RELATION")
     exception_input = problem
@@ -241,12 +260,39 @@ def prepare(problem, *, registry, ignored_exceptions=None):
         durations[key] = duration // tick
         occupancy[key] = calendars
 
+    choices = problem.get("lag_calendars", {})
+    require(isinstance(choices, dict) and "project" not in choices
+            and all(isinstance(name, str) and name and isinstance(row, dict) for name, row in choices.items()),
+            "Declare named lag calendars without overriding the project calendar.", "WORKING_LAG_CALENDAR_INVALID")
+    lag_windows = {"project": project_windows}
+    working_lags = {}
     graph = {key: set() for key in tasks}
     links = []
     for edge in problem["dependencies"]:
         left, right = edge["predecessor"], edge["successor"]
-        lag = edge["lag_minutes"]
-        links.append((left, right, round_duration(lag, tick) // tick))
+        minutes = round_duration(edge["lag_minutes"], tick)
+        calendar_name = edge.get("lag_calendar")
+        require(calendar_name is None or edge["lag_basis"] == "working",
+                "An elapsed edge cannot select a lag calendar.", "WORKING_LAG_CALENDAR_INVALID")
+        lag = minutes // tick
+        if edge["lag_basis"] == "working":
+            if calendar_name is None:
+                require(not choices, "Working edge has multiple applicable calendars.",
+                        "WORKING_LAG_CALENDAR_AMBIGUOUS", predecessor=left, successor=right)
+                calendar_name = "project"
+            require(isinstance(calendar_name, str) and (calendar_name == "project" or calendar_name in choices),
+                    "Working edge names an unknown calendar.", "WORKING_LAG_CALENDAR_INVALID")
+            if calendar_name not in lag_windows:
+                row = choices[calendar_name]
+                require(row.get("working_windows") and row.get("input_state") != "missing",
+                        "Working-lag calendar has no declared windows.", "WORKING_LAG_CALENDAR_INVALID")
+                lag_windows[calendar_name] = available(row, origin, limit, tick)
+            if minutes:
+                key = calendar_name, minutes
+                if key not in working_lags:
+                    working_lags[key] = _working_lag(lag_windows[calendar_name], minutes, origin, limit, tick)
+                lag = working_lags[key]
+        links.append((left, right, lag))
         graph[right].add(left)
     order = list(TopologicalSorter(graph).static_order())
     deadlines = []
@@ -260,7 +306,18 @@ def prepare(problem, *, registry, ignored_exceptions=None):
     # Earliest calendar/precedence finish is a valid lower bound even with shared capacity.
     early = {}
     for key in order:
-        bound = max((early[a] + lag for a, b, lag in links if b == key), default=0)
+        arrivals = []
+        for left, right, lag in links:
+            if right == key:
+                if isinstance(lag, WorkingLag):
+                    finish = early[left]
+                    require(finish < len(lag.arrivals) and lag.arrivals[finish] < len(lag.arrivals),
+                            f"Working lag leaves no time before the horizon for {key}.",
+                            "HORIZON_EXHAUSTED", cause="WORKING_LAG_HORIZON_EXHAUSTED", activity_id=key)
+                    arrivals.append(lag.arrivals[finish])
+                else:
+                    arrivals.append(early[left] + lag)
+        bound = max(arrivals, default=0)
         start = next((max(lo, bound) for lo, hi in domains[key] if hi >= bound), None)
         require(start is not None, f"Precedence leaves no window for {key}.", "NO_FIT", activity_id=key)
         early[key] = start + durations[key]

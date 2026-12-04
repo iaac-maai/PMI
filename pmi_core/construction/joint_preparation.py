@@ -142,6 +142,7 @@ def package_joint_preparation(records, contract, packages, *, required_interface
                     "owner_element_global_id": owner, "method": source.get("method"),
                     "effort": deepcopy(source.get("effort")), "inspection": deepcopy(source.get("inspection")),
                     "resource_requirements": deepcopy(resources), "provenance": deepcopy(source.get("provenance")),
+                    "dependencies": deepcopy(source.get("dependencies")),
                     "field_provenance": deepcopy(record.get("field_provenance", {})),
                     "status": "blocked" if context.issues else "qualified_candidate",
                     "approval_state": "PENDING", "schedulable": False}

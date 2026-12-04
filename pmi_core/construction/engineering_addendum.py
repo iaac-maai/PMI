@@ -4,10 +4,20 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 
+from pmi_core.construction import catalogue_registry as catalogue
 from pmi_core.construction import engineering_input as core
 from pmi_core.construction import joint_preparation as joint
+from pmi_core.construction import workforce as crews
 
 VERSION = "pmi-s4-engineering-addendum-response/1"
+# /2 is a strict superset of /1: every /1 document is valid as /2 after changing contract_version.
+VERSION_2 = "pmi-s4-engineering-addendum-response/2"
+SUPPORTED = (VERSION, VERSION_2)
+OPERATING_FIELDS = {VERSION: ("curing_conditions", "release_criterion", "supply", "staged_supply"),
+                    VERSION_2: ("curing_conditions", "release_criterion", "supply", "staged_supply",
+                                "restart_policy")}
+RESTART_KEYS = ("max_segments", "min_segment_minutes", "restart_overhead_minutes", "retention_during_gap",
+                "same_mode_on_restart", "voluntary_pause", "cold_joint_authorization_ref")
 ELEMENT_FIELDS = {"specification_id", "inspection", "strip"}
 JOINT_FIELDS = {"quantity", "method", "effort", "inspection", "dependencies", "resource_requirements",
                 "owner_element_global_id"}
@@ -48,9 +58,12 @@ def _declared(value, provenance):
 
 def apply_addendum(base, addendum):
     """Project validated declarations over detached candidates and return an ordered change ledger."""
+    _require(isinstance(addendum, dict) and addendum.get("contract_version") in SUPPORTED,
+             "Unsupported addendum version")
+    contract = addendum["contract_version"]
     _object(addendum, ("contract_version", "workbook_sha256", "bindings", "element_declarations"),
-            ("shared_specification", "links", "joints", "operating_inputs"))
-    _require(addendum["contract_version"] == VERSION, "Unsupported addendum version")
+            ("shared_specification", "links", "joints", "operating_inputs", "joint_rules", "link_rules")
+            + (("workforce",) if contract == VERSION_2 else ()))
     _require(addendum["workbook_sha256"] == base["workbook_sha256"], "Workbook digest mismatch")
     bindings = addendum["bindings"]
     candidates = base["candidates"]
@@ -84,10 +97,25 @@ def apply_addendum(base, addendum):
             target[key] = deepcopy(value)
             ledger[address] = {"version": version, "path": path, "before": deepcopy(old), "after": deepcopy(value)}
 
+    workforce = addendum.get("workforce") or {}
+    _require(isinstance(workforce, dict) and workforce.keys() <= updated.keys(), "Unknown workforce version")
+    for version, declaration in sorted(workforce.items()):
+        if declaration is None:
+            continue
+        try:
+            crews.validate_workforce(declaration)
+        except crews.WorkforceError as error:
+            raise ValueError(f"Invalid workforce for {version}: {error}") from error
+        pools = {p["pool_id"]: p["category"] for p in updated[version]["configuration"]["versions"][version]["resources"]}
+        _require(all(pools.get(crew_id) == "crew" for crew_id in declaration["crews"]),
+                 f"Workforce crews must be declared crew pools of {version}")
+        write(version, "workforce", updated[version]["intake"]["accepted_addendum_inputs"], "workforce", declaration)
+
     shared = addendum.get("shared_specification")
     if shared is not None:
         _object(shared, ("versions", "value", "provenance"))
         _provenance(shared["provenance"])
+        _check_catalogue(shared["value"])
         for version in _versions(shared["versions"], updated):
             write(version, "concrete_specification", updated[version]["configuration"],
                   "concrete_specification", shared["value"])
@@ -105,12 +133,16 @@ def apply_addendum(base, addendum):
             row = updated[version]
             section = row["configuration"]["versions"][version]
             for gid in _select(section["elements"], rule["selector"]):
-                _element_fields(version, row, section, gid, rule, write)
+                _element_fields(version, row, section, gid, rule, write, contract)
 
     for kind in ("links", "joints", "operating_inputs"):
         by_version = addendum.get(kind, {})
         _require(isinstance(by_version, dict) and by_version.keys() <= updated.keys(), f"Unknown {kind} version")
         for version, records in sorted(by_version.items()):
+            _apply_intake(kind, version, updated[version]["intake"], records, write, contract)
+    for kind in ("links", "joints"):
+        rules = addendum.get("link_rules" if kind == "links" else "joint_rules", [])
+        for version, records in _expand_rules(kind, rules, updated).items():
             _apply_intake(kind, version, updated[version]["intake"], records, write)
 
     for version, candidate in sorted(updated.items()):
@@ -125,7 +157,8 @@ def apply_addendum(base, addendum):
         _check_declared_joints(candidate["intake"], model)
         candidate["assessment"] = assessment.to_dict()
         candidate["execution_authorized"] = False
-    return {"contract_version": "pmi-s4-addendum-change-report/1", "addendum_sha256": document_digest(addendum),
+    return {"contract_version": "pmi-s4-addendum-change-report/1", "response_contract": contract,
+            "addendum_sha256": document_digest(addendum),
             "workbook_sha256": base["workbook_sha256"], "real_project_eligible": False,
             "execution_authorized": False, "candidates": updated,
             "changes": [ledger[key] for key in sorted(ledger)]}
@@ -149,10 +182,44 @@ def _select(elements, selector):
     _require(isinstance(ids, list) and ids and all(isinstance(g, str) and g in elements for g in ids),
              "Unknown or empty element applicability")
     _require(len(ids) == len(set(ids)), "Duplicate element applicability")
+    _require(ids, "Element selector has no applicable records")
     return sorted(ids)
 
 
-def _element_fields(version, row, section, gid, rule, write):
+def _expand_rules(kind, rules, candidates):
+    _require(isinstance(rules, list), f"Expected common {kind} rule list")
+    result = {}
+    for rule in rules:
+        _object(rule, ("targets", "fields", "provenance"), ("orientation",) if kind == "joints" else ())
+        targets = rule["targets"]
+        _require(isinstance(targets, dict) and targets and targets.keys() <= candidates.keys(),
+                 "Common rules must explicitly name qualified versions")
+        _provenance(rule["provenance"])
+        if kind == "joints":
+            _require(rule.get("orientation") in ("horizontal", "vertical"), "Common joint rule needs an orientation")
+        else:
+            _object(rule["fields"], ("lag_minutes", "lag_basis"))
+        for version, identities in sorted(targets.items()):
+            _require(isinstance(identities, list) and identities, f"Empty common rule scope for {version}")
+            intake = candidates[version]["intake"]
+            if kind == "joints":
+                known = {row["interface_id"]: row for row in intake.get("joint_preparation", {}).get("interfaces", [])}
+                _require(all(isinstance(x, str) and x in known and known[x]["orientation"] == rule["orientation"]
+                             for x in identities), f"Unknown joint or orientation conflict for {version}")
+                selectors = [{"interface_id": x, "fields": rule["fields"]} for x in sorted(identities)]
+            else:
+                keys = ("predecessor_global_id", "predecessor_event", "successor_global_id", "successor_event")
+                for selector in identities:
+                    _object(selector, keys)
+                    _require(all(isinstance(x, str) for x in selector.values()), "Invalid common link endpoint")
+                selectors = [{**x, **rule["fields"]} for x in sorted(identities, key=lambda row: tuple(row[k] for k in keys))]
+            _require(len({document_digest(x) for x in selectors}) == len(selectors),
+                     f"Duplicate common {kind} applicability for {version}")
+            result.setdefault(version, []).extend({**x, "provenance": rule["provenance"]} for x in selectors)
+    return result
+
+
+def _element_fields(version, row, section, gid, rule, write, contract=VERSION):
     fields = rule["fields"]
     prov = rule["provenance"]
     element = section["elements"][gid]
@@ -183,7 +250,19 @@ def _element_fields(version, row, section, gid, rule, write):
                   _declared(hours, prov), placeholder=True)
         if declaration.get("productivity") is not None:
             _require(declaration.get("duration") is None, "Declare either STRIP hours or productivity")
-            _measure(declaration["productivity"], "m2/crew_h")
+            v2 = contract == VERSION_2
+            productivity = _object(declaration["productivity"], ("value", "unit"),
+                                   ("area_basis", "crew_pool_id") + (("catalogue_basis",) if v2 else ()))
+            bases = ("standard_and_bundled", "standard_bundled_and_staged") if v2 else ("standard_and_bundled",)
+            _require(productivity.get("area_basis") in (None, *bases), "Unrecognized STRIP measurement basis")
+            if productivity.get("crew_pool_id") is not None:
+                pool_id = productivity["crew_pool_id"]
+                _require(isinstance(pool_id, str) and any(
+                    pool["pool_id"] == pool_id and pool["category"] == "crew" for pool in section.get("resources", [])),
+                    "Unknown STRIP crew pool for this version")
+            _measure({key: productivity[key] for key in ("value", "unit")}, "m2/crew_h")
+            if productivity.get("catalogue_basis") is not None:
+                _check_strip_derivation(productivity, row["intake"]["accepted_addendum_inputs"].get("workforce"))
             target = row["intake"]["accepted_addendum_inputs"].setdefault("strip_productivity", {})
             write(version, f"strip_productivity.{gid}", target, gid,
                   {**declaration["productivity"], "provenance": prov})
@@ -196,15 +275,69 @@ def _measure(raw, unit):
     return raw["value"]
 
 
-def _apply_intake(kind, version, intake, records, write):
+def _check_catalogue(value):
+    """C-F1: a selected or candidate catalogue code must exist and apply; correspondence stays unassumed."""
+    if not isinstance(value, dict):
+        return
+    try:
+        selection = value.get("catalogue_selection")
+        if isinstance(selection, dict) and selection.get("state") == "PROVIDED":
+            catalogue.check_concrete_selection(selection.get("value"))
+        for row in value.get("candidates") or []:
+            if isinstance(row, dict):
+                catalogue.check_use(row.get("code"), "concrete_placement", family=row.get("family"))
+    except catalogue.CatalogueError as error:
+        raise ValueError(f"Catalogue applicability refused: {error}") from error
+
+
+def _check_strip_derivation(productivity, workforce):
+    """STRIP-F1: a catalogue-derived productivity must reproduce from the preserved coefficients,
+    the declared crew composition and the declared working method."""
+    basis = _object(productivity["catalogue_basis"], ("code", "coefficients"))
+    try:
+        item = catalogue.check_use(basis["code"], "formwork_stripping", unit="m2")
+    except catalogue.CatalogueError as error:
+        raise ValueError(f"Catalogue applicability refused: {error}") from error
+    published = {line["child"]: line["yield_per_unit"] for line in item["decomposition"]}
+    _require(basis["coefficients"] == published, "STRIP coefficients differ from the catalogue decomposition")
+    _require(workforce is not None and productivity.get("crew_pool_id") in workforce.get("crews", {}),
+             "STRIP catalogue derivation needs a declared crew composition")
+    reference = {"code": basis["code"], "unit": "m2", "source_sha256": catalogue.SOURCE_SHA256,
+                 "labour_lines": [{"resource_code": k, "person_hours_per_unit": v, "unit": "m2"}
+                                  for k, v in sorted(published.items())]}
+    derived = crews.crew_productivity(crews.catalogue_labour_basis(reference), workforce, productivity["crew_pool_id"])
+    _require(abs(derived["value"] - productivity["value"]) <= 1e-6 * derived["value"],
+             f"STRIP productivity {productivity['value']} differs from the declared derivation {derived['exact']}")
+
+
+def _restart_policy(value):
+    """O-F1 (/2 only): an explicit restart policy; never inferred from concrete supply."""
+    state = value.get("state") if isinstance(value, dict) else None
+    _require(state in ("NOT_PERMITTED", "PERMITTED"), "Restart policy state must be NOT_PERMITTED or PERMITTED")
+    if state == "NOT_PERMITTED":
+        _object(value, ("state",), ("evidence_note",))
+        return
+    _object(value, ("state",) + RESTART_KEYS, ("evidence_note",))
+    _require(type(value["max_segments"]) is int and value["max_segments"] >= 2
+             and type(value["min_segment_minutes"]) in (int, float) and value["min_segment_minutes"] > 0
+             and type(value["restart_overhead_minutes"]) in (int, float) and value["restart_overhead_minutes"] >= 0
+             and value["retention_during_gap"] in ("release", "retain") and value["same_mode_on_restart"] is True
+             and type(value["voluntary_pause"]) is bool
+             and isinstance(value["cold_joint_authorization_ref"], str) and value["cold_joint_authorization_ref"].strip(),
+             "Invalid restart policy")
+
+
+def _apply_intake(kind, version, intake, records, write, contract=VERSION):
     if kind == "operating_inputs":
-        values = _object(records, (), ("curing_conditions", "release_criterion", "supply", "staged_supply"))
+        values = _object(records, (), OPERATING_FIELDS[contract])
         for key, value in sorted(values.items()):
             if value is None:
                 continue
             _object(value, ("value", "provenance"))
             _provenance(value["provenance"])
-            if key == "supply":
+            if key == "restart_policy":
+                _restart_policy(value["value"])
+            elif key == "supply":
                 supply = _object(value["value"], ("state",), ("throughput",))
                 _require(supply["state"] in ("MISSING", "FINITE", "UNCONSTRAINED"), "Invalid supply state")
                 if supply["state"] == "FINITE":
@@ -236,7 +369,12 @@ def _apply_intake(kind, version, intake, records, write):
             _require(not context.issues and (basis is None or basis in ("elapsed", "working")),
                      "Invalid dependency lag")
             target = "confirmed_declaration" if lag is not None and basis is not None else "partial_declaration"
-            write(version, f"links.{':'.join(key)}", known[key], target, item)
+            other = "partial_declaration" if target == "confirmed_declaration" else "confirmed_declaration"
+            recorded = known[key].get(other)
+            _require(recorded is None or all(recorded[field] is None or item[field] is None
+                                             or recorded[field] == item[field] for field in ("lag_minutes", "lag_basis")),
+                     "Conflicting partial and confirmed dependency declaration")
+            write(version, f"links.{':'.join(key)}.{target}", known[key], target, item)
     else:
         known = {row["interface_id"]: row for row in intake.get("joint_preparation", {}).get("interfaces", [])}
         for item in records:

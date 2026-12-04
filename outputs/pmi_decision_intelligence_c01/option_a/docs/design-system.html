@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMI design system · Option A</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/components.css">
+<style>
+ main{max-width:1280px;margin:0 auto;padding:var(--s-7) var(--margin) var(--s-9)}
+ h1{font-size:var(--fs-hero);line-height:var(--lh-tight);letter-spacing:var(--track-tight);color:var(--cobalt)} h1 em{font-style:normal;color:var(--vermilion)}
+ section{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);border-top:1px solid var(--rule-strong);padding:var(--s-6) 0}
+ section>h2{grid-column:1/span 3} section>div{grid-column:4/-1}
+ .sw{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule-strong)} .sw div{height:120px;padding:10px;display:flex;align-items:flex-end;font-size:var(--fs-1);font-weight:600}
+ .row{display:flex;gap:var(--s-3);flex-wrap:wrap;align-items:center;margin:var(--s-3) 0}
+ .gridv{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)} .gridv i{height:48px;background:var(--powder)}
+ .sp{display:flex;gap:var(--s-3);align-items:flex-end}.sp i{display:block;background:var(--cobalt);width:24px}
+</style></head><body><main>
+<h1>PMI<em>.</em><br>Design system</h1>
+<p class="muted" style="margin-top:16px">Option A. Tokens live in <span class="mono">css/tokens.css</span>; components in <span class="mono">css/components.css</span>. Reference page, served by the candidate at <span class="mono">/docs/design-system.html</span>.</p>
+
+<section><h2>Colour</h2><div>
+ <div class="sw"><div style="background:#173CCB;color:#FAF9F5">Cobalt<br>#173CCB</div><div style="background:#EF382D;color:#FAF9F5">Vermilion<br>#EF382D</div><div style="background:#FAF9F5">Warm white<br>#FAF9F5</div><div style="background:#C8D6FF">Powder<br>#C8D6FF</div><div style="background:#FFC6BF">Soft red<br>#FFC6BF</div></div>
+ <p class="muted" style="margin-top:12px;font-size:var(--fs-1)">Brand colours carry identity and emphasis. They are never the only signal of an engineering status.</p></div></section>
+
+<section><h2>Status (separate from brand)</h2><div>
+ <div class="row"><span class="chip verified">Verified</span><span class="chip pending">Pending</span><span class="chip blocked">Blocked</span><span class="chip info">Informational</span><span class="chip future">Future</span></div>
+ <p class="muted" style="font-size:var(--fs-1)">Each status pairs a colour, a glyph shape and a word. Blocked uses a deep red distinct from brand vermilion. Model comparison categories keep their own key: modified, added, removed, metadata, unresolved, unchanged, selected.</p>
+ <div class="row"><span><i class="swatch" style="--sw:var(--cat-modified)"></i>Modified</span><span><i class="swatch" style="--sw:var(--cat-added)"></i>Added</span><span><i class="swatch" style="--sw:var(--cat-removed)"></i>Removed</span><span><i class="swatch" style="--sw:var(--cat-metadata)"></i>Metadata</span><span><i class="swatch" style="--sw:var(--cat-unresolved)"></i>Unresolved</span><span><i class="swatch" style="--sw:var(--cat-unchanged)"></i>Unchanged</span><span><i class="swatch" style="--sw:var(--cat-selected)"></i>Selected</span></div>
+ <div class="notice">Pending / gate notice</div><div class="notice blocked" style="margin-top:8px">Blocked / refusal notice</div><div class="notice info" style="margin-top:8px">Informational notice</div></div></section>
+
+<section><h2>Typography</h2><div>
+ <p style="font-size:var(--fs-hero);line-height:var(--lh-tight);letter-spacing:var(--track-tight);font-weight:700;color:var(--cobalt)">Display</p>
+ <p style="font-size:var(--fs-5);letter-spacing:var(--track-tight);font-weight:700;color:var(--cobalt)">Page title · fs-5</p>
+ <p style="font-size:var(--fs-4);font-weight:700">Section · fs-4</p><p style="font-size:var(--fs-3)">Lead · fs-3</p><p>Body · fs-2 · Helvetica Neue, Helvetica, Arial</p>
+ <p style="font-size:var(--fs-1)">UI · fs-1</p><p class="caps">Label · fs-0 · tracked capitals</p></div></section>
+
+<section><h2>Space and grid</h2><div>
+ <div class="sp"><i style="height:4px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:48px"></i><i style="height:72px"></i><i style="height:112px"></i></div>
+ <p class="muted" style="margin:8px 0 16px;font-size:var(--fs-1)">4 px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 112</p>
+ <div class="gridv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <p class="muted" style="margin-top:8px;font-size:var(--fs-1)">12 columns, 24 px gutter, fluid margin. Borders 1 px hairline; radius 0.</p></div></section>
+
+<section><h2>Controls</h2><div>
+ <div class="row"><button class="btn primary">Primary</button><button class="btn">Secondary</button><button class="btn accent">Accent</button><button class="btn quiet">Quiet</button><button class="btn" disabled>Disabled</button><button class="btn" aria-pressed="true">Selected</button></div>
+ <div class="row"><label class="field"><span class="caps">Select</span><select><option>Option</option></select></label><label class="field"><span class="caps">File</span><input type="file"></label></div></div></section>
+
+<section><h2>Data and selection</h2><div>
+ <div class="table-wrap" style="max-height:200px"><table><thead><tr><th>Element</th><th>Category</th></tr></thead><tbody><tr><td><button class="link">Footing 5</button></td><td>modified</td></tr><tr class="selected"><td><button class="link">Footing 6 (selected)</button></td><td>modified</td></tr></tbody></table></div>
+ <dl class="kv" style="margin-top:12px"><dt>Key</dt><dd>Value</dd><dt>Another</dt><dd>Value</dd></dl></div></section>
+
+<section><h2>Motion</h2><div><p style="font-size:var(--fs-1)">Fast 120 ms (hover) · medium 260 ms (state) · slow 640 ms (reveal). Easing cubic-bezier(.2,.7,.2,1). The signature animation is scroll-driven and reversible; <span class="mono">prefers-reduced-motion</span> removes motion, scroll-jacking and transitions.</p></div></section>
+</main></body></html>

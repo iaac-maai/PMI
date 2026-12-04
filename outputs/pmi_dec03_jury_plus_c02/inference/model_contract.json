@@ -1,0 +1,333 @@
+{
+ "architecture": [
+  9,
+  16,
+  8,
+  1
+ ],
+ "artifact_sha256": {
+  "baselines.joblib": "0e548b360a67246fb49d58a5fb4c964775bb592d403c452e030da63ff79b2a88",
+  "mendeley_test.csv": "e60489af0b2492731fe7ecd31ab9054cb14b30e57fdbbce3581005dc2aec8fc3",
+  "mendeley_train.csv": "55781ad5927284ebcf5e906e971598963c3d12a29f4c2db3bad8698a38b48ec3",
+  "metrics.json": "14e9a585f16653d49f424337210db69e290a9d373d6bd5bc5c0fce75871036bd",
+  "model.pt": "67eecf4e02defeae87be8d7e34019835502a93289faa91abe3e144223f95632c",
+  "preprocessing.joblib": "86adb24d6437537432eb61b8787b3c619e1049fba7fadc88d7e4465571016378",
+  "repeated_cv_summary.csv": "fc4f99667fe578b9cb20c200530be39005721098219675fd81ee4f620f6518ff",
+  "test_predictions.csv": "54cbaea8d5a45865b054e114b943991054cbf63c0a34fefa414aacdaa431a091"
+ },
+ "contract_version": "1.0",
+ "csv_hashes_match_original_metrics_record": {
+  "mendeley_test.csv": true,
+  "mendeley_train.csv": true
+ },
+ "features": [
+  "AreaSite",
+  "BuiltArea",
+  "TowerNum",
+  "TowerHgt",
+  "TowerFlr",
+  "BasementNum",
+  "AreaBase",
+  "UnitNum",
+  "AreaUnit"
+ ],
+ "framework_versions_at_training": {
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "python": "3.12.4",
+  "sklearn": "1.9.1",
+  "torch": "2.15.0+cpu"
+ },
+ "heldout": {
+  "metrics_archived": {
+   "mean": {
+    "MAE": 8.2390625,
+    "R2": -2.2649887898573695e-07,
+    "RMSE": 9.849366577230043
+   },
+   "mlp": {
+    "MAE": 2.6856962203979493,
+    "R2": 0.8657204498014719,
+    "RMSE": 3.6092186363199468
+   },
+   "ridge": {
+    "MAE": 4.522421629279471,
+    "R2": 0.6393493947064068,
+    "RMSE": 5.914956907664795
+   }
+  },
+  "n": 10,
+  "row_ids": [
+   5,
+   10,
+   12,
+   17,
+   20,
+   24,
+   26,
+   27,
+   30,
+   45
+  ]
+ },
+ "integer_features": [
+  "TowerNum",
+  "TowerFlr",
+  "BasementNum",
+  "UnitNum"
+ ],
+ "limitations": [
+  "Small sample; single held-out split is not strong generalization evidence",
+  "Repeated Pr29 identity requires source verification",
+  "Duration units unverified; not an IFC-change delay estimator",
+  "Cost features excluded by default"
+ ],
+ "missing_value_policy": "REJECT. The saved pipeline contains a median imputer, but all 50 source rows have zero missing feature cells (mendeley_quality_report.json), so imputation was never exercised in training or evaluation and is not enabled for new projects.",
+ "model_class": "torch.nn.Sequential(Linear(9,16),ReLU,Linear(16,8),ReLU,Linear(8,1))",
+ "model_id": "duration_v1_mlp",
+ "original_source_paths": {
+  "heldout_data": "data/processed/mendeley_test.csv",
+  "model": "models/duration_v1/model.pt",
+  "preprocessing": "models/duration_v1/preprocessing.joblib",
+  "training_data": "data/processed/mendeley_train.csv",
+  "training_script": "training/train_model.py"
+ },
+ "pickle_static_scan": {
+  "globals": [
+   "dtype.dtype",
+   "joblib.numpy_pickle.NumpyArrayWrapper",
+   "ndarray.dtype",
+   "numpy._core.multiarray._reconstruct",
+   "numpy.ndarray",
+   "sklearn.impute._base.SimpleImputer",
+   "sklearn.pipeline.Pipeline"
+  ],
+  "unexpected": []
+ },
+ "preprocessing_equivalence": {
+  "max_abs_difference_vs_saved_transformer": 0.0,
+  "rows_checked": 50
+ },
+ "preprocessing_params": {
+  "imputer_statistics": [
+   9368.5,
+   24292.5,
+   3.0,
+   58.5,
+   18.0,
+   1.0,
+   981.0,
+   139.0,
+   1782.0
+  ],
+  "imputer_strategy": "median",
+  "scaler_mean": [
+   11603.875,
+   35954.1875,
+   2.5625,
+   62.3125,
+   19.875,
+   0.8125,
+   3561.875,
+   204.9375,
+   2236.65625
+  ],
+  "scaler_scale": [
+   9271.71638219564,
+   28882.804645928063,
+   1.4776988021921111,
+   20.218242845262296,
+   6.89089072616886,
+   0.5266343608235224,
+   5023.0674502115735,
+   171.77455019225053,
+   1142.01093496776
+  ],
+  "scaler_var": [
+   85964724.671875,
+   834216404.2148438,
+   2.18359375,
+   408.77734375,
+   47.484375,
+   0.27734375,
+   25231206.609375,
+   29506.49609375,
+   1304188.9755859375
+  ],
+  "target_mean": 40.6953125,
+  "target_scale": 8.967330979859266
+ },
+ "repeated_grouped_cv": {
+  "mean": {
+   "MAE_mean": 7.263284713743047,
+   "MAE_std": 2.306116478994627,
+   "R2_mean": -0.32153810743885924,
+   "R2_std": 0.40704118881843254
+  },
+  "mlp": {
+   "MAE_mean": 6.4845178142426505,
+   "MAE_std": 1.6648977819959276,
+   "R2_mean": -0.27814555071228175,
+   "R2_std": 0.7546640717671648
+  },
+  "ridge": {
+   "MAE_mean": 6.2544754390674475,
+   "MAE_std": 1.9548059632006436,
+   "R2_mean": -0.1823552964627356,
+   "R2_std": 1.0112959032728264
+  }
+ },
+ "split": {
+  "best_epoch": 1957,
+  "epochs_run": 2000,
+  "fit": 32,
+  "seed": 42,
+  "test": 10,
+  "validation": 8
+ },
+ "state_dict_shapes": {
+  "0.bias": [
+   16
+  ],
+  "0.weight": [
+   16,
+   9
+  ],
+  "2.bias": [
+   8
+  ],
+  "2.weight": [
+   8,
+   16
+  ],
+  "4.bias": [
+   1
+  ],
+  "4.weight": [
+   1,
+   8
+  ]
+ },
+ "target": "ProjDura",
+ "target_unit": "unverified",
+ "target_unit_status": "UNVERIFIED",
+ "task": "total_project_duration",
+ "training_domain": {
+  "basis": "min and max over the 40-row development file; the 32 fitting rows are recorded separately",
+  "development_40": {
+   "AreaBase": [
+    0.0,
+    19327.0
+   ],
+   "AreaSite": [
+    1344.0,
+    41682.0
+   ],
+   "AreaUnit": [
+    838.0,
+    5050.0
+   ],
+   "BasementNum": [
+    0.0,
+    2.0
+   ],
+   "BuiltArea": [
+    3450.0,
+    127535.0
+   ],
+   "TowerFlr": [
+    11.0,
+    33.0
+   ],
+   "TowerHgt": [
+    36.0,
+    94.0
+   ],
+   "TowerNum": [
+    1.0,
+    5.0
+   ],
+   "UnitNum": [
+    11.0,
+    555.0
+   ]
+  },
+  "fitting_32": {
+   "AreaBase": [
+    0.0,
+    19327.0
+   ],
+   "AreaSite": [
+    1344.0,
+    41682.0
+   ],
+   "AreaUnit": [
+    838.0,
+    5050.0
+   ],
+   "BasementNum": [
+    0.0,
+    2.0
+   ],
+   "BuiltArea": [
+    3450.0,
+    127535.0
+   ],
+   "TowerFlr": [
+    11.0,
+    33.0
+   ],
+   "TowerHgt": [
+    36.0,
+    94.0
+   ],
+   "TowerNum": [
+    1.0,
+    5.0
+   ],
+   "UnitNum": [
+    11.0,
+    555.0
+   ]
+  },
+  "heldout_10": {
+   "AreaBase": [
+    0.0,
+    6957.0
+   ],
+   "AreaSite": [
+    3674.0,
+    20972.0
+   ],
+   "AreaUnit": [
+    1010.0,
+    5164.0
+   ],
+   "BasementNum": [
+    0.0,
+    2.0
+   ],
+   "BuiltArea": [
+    9300.0,
+    56441.0
+   ],
+   "TowerFlr": [
+    12.0,
+    31.0
+   ],
+   "TowerHgt": [
+    36.0,
+    94.0
+   ],
+   "TowerNum": [
+    1.0,
+    5.0
+   ],
+   "UnitNum": [
+    24.0,
+    414.0
+   ]
+  }
+ },
+ "training_script_sha256": "522098cccb09fecb0c0e7448a645fd0912581b90554704ca370c715925448b99"
+}

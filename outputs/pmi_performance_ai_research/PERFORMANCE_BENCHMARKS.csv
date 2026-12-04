@@ -1,0 +1,17 @@
+operation,mode,samples,repeats_per_sample,median_ms,min_ms,max_ms,process_peak_working_set_mib
+source IFC read plus SHA-256,filesystem warm,5,1,0.1282,0.1227,0.1333,226.94921875
+IFC import,"new parse, OS file cache warm",5,1,4.5326,4.1233,5.8914,232.265625
+"geometry, parse and Qto",uncached,5,1,145.0105,142.4573,150.4576,242.37890625
+all-pairs contact detection,fresh scan of resident geometry,5,1,3.9672,3.7316,4.181,242.37890625
+net/gross and formwork quantities,resident geometry and contacts,5,1,2.8535,2.817,2.9439,242.37890625
+registered geometry pipeline,first in-process request,1,1,148.4092,148.4092,148.4092,243.546875
+registered geometry pipeline,existing in-process cache hit,5,500,4.9e-05,4.9e-05,5.4e-05,243.546875
+ordered IFC revision comparison,uncached candidate route,3,1,1108.9298,912.0479,1135.3782,251.40234375
+untimed graph generation,"fresh worker, V3",3,1,741.7621,724.915,911.3668,285.625
+full untimed revision impact,new computation,3,1,3321.4298,3253.3945,3703.3389,406.23046875
+verified ordered revision content cache,"hit, immutable bytes",5,300,0.00769,0.006557,0.010647,483.81640625
+pinned MLP checkpoint load,"first object, CPU",1,1,12.0566,12.0566,12.0566,483.81640625
+manual descriptor scaling,resident input,5,500,0.018495,0.014728,0.01916,483.81640625
+pinned MLP CPU inference,"two singles, manual fixture",5,100,0.320688,0.259825,0.522422,483.81640625
+pinned MLP CPU inference,"two rows in one call, manual fixture",5,100,0.138422,0.134722,0.145653,483.81640625
+preliminary alternatives,"warm geometry, four enumerated scenarios",5,1,7.1896,6.7605,7.7808,567.2890625

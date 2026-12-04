@@ -1,0 +1,7 @@
+# Client, project manager and professional workflow evidence
+
+A fresh client context opened the registered V1 model, submitted a Stage 2 request for L01 and generated one request record through double-click. The PM received the same ID, authorized review and assigned the professional with priority and target date. The professional loaded the source IFC and storey, acknowledged and responded, uploaded V2, and linked it to the request. PM and client reviewed the same proposal. The client deferred it, and PM closed the request as a project record. The professional response and client decision were recorded with their revision and request IDs. Separate rejection, clarification and withdrawal paths persisted independently.
+
+An independent API series linked V3 as a later descendant and verified that the three role views returned the same history. IfcOpenShell world-space vertex-set comparison showed identical directly contained L01 building element geometry in V1 and V3, at a tolerance of seven decimal places on the vertex coordinates. V3 serves as a linked response fixture. The original L01 brief remains unresolved.
+
+See [browser run](phaseb_evidence_20261203/phaseb_browser.log), [independent lifecycle and request snapshots](phaseb_evidence_20261203/phaseb_independent_probe.json), [PM revision review](phaseb_evidence_20261203/07_pm_revision_review.png), and [client proposal](phaseb_evidence_20261203/08_client_revised_proposal.png).

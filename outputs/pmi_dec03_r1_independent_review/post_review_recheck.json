@@ -1,0 +1,18 @@
+{
+  "r1": {
+    "manifest": "9a2032c5584a8ea50dc22e6f5d961b164c5b7e03b83d6d8fce8bb0d7d7466329",
+    "matching_payloads": 92,
+    "unchanged_preexisting_extras": 6
+  },
+  "earlier": {
+    "manifest": "fef136e1cb354fe2eacbbd0873920ce6f93546bf54711ac37438423acc23d4e9",
+    "matching_payloads": 390,
+    "unchanged_preexisting_extras": 0
+  },
+  "ports": {
+    "8765": true,
+    "8797": true,
+    "8827": false,
+    "8828": false
+  }
+}

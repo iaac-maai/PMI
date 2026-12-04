@@ -1,0 +1,11 @@
+{
+  "name": "pmi-cloud-synthetic-pilot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

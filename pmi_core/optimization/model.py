@@ -3,6 +3,7 @@ from collections import defaultdict
 from ortools.sat.python import cp_model
 from pmi_core.scheduling.calendar import display, round_duration
 from .diagnostics import deadline_scope
+from .preparation import WorkingLag
 
 def build_model(prepared):
     (zone, origin, limit, tick, tasks, capacities, domains, durations, _, links, deadlines, lower, advanced) = prepared
@@ -71,7 +72,12 @@ def build_model(prepared):
                 demands[rid].append(capacity - value)
         model.add_cumulative(intervals[rid], demands[rid], capacity)
     for left, right, lag in links:
-        model.add(starts[right] >= ends[left] + lag)
+        if isinstance(lag, WorkingLag):
+            arrival = model.new_int_var(0, horizon, f"working-lag:{left}:{right}")
+            model.add_element(ends[left], lag.arrivals, arrival)
+            model.add(starts[right] >= arrival)
+        else:
+            model.add(starts[right] >= ends[left] + lag)
     makespan = model.new_int_var(lower, horizon, "makespan")
     model.add_max_equality(makespan, list(ends.values()))
     labels = {}

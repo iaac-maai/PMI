@@ -1,0 +1,51 @@
+{
+  "approvals": {
+    "engineering_approval_review/priority_approval_register.csv": {
+      "rows": 75,
+      "pending": 75,
+      "distinct_ids": 75
+    },
+    "stage5_4a_independent_verification/engineering_approval_addendum.csv": {
+      "rows": 13,
+      "pending": 13,
+      "distinct_ids": 13
+    }
+  },
+  "d13_active": true,
+  "real_project_eligible": false,
+  "scope": "hypothetical_fixture_only",
+  "historical_benchmark_correspondence": {
+    "option_a/js/benchmark_data.js": {
+      "sha256": "05555ae0e9f19d8012b36770db7fa74f7147827ea6b5bef4097ccd2a7376c288",
+      "byte_equal_earlier_integrated": true
+    },
+    "option_a/js/jury_findings_data.js": {
+      "sha256": "d6d74a7d3609e2babad7e63e509afe7c54ffb500d238cc67d27277fd5ca9ba58",
+      "byte_equal_earlier_integrated": true
+    },
+    "option_a/js/engineering.js": {
+      "sha256": "d1fadbbee597517d8cd2bf0416315786b547de0888c1a9f8ffa5be0d361bbb98",
+      "byte_equal_earlier_integrated": true
+    },
+    "observatory/observatory.mjs": {
+      "sha256": "5a4481d7a5eb73c447edd343b77d7832c092b0d1daa358e2c4c5a23925189b6e",
+      "byte_equal_earlier_integrated": true
+    },
+    "observatory/evidence.json": {
+      "sha256": "ee984ad93ed694908caa99a1853b67dd08dd068d9f888d62c0bd9565c00ccf8b",
+      "byte_equal_earlier_integrated": true
+    },
+    "observatory/standalone.html": {
+      "sha256": "2a9fa5ae94556ad867243e2062e424e1983ab4afca7d6bc491669011f8cdf7cb",
+      "byte_equal_earlier_integrated": true
+    }
+  },
+  "nandini_inner_manifest": {
+    "00_README.md": true,
+    "01_JURY_COMPARISON_VISUALS.pptx": true,
+    "02_ENGINEERING_PRESENTATION_EDITABLE_v2.pptx": true,
+    "03_ENGINEERING_SPEAKER_NOTES_v2.md": true,
+    "04_FINDINGS_CLASSIFICATION.xlsx": true
+  },
+  "F_OBS_1": "- **F-OBS-1:** clicking a node in the 3D Observatory graph raises a Plotly \"Maximum call stack size exceeded\" page error; reproduced in the unmodified standalone V2 dashboard; selection still works; not patched."
+}

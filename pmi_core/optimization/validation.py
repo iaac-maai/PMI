@@ -1,8 +1,8 @@
 """Timestamp checks on serialized results."""
 from collections import defaultdict
 from datetime import datetime
-from pmi_core.scheduling.calendar import display, parse_minute, round_duration
-from .preparation import prepare
+from pmi_core.scheduling.calendar import display, fit_work, parse_minute, round_duration
+from .preparation import WorkingLag, prepare
 from .schemas import require
 from .supply_reporting import report_supply
 
@@ -122,7 +122,10 @@ def validate(problem, result, *, registry):
                                      "capacity": value if scale == 1 else value / scale}
                                     for left, right, value in periods]})
     for left, right, lag in links:
-        require(spans[left][1] + lag * tick <= spans[right][0], f"Precedence violation: {left} → {right}.")
+        finish = spans[left][1]
+        bound = (fit_work(lag.windows, finish, lag.minutes, split=True)[-1][1]
+                 if isinstance(lag, WorkingLag) else finish + lag * tick)
+        require(bound <= spans[right][0], f"Precedence violation: {left} → {right}.")
     finish = max(end for _, end in spans.values())
     for key, deadline in deadlines:
         require((finish if key == "project" else spans[key][1]) <= deadline, f"Missed deadline for {key}.")

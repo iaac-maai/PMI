@@ -56,7 +56,7 @@ def read_source(path, expected_sha256):
 
 
 def qualify_multistorey(source, document, version, *, reservations=(), retention_edges=(),
-                         joint_preparation=None, required_interface_ids=()):
+                         joint_preparation=None, required_interface_ids=(), include_contact_evidence=False):
     """Build qualification evidence and untimed candidates from a single contract version."""
     assessment = engineering.assess(document)
     report = {
@@ -106,6 +106,8 @@ def qualify_multistorey(source, document, version, *, reservations=(), retention
     if geometry["source_sha256"] != contract.source_sha256 or not geometry["pairs"]["qualified"]:
         report["source_issues"].append("GEOMETRY_NOT_QUALIFIED")
         return report
+    if include_contact_evidence:
+        report["ifc_contact_surfaces"] = geometry["pairs"]["contact_surface_records"]
     for gid, storey in sorted(storeys.items()):
         report["storeys"].append({**storey, "source_sha256": contract.source_sha256,
                                   "pmi_storey_id": stable_id(contract.source_sha256, gid),
@@ -114,6 +116,7 @@ def qualify_multistorey(source, document, version, *, reservations=(), retention
     library = load_library()
     specification = assessment.validation.model.concrete_specification
     report["catalogue_issues"] = _catalogue_issues(contract, specification, library)
+    report["engineering_specification"] = asdict(specification) if specification is not None else None
     report["library_provenance"] = {"version": library.version, "hashes": dict(library.hashes)}
     report["qualification_passed"] = not report["catalogue_issues"]
     if report["catalogue_issues"]:
@@ -208,6 +211,7 @@ def _packages(contract, storeys, geometry, library, classifications):
             "pending_approval_ids": [*route.pending_approval_ids,
                                      *(["AP-CR13"] if element.family == "SLAB" else [])],
             "specification_id": element.specification_id,
+            "requires_props": element.requires_props.value,
             "formwork": {scenario: asdict(quantity) for scenario, quantity in element.formwork.items()},
             "reinforcement": asdict(element.reinforcement) if element.reinforcement else None,
             "geometry_volume_m3": geometry["elements"][gid]["qualified_volume_m3"],
@@ -258,7 +262,7 @@ def _activity(operation, activity_id, family, approvals_by_item, rules, edges):
     approvals = {approval for key in approval_keys for approval in approvals_by_item.get(key, ())}
     if operation == "place":
         approvals.add("AP-TOL")
-    return {"id": activity_id, "work_item": work_item, "kind": kind, "quantity_basis": basis,
+    return {"id": activity_id, "operation": operation, "work_item": work_item, "kind": kind, "quantity_basis": basis,
             "unit": unit, "required_input_ids": required, "schedulable": False,
             "approval_state": "PENDING", "pending_approval_ids": sorted(approvals),
             "dependency_rule_ids": dependency_rules, "control_ids": controls}

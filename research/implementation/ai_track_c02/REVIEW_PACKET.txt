@@ -1,0 +1,39 @@
+# Phase A C02 ? independent review packet
+
+**Developer status: frozen and pending independent review. Hold official training and held-out evaluation.**
+
+- C02 implementation SHA-256 `c656aa3677b4ebcb92a9e6a4ccb12a7e9963bc4017bf49c46f0a9f45bd18b3f5`
+- Preserved C01 implementation SHA-256 `7732aa81c396b8fc4303ca3c2fdce6d7ce2984ad5223986a8b26e277b1565c6d`
+- Original protocol SHA-256 `fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a`
+- Independent C01 review SHA-256 `a93e49bc82d814b49c597156f23ac261a21a987cea106917913d9aead376ea4b`
+
+## Correction matrix
+
+| C01 finding | C02 change | Author evidence |
+| --- | --- | --- |
+| Direct stage reached fitting with no live supervision or registration | The CLI and direct stage functions share a run/stage authority check. The canonical single-run registry is created exclusively. The registering process retains the ledger head, launches the exact stage and issues a single-use receipt through the inherited pipe. PID, parent identity, deadline and Windows Job membership and limits are verified in the worker. Official-seed generation and fitting require that stage context. | Preserved C01 control reached the fitting substitute. C02 refused before fitting, generation or checkpoint creation. Tests cover launch receipt, direct interpreter and callable paths, stage order, live owner, malformed/stale registration and concurrent claim. |
+| Invalid C7 reached held-out generation | Check protocol, code, environment, config and run ID. Require exact stage receipts, canonical checkpoint paths and hashes, full selection and final-fit evidence, arm/seed inventory, and supervised budget evidence. Verify C7 before exclusively creating the run-bound test-open marker. Check frozen bytes on reload. | Preserved C01 control reached the held-out substitute with INVALID C7 and created a marker. C02 held-out and generator substitutes remained untouched on refusal. Test cases include changed checkpoint, invalid C7, incomplete arms/budget, and replay with and without a stage receipt. |
+| Run replay and published results | Single canonical registration plus exclusive test-open marker, in-memory ledger anchor and monotonic deadline. A live registering supervisor seals the successful final ledger and result bytes. Publication rechecks evidence and resource history. | Real Windows Job and pipe control under a different, temporary stub fingerprint completed all four stages with inert checkpoints. A changed result failed publication revalidation. |
+
+## Scientific and resource scope
+
+The original protocol and C01 errata are byte-identical. So are simulator, graph, GraphSAGE and non-graph baselines. Source comparison ignores only the new entry gates on official generator and fit calls. The train/validation partitions, architecture, seed plan, grid, both targets, arms, baselines, controls, grouped bootstrap and scientific thresholds are unchanged. The generator-equivalence suite reproduced exact outputs under non-official seeds. See `evidence/science_equivalence.json`.
+
+The C01 resource interpretation is retained: 2,700 wall-clock seconds and 4 GiB, with CPU only. The Windows Job allows one stage worker and enforces a commit cap after accounting for supervisor private memory. A sampled RSS check supplements commit enforcement. Verify that ER-C01-08 is the accepted interpretation of the protocol's 4 GB RAM language. Peak commit and sampled RSS measure different quantities. The elapsed clock is monotonic. Full-scale resource use remains unmeasured.
+
+Estimated official training time is **15?40 minutes on the tested host**, based on one-thread smoke timing at eight base projects per family and 12 epochs, scaled to 60 bases and varying early stopping. The full run can exhaust the 45-minute cap. The estimate is a planning range, not measured official throughput. See `evidence/runtime_estimate.json`.
+
+## Independent reviewer checklist
+
+1. Rehash `CANDIDATE_C02.json` and every listed file. Compute the C02 implementation fingerprint from the compact sorted JSON map of relative Python paths to LF-normalized SHA-256. Verify C01 and the original Phase A snapshot and protocol hashes.
+2. Use the existing PMI virtual environment from the repository root. Start a fresh interpreter, copy the candidate source and tests into a temporary `research/implementation/ai_track_c02`, and place the preserved original Phase A snapshot in a sibling `ai_track`. Run `python -I -B -m unittest discover -s <temp>/research/implementation/ai_track_c02/tests -v`. Expect 101 tests, zero skips or failures. Logs and scripts are under `evidence/`.
+3. From the repository root, rehash the installed C02 directory against this archive, then run `python -B <snapshot>/evidence/c01_failure_controls.py` and `python -B <snapshot>/evidence/c02_live_supervision_stubs.py`. The latter makes a new temporary candidate with replacement fit/evaluation bodies and TEST_ONLY external evidence. It does not exercise official-seed data or publish results. The logs should show two C01 failures reproduced, four live Windows supervised stub stages, and changed-result refusal. Rehash both original snapshots afterward.
+4. Independently try an official binding with missing or stale registration, a direct callable and a child launch with wrong or absent Job, then attempt held-out admission with invalid C7, a changed checkpoint, missing arm/seed, invalid budget evidence and a prior test-open marker. Assert refusal before generation, fitting or checkpoints. Use stubs for all official work bodies.
+5. Check the trust boundary. The checker reads coordinator and independently reviewed decisions from the controlled approvals directory. It pins the exact bytes in the registration, with the coordinator decision also binding the run ID. The local operator must control writes to installed code, the shared approvals directory and official output root. Python code running with the same account and arbitrary write or process-injection privileges is outside this boundary. Do not equate internal hash chains with externally signed publication.
+6. Issue an independent verdict against the exact C02 fingerprint. Keep official training and held-out evaluation closed until the distinct user authorization. Review smoke author evidence as pipeline verification only.
+
+## Test results and status
+
+Author checks include all 84 applicable C01 tests and 17 C02 regression tests. The two preserved C01 negative controls reproduced with substitutes. The positive live Windows chain used inert work bodies and temporary fixture evidence. The official training/evaluation directory and external authorization files were not created in the worktree.
+
+The frozen production integrated inventory remains `f5f832c1324f91bf42047ecffdc3c2208d25fae1c9a171be199a40d2bd2bf578`. All 24 production source hashes and nine registered provenance hashes matched. Active integrity still reports the 179 additions and the previously authorized Request A file delta. The production acceptance and all 88 engineering approvals remain pending, and D13 is active.

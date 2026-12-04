@@ -1,0 +1,71 @@
+{
+  "torch": "2.6.0+cu124",
+  "torch_geometric": "2.6.1",
+  "torch_binary_hashes": {
+    "__init__.py": "0901a8ad92b30f947405e28fc98dd21c578cfbe8796b0173de931f42079b1f89",
+    "version.py": "b7d0c451533c0da1a2dd77ea0fc3f9e89743e466566c6778929e86d0bfd498a1",
+    "lib\\torch_cuda.dll": "f798b6307caba957d3dbfc64ede4ab8d992260c5e2cdb5cc2ec7fb75b3ddf23e"
+  },
+  "package_additions": {
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "attrs": "26.1.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "colorama": "0.4.6",
+    "frozenlist": "1.8.0",
+    "idna": "3.20",
+    "multidict": "7.2.1",
+    "propcache": "0.5.4",
+    "psutil": "7.2.2",
+    "pyparsing": "3.3.3",
+    "requests": "2.34.2",
+    "torch-geometric": "2.6.1",
+    "tqdm": "4.70.1",
+    "urllib3": "2.8.0",
+    "yarl": "1.25.1"
+  },
+  "nodes": 687,
+  "edges": 2748,
+  "cuda": "12.4",
+  "maximum_batch_error": 1.6763806343078613e-07,
+  "synthetic_optimizer_steps": 3,
+  "benchmarks": [
+    {
+      "variant": "original_individual",
+      "mean_ms": 10.875968000036664,
+      "peak_mib": 10.19775390625
+    },
+    {
+      "variant": "original_batched",
+      "mean_ms": 2.8247919998830184,
+      "peak_mib": 10.4951171875
+    },
+    {
+      "variant": "matched_no_edge",
+      "mean_ms": 2.1680840000044554,
+      "peak_mib": 10.4560546875
+    },
+    {
+      "variant": "within_graph_shuffled",
+      "mean_ms": 2.597191999957431,
+      "peak_mib": 10.5009765625
+    },
+    {
+      "variant": "non_graph_linear",
+      "mean_ms": 0.08388800008106045,
+      "peak_mib": 8.7958984375
+    },
+    {
+      "variant": "graph_norm",
+      "mean_ms": 4.3847519998962525,
+      "peak_mib": 10.5068359375
+    },
+    {
+      "variant": "batch_norm",
+      "mean_ms": 2.8595400000631344,
+      "peak_mib": 10.509765625
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "fixture": "3Ujf87$1DIsBpiCHaJ8jL3",
+    "sha256": "be53a4bfdd3d05ca234ceabf598fe57b6d2fcbf01192734fce0506f3ec791d87",
+    "base_sha256": "12bb1db5cd42b65d154e957ca756651eaa570ea364bf697fc626ea55ee3c4a57",
+    "outputs_equivalent": true,
+    "submission_features": {
+      "scope": "hypothetical_fixture_only",
+      "real_project_eligible": false,
+      "geometry_sha256": "be53a4bfdd3d05ca234ceabf598fe57b6d2fcbf01192734fce0506f3ec791d87",
+      "coverage": "supported_box_subset_complete",
+      "elements": 32,
+      "supported_volume_m3": 32.25,
+      "class_counts": {
+        "IfcColumn": 32,
+        "IfcBeam": 0,
+        "IfcSlab": 0,
+        "IfcFooting": 0,
+        "IfcWall": 0
+      },
+      "unsupported_elements": 0,
+      "prediction": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "no qualified mapping from IFC features to registered model descriptors"
+      }
+    }
+  },
+  {
+    "fixture": "2AJXis$3fUxRTUeKOvBnbx",
+    "sha256": "b1127f1b07c856620067977fe6f75c7fffb5879b9d17aa0a60264513f6408179",
+    "base_sha256": "97f197d9d3408b18074b1e3beb471af1bb320718636d5919bf5e38aa8f41a180",
+    "outputs_equivalent": true,
+    "submission_features": {
+      "scope": "hypothetical_fixture_only",
+      "real_project_eligible": false,
+      "geometry_sha256": "b1127f1b07c856620067977fe6f75c7fffb5879b9d17aa0a60264513f6408179",
+      "coverage": "supported_box_subset_complete",
+      "elements": 288,
+      "supported_volume_m3": 288.25,
+      "class_counts": {
+        "IfcColumn": 288,
+        "IfcBeam": 0,
+        "IfcSlab": 0,
+        "IfcFooting": 0,
+        "IfcWall": 0
+      },
+      "unsupported_elements": 0,
+      "prediction": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "no qualified mapping from IFC features to registered model descriptors"
+      }
+    }
+  },
+  {
+    "fixture": "3zejR8CPbRJvGiAoPks6w4",
+    "sha256": "a1d390c71872de6e60e28b479af985c44bc73ff592dd0843ddd19de1f643627f",
+    "base_sha256": "e6461d2456fe768e9bc862b04f7c3efcdb012adcaaab498f9868d6f4502b8556",
+    "outputs_equivalent": true,
+    "submission_features": {
+      "scope": "hypothetical_fixture_only",
+      "real_project_eligible": false,
+      "geometry_sha256": "a1d390c71872de6e60e28b479af985c44bc73ff592dd0843ddd19de1f643627f",
+      "coverage": "supported_box_subset_complete",
+      "elements": 1536,
+      "supported_volume_m3": 1536.25,
+      "class_counts": {
+        "IfcColumn": 1536,
+        "IfcBeam": 0,
+        "IfcSlab": 0,
+        "IfcFooting": 0,
+        "IfcWall": 0
+      },
+      "unsupported_elements": 0,
+      "prediction": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "no qualified mapping from IFC features to registered model descriptors"
+      }
+    }
+  }
+]

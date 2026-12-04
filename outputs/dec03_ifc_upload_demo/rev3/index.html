@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMI | Model Intelligence</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script defer src="/plotly.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">PMI <span>/</span> PROJECT MANAGEMENT INTELLIGENCE</div>
+  <nav aria-label="Workspaces">
+    <button id="model-nav" aria-pressed="true" type="button">Model Intelligence</button>
+    <button id="planning-nav" aria-pressed="false" type="button">Construction Planning</button>
+    <button id="ai-nav" aria-pressed="false" type="button">AI Research</button>
+  </nav>
+</header>
+<main>
+  <section id="workspace">
+    <h1>IFC revision comparison</h1>
+    <p class="gate">Architectural comparison available — engineering qualification required before construction scheduling.</p>
+    <form id="upload" class="panel">
+      <label>Original IFC<input type="file" id="original" accept=".ifc" required><span id="original-info">IFC2X3 · up to 12 MiB</span></label>
+      <label>Revised IFC<input type="file" id="revised" accept=".ifc" required><span id="revised-info">IFC2X3 · up to 12 MiB</span></label>
+      <div class="actions"><button type="submit" class="primary" id="analyze">Analyze revisions</button><button type="reset" id="reset">Clear uploads</button></div>
+    </form>
+    <p id="status" role="status">Choose the original and revised IFC files.</p>
+    <section id="results" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="columns">
+        <section class="panel">
+          <div class="panel-head"><h2>Model view</h2><div class="actions"><button id="fit" type="button">Fit Model</button><button id="clear" type="button">Reset selection</button></div></div>
+          <div class="controls">
+            <label>View <select id="side"><option value="overlay">Comparison overlay</option><option value="original">Original</option><option value="revised">Revised</option></select></label>
+            <label><input id="isolate" type="checkbox"> Isolate changes</label>
+            <label>IFC class <select id="class"><option value="">All classes</option></select></label>
+          </div>
+          <div id="viewer" aria-label="Interactive IFC model"></div>
+          <p class="legend" aria-label="Model colour key">
+            <span data-color="selected">Selected</span><span data-color="modified">Modified</span>
+            <span data-color="unresolved">Unresolved</span><span data-color="added">Added</span>
+            <span data-color="removed">Removed</span><span data-color="metadata_only">Metadata only</span>
+            <span data-color="unchanged">Unchanged</span>
+          </p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Change register</h2><button type="button" id="download">Export JSON</button></div>
+          <section id="detail" aria-live="polite" aria-label="Selected element evidence"><p>Select a row or a model element to inspect its evidence.</p></section>
+          <div class="controls"><label>Category <select id="category"><option value="">All categories</option></select></label><span id="row-count"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>Original / revised element</th><th>Category</th><th>IFC class / GlobalId</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+      </div>
+    </section>
+  </section>
+  <section id="planning" hidden>
+    <h1>Construction Planning</h1>
+    <p id="planning-status" role="status">Checking authenticated R0…</p>
+    <div class="actions"><button id="planning-retry" type="button">Check R0 again</button>
+      <a id="open-r0" href="http://127.0.0.1:8765/" target="_blank" rel="noopener" hidden>Open R0 in a separate tab</a>
+    </div>
+    <iframe id="r0-frame" title="Authenticated R0 planning replay" hidden></iframe>
+  </section>
+  <section id="research" hidden>
+    <h1>Phase A research design</h1>
+    <p>GraphSAGE is compared with non-graph and matched edge controls on synthetic family-disjoint data. Official results are pending.</p>
+    <p id="ai-status" hidden>The design diagram is unavailable. Use the saved jury presentation.</p>
+    <img id="ai-design" alt="Phase A experimental design and comparison controls" src="/ai-design.png">
+  </section>
+</main>
+</body>
+</html>

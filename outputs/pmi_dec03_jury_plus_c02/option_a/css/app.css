@@ -1,0 +1,115 @@
+/* Application shell and the four workspaces */
+#app { height: 100vh; display: grid; grid-template-rows: var(--header-h) minmax(0, 1fr) var(--status-h); background: var(--paper); }
+
+#appbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; border-bottom: var(--bw) solid var(--rule-strong); padding: 0 var(--margin); gap: var(--s-6); }
+#appbar .wordmark { align-self: center; font-weight: 700; font-size: 1.5rem; letter-spacing: var(--track-tight); color: var(--cobalt); background: none; border: 0; cursor: pointer; padding: 0; }
+#appbar .wordmark b { color: var(--vermilion); }
+#tabs { display: flex; align-items: stretch; gap: 0; min-width: 0; }
+#tabs button { background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; padding: 0 var(--s-4); color: var(--ink-2); display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: var(--fs-1); font-weight: 600; transition: color var(--t-fast), border-color var(--t-fast); }
+#tabs button .n { font-size: var(--fs-0); letter-spacing: var(--track-caps); color: var(--ink-3); font-weight: 700; }
+#tabs button:hover { color: var(--cobalt); }
+#tabs button[aria-selected="true"] { color: var(--cobalt); border-bottom-color: var(--vermilion); }
+#tabs button[aria-selected="true"] .n { color: var(--vermilion); }
+#context { display: flex; align-items: center; gap: var(--s-3); }
+#context .field { grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+#context select { padding: 5px 8px; }
+
+#views { min-height: 0; position: relative; }
+.view { position: absolute; inset: 0; overflow: auto; padding: var(--s-5) var(--margin) var(--s-6); }
+.view.fill { overflow: hidden; display: flex; flex-direction: column; gap: var(--s-4); }
+.view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+.view-head .eyebrow { color: var(--vermilion); }
+.view-head h1 { font-size: var(--fs-5); line-height: 1; letter-spacing: var(--track-tight); color: var(--cobalt); font-weight: 700; margin-top: 6px; }
+.view.fill .view-head h1 { font-size: clamp(1.5rem, 2.1vw, 2rem); margin-top: 2px; }
+.view.fill { padding-top: var(--s-4); padding-bottom: var(--s-4); gap: var(--s-3); }
+.view-head .lede { max-width: 64ch; color: var(--ink-2); font-size: var(--fs-2); margin-top: 8px; }
+
+#statusbar { border-top: var(--bw) solid var(--rule-strong); display: flex; align-items: center; gap: var(--s-5); padding: 0 var(--margin); font-size: var(--fs-0); letter-spacing: var(--track-caps); text-transform: uppercase; font-weight: 700; color: var(--ink-2); overflow: hidden; white-space: nowrap; }
+#statusbar span b { color: var(--vermilion); }
+
+/* ---- 01 Model Intelligence ---- */
+#mi-upload { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: var(--s-4); padding: var(--s-3) var(--s-4); }
+#mi-upload .actions { display: flex; gap: var(--s-2); }
+#mi-upload .info { font-size: var(--fs-0); color: var(--ink-2); overflow-wrap: anywhere; }
+#mi-status { font-size: var(--fs-1); color: var(--ink-2); min-height: 1.4em; }
+#mi-status.error { color: var(--st-blocked); font-weight: 600; }
+#mi-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(420px, 34vw, 560px); gap: var(--s-4); }
+#mi-viewport { position: relative; min-height: 0; }
+#mi-controls { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; padding: var(--s-2) var(--s-4); border-bottom: var(--bw) solid var(--rule); font-size: var(--fs-1); }
+#viewer { flex: 1; min-height: 0; background: var(--wash); position: relative; }
+#viewer .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--ink-2); padding: var(--s-6); }
+#viewer .empty b { display: block; color: var(--cobalt); font-size: var(--fs-4); letter-spacing: var(--track-tight); margin-bottom: 6px; }
+#legend { display: flex; flex-wrap: wrap; gap: 6px var(--s-4); padding: var(--s-2) var(--s-4); border-top: var(--bw) solid var(--rule); font-size: var(--fs-0); letter-spacing: .04em; text-transform: uppercase; font-weight: 700; color: var(--ink-2); }
+#mi-rail { display: grid; grid-template-rows: auto minmax(120px, 1fr) minmax(200px, 1.25fr); gap: var(--s-3); min-height: 0; }
+#mi-summary { flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: var(--s-3) var(--s-4); }
+#mi-summary button { cursor: pointer; background: var(--paper); border: var(--bw) solid var(--rule-strong); padding: 5px 9px; font-size: var(--fs-1); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+#mi-summary button b { font-size: var(--fs-3); font-variant-numeric: tabular-nums; }
+#mi-summary button[aria-pressed="true"] { background: var(--cobalt); color: var(--paper); }
+#mi-summary button.prio { border-width: 2px; }
+#mi-register { min-height: 0; } #mi-register .table-wrap { flex: 1; }
+#mi-inspector { min-height: 0; } #mi-inspector .panel-body { overflow: auto; flex: 1; font-size: var(--fs-1); }
+#mi-inspector h3 { font-size: var(--fs-3); color: var(--cobalt); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.diff th:nth-child(1) { width: 34%; } .diff td.old { color: var(--st-blocked); } .diff td.new { color: var(--st-verified); font-weight: 600; } .diff td.delta { white-space: nowrap; }
+#mi-gate { display: flex; gap: var(--s-3); align-items: center; }
+#mi-gate .notice { flex: 1; }
+
+/* ---- 02 Engineering Intelligence ---- */
+.eng-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4); margin-top: var(--s-5); }
+.eng-grid > .panel { grid-column: span 6; } .eng-grid > .wide { grid-column: span 12; } .eng-grid > .third { grid-column: span 4; }
+.bigfig { font-size: clamp(2.2rem, 4.2vw, 3.6rem); line-height: 1; letter-spacing: var(--track-tight); font-weight: 700; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.bigfig small { font-size: var(--fs-1); letter-spacing: 0; color: var(--ink-2); font-weight: 400; display: block; margin-top: 6px; }
+.cells { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; margin: var(--s-3) 0; }
+.cells i { aspect-ratio: 1.6; border: var(--bw) solid var(--cobalt); background: transparent; }
+.cells.on i { background: var(--cobalt); }
+.cells.off i { border-style: dashed; border-color: var(--st-blocked); background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(179, 38, 30, .22) 4px 5px); }
+.stack { display: grid; gap: var(--s-3); }
+.rowline { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); padding: 8px 0; border-bottom: var(--bw) solid var(--rule); align-items: start; font-size: var(--fs-1); }
+.rowline:last-child { border-bottom: 0; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 190px 1fr 28px; gap: 10px; align-items: center; font-size: var(--fs-1); }
+.bar i { height: 12px; background: var(--wash); position: relative; border: var(--bw) solid var(--rule); } .bar i u { position: absolute; inset: 0 auto 0 0; background: var(--st-pending); }
+
+/* ---- 03 Construction Planning ---- */
+#cp-main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(280px, 24vw, 360px) minmax(0, 1fr); gap: var(--s-4); }
+#cp-rail { overflow: auto; display: grid; gap: var(--s-3); align-content: start; }
+#cp-stage { position: relative; min-height: 0; display: flex; flex-direction: column; }
+#r0-frame { flex: 1; border: 0; width: 100%; min-height: 0; background: var(--wash); }
+#cp-empty { flex: 1; display: grid; place-items: center; padding: var(--s-6); text-align: center; background: var(--wash); }
+#cp-split { height: 10px; cursor: row-resize; background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 6px); border-top: var(--bw) solid var(--rule-strong); touch-action: none; }
+.idcard { border: var(--bw-2) solid var(--vermilion); padding: var(--s-3) var(--s-4); display: grid; gap: 6px; }
+.idcard h3 { font-size: var(--fs-3); color: var(--vermilion); letter-spacing: -.01em; }
+
+/* ---- 04 AI Research ---- */
+.ai-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4); margin-top: var(--s-5); align-items: start; }
+.ai-grid > .a { grid-column: span 7; } .ai-grid > .b { grid-column: span 5; } .ai-grid > .full { grid-column: 1 / -1; }
+.diagram { width: 100%; height: auto; display: block; background: var(--paper); }
+.diagram text { font-family: var(--font); fill: var(--ink); }
+.dnode { cursor: pointer; } .dnode rect { fill: var(--paper); stroke: var(--cobalt); stroke-width: 1.5; transition: fill var(--t-fast); }
+.dnode:hover rect, .dnode:focus rect, .dnode.on rect { fill: var(--powder); }
+.dnode.target rect { stroke: var(--vermilion); stroke-width: 2; }
+.dedge { stroke: var(--cobalt); stroke-width: 1.4; fill: none; opacity: .6; } .dedge.on { stroke: var(--vermilion); stroke-width: 2.4; opacity: 1; }
+.stepper { display: flex; gap: var(--s-2); flex-wrap: wrap; margin: var(--s-3) 0; }
+.arms { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0; border-top: var(--bw) solid var(--rule-strong); border-left: var(--bw) solid var(--rule-strong); }
+.arm { border-right: var(--bw) solid var(--rule-strong); border-bottom: var(--bw) solid var(--rule-strong); padding: var(--s-3); font-size: var(--fs-1); display: grid; gap: 4px; align-content: start; }
+.arm b { font-size: var(--fs-0); letter-spacing: var(--track-caps); color: var(--vermilion); }
+.arm.graph { background: var(--powder); }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: var(--s-3) 0; }
+.flow > div { border: var(--bw) solid var(--rule-strong); margin-left: -1px; padding: var(--s-3); font-size: var(--fs-1); display: grid; gap: 4px; }
+.flow > div b { font-size: var(--fs-0); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--cobalt); }
+.gates { display: grid; gap: 0; }
+.gates .rowline { grid-template-columns: 44px 1fr auto; }
+.gates .rowline .n { font-weight: 700; color: var(--vermilion); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+
+@media (max-width: 1100px) {
+  #mi-main, #cp-main { grid-template-columns: 1fr; } .eng-grid > .panel, .eng-grid > .third, .ai-grid > .a, .ai-grid > .b { grid-column: 1 / -1; }
+  #context .field > .caps { display: none; } #tabs button .n { display: none; } .flow { grid-template-columns: 1fr 1fr; } .compare { grid-template-columns: 1fr; }
+}
+
+#mi-register .panel-head { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
+#mi-register .panel-head .field { margin-left: auto; }
+#mi-register .btn { padding: 5px 10px; white-space: nowrap; }
+#mi-inspector .panel-head { padding: 8px 12px; flex-wrap: nowrap; }
+#insp-conf { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+th { white-space: nowrap; }
+#mi-rail { grid-template-rows: auto minmax(150px, 1fr) minmax(190px, 1fr); }

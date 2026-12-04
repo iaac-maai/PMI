@@ -1,0 +1,34 @@
+﻿{
+    "workerd":  {
+                    "engines":  {
+                                    "node":  "\u003e=16"
+                                },
+                    "tarball":  "https://registry.npmjs.org/workerd/-/workerd-1.20261129.1.tgz",
+                    "version":  "1.20261129.1",
+                    "integrity":  "sha512-ASqCkTnd53qhWVKaqkPHOS/KbzaO8ps58nMuvRxfKsQOaXvzf0ncoyCdODEW+ond8tUHArF8Y9h2zfYqXcm8jw=="
+                },
+    "@cloudflare/workerd-windows-64":  {
+                                           "engines":  {
+                                                           "node":  "\u003e=16"
+                                                       },
+                                           "tarball":  "https://registry.npmjs.org/@cloudflare/workerd-windows-64/-/workerd-windows-64-1.20261129.1.tgz",
+                                           "version":  "1.20261129.1",
+                                           "integrity":  "sha512-Wzli8yhmD7Hj16hCDrwBTfF5L0xt2B/yr09UJFRYs32IVx0gmOYd8d9EhHQ9S4DODAQBKUnMWdZipdqZWK/k0g=="
+                                       },
+    "wrangler":  {
+                     "engines":  {
+                                     "node":  "\u003e=22.12.0"
+                                 },
+                     "tarball":  "https://registry.npmjs.org/wrangler/-/wrangler-4.170.0.tgz",
+                     "version":  "4.170.0",
+                     "integrity":  "sha512-QKVXAFNHDCMj140jQ/+HDb3VJ7bjHiE2AGUxg+RZdxUZJsW+vgRYNYOZzSQ5Wn5nZAqR6iHvhhovYL6N1D20zA=="
+                 },
+    "miniflare":  {
+                      "engines":  {
+                                      "node":  "\u003e=22.12.0"
+                                  },
+                      "tarball":  "https://registry.npmjs.org/miniflare/-/miniflare-5.20261129.0-beta.tgz",
+                      "version":  "5.20261129.0-beta",
+                      "integrity":  "sha512-JMvkB+pBXW1pK0FTF4yANLhLfCv0TdwoXeOAkkw/EaQ9+qzJAO5jnEuXFj9lDeBcXXr/5oYkMNHNyOpgxt03Sg=="
+                  }
+}

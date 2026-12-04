@@ -1,0 +1,20 @@
+PMI revision-pair target contract / research draft / no eligible labels
+
+Common binding: project, conservative revision family, ordered source hashes, review scope, affected ID or explicit source binding, submission observation cutoff, outcome observation window, evidence artifact hash, reviewer, adjudication status, admission policy and unit. Track unreviewed and unavailable as null and mask false. A zero or no-impact label needs affirmative observation under coverage. Independent engine agreement establishes software behavior only.
+
+1. Element-level impact classification
+   Target: reviewer-confirmed no change / affected / unresolved on the specified IFC pair, with a separate structural or construction interpretation field if warranted. The element identifier must resolve in the linked revision or carry an explicit original-only identity. Nandini may review drawings, geometry, scope and links as a reference annotation with independent sign-off. An observed economic or construction consequence needs project evidence. The untrained three-output interface has no operational meaning. An unresolved annotation is withheld from supervised scoring under this initial policy.
+
+2. Activity-level impact classification
+   Target: affected/no-impact/unresolved for an activity ID with frozen package, as-of programme and revision evidence. A reviewer can independently annotate plausible scope and dependency effects, separately from actual observations. Actual delay, rework or cancellation needs contemporaneous work records. IFC task sequence edges alone provide no outcome.
+
+3. Phase-level impact prediction
+   Target: impacted/unimpacted/unresolved for a defined phase and predeclared roll-up rule. Nandini can independently review phase boundaries and attribution on controlled fixtures. Real effects require observed authorized programme updates and linked phase records. Never treat a candidate engine's phase ranking or graph traversal as the oracle.
+
+4. Duration displacement
+   Target: signed observed working-time displacement with calendar, cutoff, comparison baseline, planned/outturn flags, observation window and attribution uncertainty. Freeze both snapshots and provide independently verified logged starts/finishes, scope and competing causes. A reviewer can validate method and units, while supervised real displacement requires actual historical evidence. Counterfactual delay or a causal fraction is a distinct research target and requires an approved attribution protocol.
+
+5. Additional resource requirements
+   Target: signed quantity and class of independently evidenced incremental worker-hours, machine-hours, plant/hire occupancy or materials, with baseline, actual vs planned basis and scope. Nandini can endorse a resource specification or estimate as controlled annotation. Real labels require corroborated time sheets, use logs, measured quantities and attributable change records. Different resource dimensions remain separate.
+
+Existing loader constructs feature and target masks, all target eligibility is false. Partitions are prepared by project/family, shared source hashes and shared synthetic generator. A future holdout needs multiple rights-cleared distinct project groups and an independently reviewed pretraining protocol. No checkpoint is loaded, written or trained.

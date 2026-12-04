@@ -1,0 +1,75 @@
+{
+  "context": {
+    "project": "s4",
+    "revision": "V1",
+    "source_model_sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+    "evidence_version": "pmi-integrated-evidence/1",
+    "qualification_status": "geometry_and_untimed_evidence",
+    "service_ready": true,
+    "scope": "hypothetical_fixture_only",
+    "real_project_eligible": false,
+    "limitations": [
+      "D13 is active. Candidate scope is hypothetical. All 88 engineering approvals are pending."
+    ]
+  },
+  "data": {
+    "revision": "V1",
+    "source_sha256": "f142bef80476113fe75dba329df280b086e3d627e174397c38ac27fed7691109",
+    "schedule_eligible": false,
+    "publication_eligible": false,
+    "gates": {
+      "geometry_ready": {
+        "state": "verified_existing",
+        "reason": "Registered IFC solids and identity evidence."
+      },
+      "engineering_quantities_ready": {
+        "state": "hypothetical_only",
+        "reason": "Net quantities, hypothetical formwork and synthetic reinforcement have distinct qualification."
+      },
+      "dependency_graph_ready": {
+        "state": "blocked",
+        "reason": "Typed live seam loses confirmed links. Disposable previews do not authorize execution."
+      },
+      "workforce_ready": {
+        "state": "partial",
+        "reason": "STRIP has a hypothetical crew. Remaining activities need approved input."
+      },
+      "resource_capacity_ready": {
+        "state": "unverified",
+        "reason": "Crew consistency and missing labour/equipment pools remain unresolved."
+      },
+      "productivity_ready": {
+        "state": "partial",
+        "reason": "STRIP reference exists. FORM and joint work lack qualified productivity."
+      },
+      "calendar_ready": {
+        "state": "unverified",
+        "reason": "No approved S4 schedule calendar is established by this candidate."
+      },
+      "concrete_specification_ready": {
+        "state": "blocked",
+        "reason": "Catalogue selection and specification fields remain unresolved."
+      },
+      "inspection_ready": {
+        "state": "blocked",
+        "reason": "Positive inspection basis, effort, duration and criteria are unresolved."
+      },
+      "strength_release_ready": {
+        "state": "blocked",
+        "reason": "Elapsed placeholder does not establish strength release."
+      },
+      "cost_inputs_ready": {
+        "state": "blocked",
+        "reason": "Qualified prices and scope are unavailable."
+      },
+      "schedule_eligible": {
+        "state": "blocked",
+        "reason": "D13 prohibits S4 scheduling and estimation."
+      },
+      "publication_eligible": {
+        "state": "blocked",
+        "reason": "No accepted S4 schedule or IFC4D publication authorization."
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# December 14 integration roadmap
+
+1. **Independent acceptance first.** Retest C02 lifecycle write paths on a newly released candidate. Resolve the outstanding bulk completion rationale defect. Preserve R1 and accepted references. Keep the 183-path integrity decision separate.
+2. **Wire reviewed local interfaces.** Claude reviews and integrates immutable keys, scoped job receipts and prediction envelopes in a separate candidate. Acceptance includes baseline/variant order, permission revocation, project switch, observer cancellation, weight-only recalculation and provider failure. Preserve the complete provider as the comparison oracle.
+3. **Prove optimization scope.** Demonstrate exact equality for the fixture-size sweep and run the independent non-Ahmed test. Admit incremental graph reuse only for fully covered cases. Measure cold request, warm cache, misses, key construction, workstation memory and visible UI latency before proposing an operational change.
+4. **Verify the hardware path without changing science.** Use the exact GPU lock, verify CUDA FP32 and PyG, and keep the CPU fallback. Adapt backend only with exact-model equivalence and realistic workload calibration. No neural prediction is necessary for the research demonstration.
+5. **Authorize science independently.** Review each request and its provenance, family split, fit scope, computational budget and sealed test policy. MLP development and Cambridge development reference replay have executable commands for separately approved use. The Cambridge CUDA real-data adapter and exact DSLIB temporal and IFC impact targets remain unqualified. C02/O6 must follow their existing independent controls.
+6. **Independent closure.** Rehash both release candidates, check runtime isolation, get an independent verdict and retain exact logs before any promotion. No publication or deployment during this stage.
+
+Use [C03 handoff](CLAUDE_C03_HANDOFF.md), [independent IFC test](DECEMBER_14_GENERALIZATION_TEST.md), and [path-by-path approval package](../../pmi_integrity_approval_next_stage/README.md).

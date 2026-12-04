@@ -1,0 +1,7 @@
+pmi-revision-pair-research/1
+
+Only submission_features is eligible for feature transformation. It reconstructs observations from registered original IFC bytes, and does not establish historical feature availability beyond those bytes. Matching is exact GUID only. Preserve ambiguous geometry equivalence and raw authored QTO unit uncertainty. Source placement and IFC relationship evidence are independent from archived inferred contact/dependency graph changes. No asserted connection is not proof of no physical contact. No asserted task precedence is not proof of an unconstrained build sequence.
+
+Deterministic outputs are from byte-bound archived engine results and must never be treated as outcomes or included in x. This prototype exports no supervised labels. Real labels need independent dated observations, linkage and specific approval. Stage records require a human-supplied evidence reference and the exact IFC digest.
+
+PyG conversion produces x in original then revision order, with dx, dy, dz, diagnostic mesh volume and area per side, plus an x_valid mask. Zeros at invalid positions are placeholders only. Current IFC-declared contact edges are bidirectional; original edges are kept separately. IFC task precedence and inferred engine graphs retain their own evidence channels. No y attached. Split on project, revision-family and overlapping source digests before fitting, and keep all four Ahmed pairs in a single partition. The graph conversion is a research stub, not an accepted production input.

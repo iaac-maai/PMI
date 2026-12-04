@@ -1,0 +1,3 @@
+operation,first_ms,warm_median_ms,warm_samples,fixture_makespan_minutes,scope,fixture
+CPM comparison,63.514699999359436,62.76920000163955,5,16310,hypothetical_fixture_only,fixture_inputs_v1.1.json
+CP-SAT solve,748.0977999985043,720.031699998799,5,40445,hypothetical_fixture_only,fixture_inputs_v1.1.json

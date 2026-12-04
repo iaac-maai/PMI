@@ -1,0 +1,26 @@
+{
+  "manifest_records": 87,
+  "previous_gg_included_workbooks": 53,
+  "temporal_sheet_count_min_median_max": [
+    2,
+    5,
+    41
+  ],
+  "tracking_sheets": 458,
+  "dated_tracking_sheets": 458,
+  "workbooks_with_monotonic_complete_dates_and_two_observations": 53,
+  "field_header_presence_by_sheet": {
+    "Actual Duration": 458,
+    "Actual Start": 458,
+    "Baseline End": 458,
+    "Baseline Start": 458,
+    "Earned Value (EV)": 458,
+    "Percentage Completed": 458,
+    "Planned Value (PV)": 458,
+    "Remaining Duration": 458,
+    "Resource Demand": 458
+  },
+  "completion_labels_validated": false,
+  "availability_asof_validated": false,
+  "aligned_ifc_tabular_temporal_corpus_identified": false
+}

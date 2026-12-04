@@ -1,0 +1,19 @@
+{
+ "author": "Codex (independent agent)",
+ "source_archive": "outputs/pmi_isolated_handover/pmi-local-checkpoint-20261203.zip",
+ "source_archive_sha256": "f4f5166693b04d4d23e2e9f4f82aff3739000a72d104c791bc11c61a89ba7d70",
+ "status": "provisional handover: unmodified copy; not independently accepted; synthetic inputs only",
+ "modified_by_claude": false,
+ "files": {
+  "INTERFACES.txt": "b7cd6a2c514c8a083c50e5f20425f49e1636090da8f478c3e57024d64c130503",
+  "NANDINI_ENGINEERING_INPUT_REQUEST.txt": "bb941b461f2f49e5ffc20e06d5d704a4b0b9d350eadb3fce1eeef817c93b4a7d",
+  "carbon_calculation.py": "73a51671a429112f8ec19536f778dd819fcc32e351f5750c142f7dd30029e57a",
+  "cost_calculation.py": "25ed88a0cc293107cb646f01c6e0a29f21832fee69ff5076cb920fe6ea89c759",
+  "duration_calculation.py": "caadfa6ed39c86d97a3d1ae486d6fbab80f379d5e8d331ad9b48edf4024a8945",
+  "objectives.py": "1e73dea416cf7a15dfacef4312c5a8ce289b0b097ba52c018f77f57eb0aa02d0",
+  "quantities.py": "8cea2ba18da3ff9546343f449e8a4798a261ebff74134c4bdd80b50b3063b307",
+  "synthetic_alternatives.py": "e04b6c3a064c95c6cecbd55071f9d56c568aee43ed9e49f2ee4d863d82facdba",
+  "test_calculations.py": "84bc1e64ae3d499c6e9bc76bb3ca13329c656ddc2578a2d35fb36b4155e63972",
+  "test_objectives.py": "288355c473542e2b732ce5446f54f60326980b13fed5ab42bcb9d221e2c50336"
+ }
+}

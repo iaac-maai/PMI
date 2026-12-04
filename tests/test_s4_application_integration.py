@@ -112,6 +112,35 @@ class AddendumTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Expected h"):
             apply_addendum(base, response)
 
+    def test_common_joint_link_and_productivity_rules_expand_per_identity(self):
+        base = candidate_report()
+        for version, candidate in base["candidates"].items():
+            records = candidate["intake"]["joint_preparation"]["interfaces"]
+            records.append({**records[0], "interface_id": f"{version}:J02", "orientation": "horizontal"})
+        response = request(base)
+        response["element_declarations"] = [rule(
+            {"strip": {"productivity": {"value": 2, "unit": "m2/crew_h", "area_basis": "standard_and_bundled"}}},
+            versions=["V1", "V2"], selector={"family": "COL"})]
+        response["joint_rules"] = [
+            {"targets": {v: [f"{v}:{identifier}"] for v in ("V1", "V2")}, "orientation": orientation,
+             "fields": {"method": method}, "provenance": b.prov()}
+            for identifier, orientation, method in (("J01", "vertical", "vertical method"),
+                                                    ("J02", "horizontal", "horizontal method"))]
+        response["link_rules"] = [{"targets": {v: row["intake"]["dependency_candidates"]
+                                               for v, row in base["candidates"].items()},
+                                  "fields": {"lag_minutes": 30, "lag_basis": "working"}, "provenance": b.prov()}]
+        output = apply_addendum(base, response)
+        self.assertEqual(output, apply_addendum(base, response))
+        for candidate in output["candidates"].values():
+            intake = candidate["intake"]
+            self.assertEqual(set(intake["accepted_addendum_inputs"]["strip_productivity"]), {b.C1, b.C2})
+            self.assertEqual([row["method"] for row in intake["joint_preparation"]["interfaces"]],
+                             ["vertical method", "horizontal method"])
+            self.assertEqual(intake["dependency_candidates"][0]["confirmed_declaration"]["lag_minutes"], 30)
+        response["joint_rules"][0]["orientation"] = "horizontal"
+        with self.assertRaisesRegex(ValueError, "orientation conflict"):
+            apply_addendum(base, response)
+
     def test_partial_link_and_joint_updates_stay_scoped(self):
         base = candidate_report()
         response = request(base)
@@ -176,8 +205,11 @@ class ExecutionAndIdentityTests(unittest.TestCase):
         }
         report = s4_application.readiness_report("V1", candidate, {"blockers": []}, {}, evidence,
                                                  base_candidate_sha256="a" * 64, addendum_sha256="b" * 64)
-        self.assertEqual(report["missing_operating_fields"], ["supply"])
+        # O-F1: restart policy is reported separately and never inferred from the supply state.
+        self.assertEqual(report["missing_operating_fields"], ["restart_policy", "supply"])
         self.assertEqual(report["gates"]["engineering_addendum"], "blocked")
+        self.assertEqual(report["gates"]["inspection_readiness"], "blocked")
+        self.assertTrue(report["inspection_gaps"])
         with patch("pmi_core.application.run_controlled_pipeline") as engine:
             with self.assertRaisesRegex(ValueError, "D13_ACTIVE"):
                 s4_application.execute_s4()

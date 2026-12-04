@@ -1,0 +1,58 @@
+/* PMI design system, Option A. Single source of truth for colour, type, space, borders, grid, motion and status.
+   Palette is exact: cobalt #173CCB, vermilion #EF382D, warm white #FAF9F5, powder #C8D6FF, soft red #FFC6BF. */
+:root {
+  /* colour: brand */
+  --cobalt: #173CCB;
+  --vermilion: #EF382D;
+  --paper: #FAF9F5;
+  --powder: #C8D6FF;
+  --blush: #FFC6BF;
+  --ink: #0E1A4D;            /* cobalt-black for text; derived, not a brand colour */
+  --ink-2: #3A4784;          /* secondary text */
+  --ink-3: #6B759F;          /* tertiary text, large type only */
+  --rule: rgba(23, 60, 203, .22);
+  --rule-strong: #173CCB;
+  --wash: #F1F2F8;           /* subtle panel tint on paper */
+
+  /* colour: status. Never brand colours alone: always paired with a glyph and a word. */
+  --st-verified: #1F7A4D;    /* green  ● verified / available */
+  --st-pending: #9A6A00;     /* ochre  ◐ pending / conditional */
+  --st-blocked: #B3261E;     /* red    ■ blocked / refused (distinct from brand vermilion) */
+  --st-info: #173CCB;        /* cobalt ▲ informational */
+  --st-future: #6B759F;      /* grey   ○ future / disabled */
+  /* colour: model comparison categories (kept from the REV3 reference for continuity and legibility) */
+  --cat-modified: #E7923B; --cat-added: #349663; --cat-removed: #BC4352;
+  --cat-metadata: #5686A9; --cat-unresolved: #7656A7; --cat-unchanged: #A1ABBA; --cat-selected: #008B87;
+
+  /* typography */
+  --font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --fs-0: .6875rem;  /* 11 label, tracked caps */
+  --fs-1: .8125rem;  /* 13 UI */
+  --fs-2: .9375rem;  /* 15 body */
+  --fs-3: 1.125rem;  /* 18 lead */
+  --fs-4: 1.5rem;    /* 24 section */
+  --fs-5: clamp(2rem, 3.4vw, 3rem);   /* page title */
+  --fs-hero: clamp(3.4rem, 8.4vw, 10rem);  /* landing display */
+  --track-caps: .12em;
+  --track-tight: -.045em;
+  --lh-tight: .88;
+
+  /* space (4 px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
+
+  /* borders and radii: architectural, square */
+  --bw: 1px; --bw-2: 2px; --r-0: 0; --r-1: 2px;
+
+  /* grid */
+  --cols: 12; --gutter: 24px; --margin: clamp(20px, 3.2vw, 56px);
+  --header-h: 64px; --status-h: 30px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 120ms; --t-med: 260ms; --t-slow: 640ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+}

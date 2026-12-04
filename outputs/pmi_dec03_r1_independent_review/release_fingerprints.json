@@ -1,0 +1,189 @@
+{
+  "r1": {
+    "manifest": {
+      "expected": "9a2032c5584a8ea50dc22e6f5d961b164c5b7e03b83d6d8fce8bb0d7d7466329",
+      "actual": "9a2032c5584a8ea50dc22e6f5d961b164c5b7e03b83d6d8fce8bb0d7d7466329"
+    },
+    "manifest_release_label": "pmi_dec03_live_inference",
+    "tree": {
+      "checked": 98,
+      "expected": 92,
+      "extra": {
+        "connector_state/34ad52b9c271f2122ac8f0427967ba09/baseline.ifc": "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7",
+        "connector_state/987cba206389caa937f8a31fcfcf96e5/REV-0001.ifc": "ada8b3415024541c45f5cd80d2a703c60a511928dd5a1cdcaf836ec4b48d132c",
+        "connector_state/987cba206389caa937f8a31fcfcf96e5/REV-0002.ifc": "e88b3d057599a0df9f2d06b6da4ff03036d482bcf343ee8b3d44a849565d5077",
+        "connector_state/987cba206389caa937f8a31fcfcf96e5/baseline.ifc": "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7",
+        "connector_state/dc6ae0ba9ce66baafb11de0d6780ac53/REV-0001.ifc": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed",
+        "connector_state/dc6ae0ba9ce66baafb11de0d6780ac53/baseline.ifc": "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7"
+      },
+      "missing": [],
+      "changed": []
+    },
+    "sums": {
+      "checked": 93,
+      "expected": 93,
+      "extra": {},
+      "missing": [],
+      "changed": []
+    },
+    "checksum_hash": "db13161d938995185b0d1e4702c9998dba1f664e8546081b6f6f53045e311537",
+    "freeze_note": "RELEASE_MANIFEST.json sha256 9a2032c5584a8ea50dc22e6f5d961b164c5b7e03b83d6d8fce8bb0d7d7466329\nSHA256SUMS.txt sha256 db13161d938995185b0d1e4702c9998dba1f664e8546081b6f6f53045e311537\nexternal pmi_autonomous_construction_20261202 fingerprint a63d1adc559059ced902c41ec6d9fc21aad5aeac2858a46e33c416fd17c78844 (260 files)\nexternal pmi_integrated_development_20261202 fingerprint 096d881997ea04ee1d5862e37be705bb175d8e1befbaf9b5c0b0075dcd8b8f3f (92 files)\nexternal dec03_ifc_upload_demo/rev3 fingerprint b1da55de735df837f87ef03cd8cf86044f4bdfa8d7e1ac1af477e1dac9d557cc (59 files)\n"
+  },
+  "earlier": {
+    "manifest": {
+      "expected": "fef136e1cb354fe2eacbbd0873920ce6f93546bf54711ac37438423acc23d4e9",
+      "actual": "fef136e1cb354fe2eacbbd0873920ce6f93546bf54711ac37438423acc23d4e9"
+    },
+    "manifest_release_label": "pmi_dec03_final_integrated",
+    "tree": {
+      "checked": 390,
+      "expected": 390,
+      "extra": {},
+      "missing": [],
+      "changed": []
+    },
+    "sums": {
+      "checked": 391,
+      "expected": 391,
+      "extra": {},
+      "missing": [],
+      "changed": []
+    },
+    "checksum_hash": "83316dc1c3945b81adf06ea98e483bb96ff9c34c1c94681f860e23c9d4846ae9",
+    "freeze_note": "RELEASE_MANIFEST.json sha256 fef136e1cb354fe2eacbbd0873920ce6f93546bf54711ac37438423acc23d4e9\nSHA256SUMS.txt sha256 83316dc1c3945b81adf06ea98e483bb96ff9c34c1c94681f860e23c9d4846ae9\nexternal pmi_autonomous_construction_20261202 fingerprint a63d1adc559059ced902c41ec6d9fc21aad5aeac2858a46e33c416fd17c78844 (260 files)\nexternal pmi_integrated_development_20261202 fingerprint 096d881997ea04ee1d5862e37be705bb175d8e1befbaf9b5c0b0075dcd8b8f3f (92 files)\nexternal dec03_ifc_upload_demo/rev3 fingerprint b1da55de735df837f87ef03cd8cf86044f4bdfa8d7e1ac1af477e1dac9d557cc (59 files)\n"
+  },
+  "external": {
+    "dec03_ifc_upload_demo/rev3": {
+      "checked": 59,
+      "expected": 59,
+      "extra": {},
+      "missing": [],
+      "changed": [],
+      "expected_digest": "b1da55de735df837f87ef03cd8cf86044f4bdfa8d7e1ac1af477e1dac9d557cc",
+      "actual_digest": "b1da55de735df837f87ef03cd8cf86044f4bdfa8d7e1ac1af477e1dac9d557cc"
+    },
+    "pmi_autonomous_construction_20261202": {
+      "checked": 260,
+      "expected": 260,
+      "extra": {},
+      "missing": [],
+      "changed": [],
+      "expected_digest": "a63d1adc559059ced902c41ec6d9fc21aad5aeac2858a46e33c416fd17c78844",
+      "actual_digest": "a63d1adc559059ced902c41ec6d9fc21aad5aeac2858a46e33c416fd17c78844"
+    },
+    "pmi_integrated_development_20261202": {
+      "checked": 92,
+      "expected": 92,
+      "extra": {},
+      "missing": [],
+      "changed": [],
+      "expected_digest": "096d881997ea04ee1d5862e37be705bb175d8e1befbaf9b5c0b0075dcd8b8f3f",
+      "actual_digest": "096d881997ea04ee1d5862e37be705bb175d8e1befbaf9b5c0b0075dcd8b8f3f"
+    }
+  },
+  "ifcs": {
+    "PMI_Multistorey_V1.ifc": {
+      "expected": "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7",
+      "actual": "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7"
+    },
+    "PMI_Multistorey_V2.ifc": {
+      "expected": "ada8b3415024541c45f5cd80d2a703c60a511928dd5a1cdcaf836ec4b48d132c",
+      "actual": "ada8b3415024541c45f5cd80d2a703c60a511928dd5a1cdcaf836ec4b48d132c"
+    },
+    "PMI_Multistorey_V3.ifc": {
+      "expected": "e88b3d057599a0df9f2d06b6da4ff03036d482bcf343ee8b3d44a849565d5077",
+      "actual": "e88b3d057599a0df9f2d06b6da4ff03036d482bcf343ee8b3d44a849565d5077"
+    }
+  },
+  "r0": {
+    "controlled_frame.ifc": {
+      "expected": "8932ed0e043a1fb1252e51b223166c5c15b81f4969018a7e18c49e2802282c2c",
+      "actual": "8932ed0e043a1fb1252e51b223166c5c15b81f4969018a7e18c49e2802282c2c"
+    },
+    "r0_15_schedule.json": {
+      "expected": "04ad9df154a7eed2aa431ebb1ce54931a0477cf079b06fe20c5e7a0759f5ca49",
+      "actual": "04ad9df154a7eed2aa431ebb1ce54931a0477cf079b06fe20c5e7a0759f5ca49"
+    },
+    "r0_5_schedule.json": {
+      "expected": "c892fe2756b943eb186bb7676ab0f3161b388e06c6df41b2a9ef9e850a22a9e0",
+      "actual": "c892fe2756b943eb186bb7676ab0f3161b388e06c6df41b2a9ef9e850a22a9e0"
+    }
+  },
+  "archives": {
+    "Nandini jury comparison evidence 2026-12-02": {
+      "expected": "fa56754665a0bd59b5463f0ab0ed2b1960d44a1b2679a492d60bd0778cacc882",
+      "actual": "fa56754665a0bd59b5463f0ab0ed2b1960d44a1b2679a492d60bd0778cacc882"
+    },
+    "Observatory V2": {
+      "expected": "2649d2a3b07fe2e39b2003d7b2000441f10d9bb066a24dbce87574b2d515a182",
+      "actual": "2649d2a3b07fe2e39b2003d7b2000441f10d9bb066a24dbce87574b2d515a182"
+    }
+  },
+  "plotly": {
+    "expected": "3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f",
+    "actual": "3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f"
+  },
+  "artifacts": {
+    "baselines.joblib": {
+      "expected": "0e548b360a67246fb49d58a5fb4c964775bb592d403c452e030da63ff79b2a88",
+      "actual": null
+    },
+    "mendeley_test.csv": {
+      "expected": "e60489af0b2492731fe7ecd31ab9054cb14b30e57fdbbce3581005dc2aec8fc3",
+      "actual": "e60489af0b2492731fe7ecd31ab9054cb14b30e57fdbbce3581005dc2aec8fc3"
+    },
+    "mendeley_train.csv": {
+      "expected": "55781ad5927284ebcf5e906e971598963c3d12a29f4c2db3bad8698a38b48ec3",
+      "actual": "55781ad5927284ebcf5e906e971598963c3d12a29f4c2db3bad8698a38b48ec3"
+    },
+    "metrics.json": {
+      "expected": "14e9a585f16653d49f424337210db69e290a9d373d6bd5bc5c0fce75871036bd",
+      "actual": "14e9a585f16653d49f424337210db69e290a9d373d6bd5bc5c0fce75871036bd"
+    },
+    "model.pt": {
+      "expected": "67eecf4e02defeae87be8d7e34019835502a93289faa91abe3e144223f95632c",
+      "actual": "67eecf4e02defeae87be8d7e34019835502a93289faa91abe3e144223f95632c"
+    },
+    "preprocessing.joblib": {
+      "expected": "86adb24d6437537432eb61b8787b3c619e1049fba7fadc88d7e4465571016378",
+      "actual": "86adb24d6437537432eb61b8787b3c619e1049fba7fadc88d7e4465571016378"
+    },
+    "repeated_cv_summary.csv": {
+      "expected": "fc4f99667fe578b9cb20c200530be39005721098219675fd81ee4f620f6518ff",
+      "actual": "fc4f99667fe578b9cb20c200530be39005721098219675fd81ee4f620f6518ff"
+    },
+    "test_predictions.csv": {
+      "expected": "54cbaea8d5a45865b054e114b943991054cbf63c0a34fefa414aacdaa431a091",
+      "actual": "54cbaea8d5a45865b054e114b943991054cbf63c0a34fefa414aacdaa431a091"
+    }
+  },
+  "contract": {
+    "expected": "06c1d55d2959138c02adee3ceb237fc8b7b88db583e5a0afa04dd2723a8d91d8",
+    "actual": "06c1d55d2959138c02adee3ceb237fc8b7b88db583e5a0afa04dd2723a8d91d8"
+  },
+  "offline_zip": {
+    "hash": {
+      "expected": "9565de9c5825669a23fe58c0a05087c5c14eb5d2d4c88fc258debb72d0246c39",
+      "actual": "9565de9c5825669a23fe58c0a05087c5c14eb5d2d4c88fc258debb72d0246c39"
+    },
+    "contents": {
+      "checked": 95,
+      "expected": 95,
+      "extra": {},
+      "missing": [],
+      "changed": []
+    },
+    "members": 95,
+    "top_dirs": [
+      "pmi_dec03_final_integrated"
+    ],
+    "crc_error": null
+  },
+  "installed": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.9.1",
+    "ifcopenshell": "0.9.0.post1"
+  }
+}

@@ -1,0 +1,729 @@
+{
+ "candidate_id": "PMI-AI-PhaseA-C01",
+ "status": "frozen_pending_independent_review",
+ "self_approved": false,
+ "implementation_fp": "7732aa81c396b8fc4303ca3c2fdce6d7ce2984ad5223986a8b26e277b1565c6d",
+ "implementation_fp_convention": "sha256(json.dumps({relpath: sha256_lf}, sort_keys=True, separators=(',',':'))) over all .py files (tests included, no __pycache__)",
+ "protocol_fp": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+ "original_protocol_fp": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+ "errata_c01_fp": "d47aee69c3433c9a49654064262318cf49683af852ed59c7ee561e82e3a8e57c",
+ "original_candidate_fp": "e4587fa739cba19a2a0d8239f5a5d0e2235b99fb351ef91188f9bf91fcd45684",
+ "original_protocol_fp_live": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+ "environment": {
+  "python": "3.14.7",
+  "implementation": "CPython",
+  "platform": "Windows",
+  "machine": "AMD64",
+  "torch": "2.15.0+cpu",
+  "torch_geometric": "2.8.1",
+  "scikit_learn": "1.9.1",
+  "numpy": "2.5.4",
+  "psutil": "7.2.2"
+ },
+ "environment_fp": "43fddd74e4503b642cf40fcf6cba0cc7455b38e5c3511e336445ca139bf1b6a9",
+ "generator_fp": "806480500302e86f6443cdc861d79dbdc94ad1f29164877ca092c43e1438fb88",
+ "files": [
+  {
+   "path": "ERRATA_C01.md",
+   "sha256_lf": "d47aee69c3433c9a49654064262318cf49683af852ed59c7ee561e82e3a8e57c",
+   "lines": 145,
+   "bytes": 13181
+  },
+  {
+   "path": "EXPERIMENT_INVENTORY.md",
+   "sha256_lf": "17719d560ff2db0d614ac9563e2abc5c676793310da15b892d0c12446cfe9774",
+   "lines": 23,
+   "bytes": 4208
+  },
+  {
+   "path": "PROTOCOL.md",
+   "sha256_lf": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+   "lines": 210,
+   "bytes": 22115
+  },
+  {
+   "path": "PROTOCOL.sha256",
+   "sha256_lf": "6d8a99d4020ac7c5524585e012942fc5c3503166929c4c77639025ae05c1bfab",
+   "lines": 1,
+   "bytes": 77
+  },
+  {
+   "path": "PROTOCOL_ERRATA.md",
+   "sha256_lf": "ddad9c90e3431800ca26bd858a62275bb0bbba0095bed79d06fc58e9619d07da",
+   "lines": 9,
+   "bytes": 1423
+  },
+  {
+   "path": "SMOKE_PROVENANCE.md",
+   "sha256_lf": "496f285c81762f008e941d988458993f5efa37af18c89758802d497fb1cd77e3",
+   "lines": 61,
+   "bytes": 4289
+  },
+  {
+   "path": "baselines.py",
+   "sha256_lf": "524187fcb3cf1695cf08bb06c38ed8aa81f906622479c974b1b6e31dbe4a4614",
+   "lines": 90,
+   "bytes": 2919
+  },
+  {
+   "path": "evaluate.py",
+   "sha256_lf": "6b23297dbd10699470ecdbdd639ccbe754f702d47072615a7cac2dae8d195220",
+   "lines": 232,
+   "bytes": 11734
+  },
+  {
+   "path": "generator.py",
+   "sha256_lf": "0caa53f48d3c0064ccce3fa60e126d8dc8e889f7a709e5cb58e011aa8795368a",
+   "lines": 213,
+   "bytes": 8433
+  },
+  {
+   "path": "graph.py",
+   "sha256_lf": "2c9ae790b7b9dc58301b60e01c86ff368161b5956a32dd705c04e30520377fbe",
+   "lines": 137,
+   "bytes": 5992
+  },
+  {
+   "path": "leakage.py",
+   "sha256_lf": "8760b1dbf87f5eee6211090d0a58ec74632ddd36052628729f30499cfc017e34",
+   "lines": 147,
+   "bytes": 7207
+  },
+  {
+   "path": "models.py",
+   "sha256_lf": "4b977bb04ccc69979efcd6ef383bcfdf522a0b5bca2691b6cfb0533ed5e41fa9",
+   "lines": 63,
+   "bytes": 2747
+  },
+  {
+   "path": "pipeline.py",
+   "sha256_lf": "4d79e19dd85224ab1ec1c038036a1d0b1f5328cb28e901c36d1bf9b7eafd4ce7",
+   "lines": 342,
+   "bytes": 16210
+  },
+  {
+   "path": "provenance.py",
+   "sha256_lf": "962fae799dcc67b60f54b196dada6e2b834e2ba96dcd1243a3f29c203b2e1bc8",
+   "lines": 160,
+   "bytes": 6234
+  },
+  {
+   "path": "simulator.py",
+   "sha256_lf": "c143a639f97f708fec000bfe76856280a10c34493c8c2c3dff620137a34fdffd",
+   "lines": 189,
+   "bytes": 7555
+  },
+  {
+   "path": "supervisor.py",
+   "sha256_lf": "dec30caa7a63b5b57c702792a8129fc47929b02a32076dbdb08ee66ef22c9248",
+   "lines": 325,
+   "bytes": 14822
+  },
+  {
+   "path": "train.py",
+   "sha256_lf": "0de584708d093ca1273c8fe90e315bb9f3ebebeafca7ad905959ffe3bcdc42e8",
+   "lines": 340,
+   "bytes": 16014
+  },
+  {
+   "path": "tests/c01_fixture.py",
+   "sha256_lf": "a97fb9a0881c4527a41a27e69cbd3a60bf5f1fcc0cafd04bbeac64f3f74dead0",
+   "lines": 41,
+   "bytes": 1206
+  },
+  {
+   "path": "tests/test_c01_budget.py",
+   "sha256_lf": "c9c58b313c9e6fbfcd73ee3b85a6d35273a076f2a9e6c82d530e25dcd5cc85ba",
+   "lines": 115,
+   "bytes": 4757
+  },
+  {
+   "path": "tests/test_c01_equivalence.py",
+   "sha256_lf": "fbf29bcee9fad8ea3e74479afc3bb27a1e555da0b57e92413c53c074503d3190",
+   "lines": 111,
+   "bytes": 5325
+  },
+  {
+   "path": "tests/test_c01_metrics.py",
+   "sha256_lf": "ca386264bf9eff888a775c03e65dcc15f1b61d355981408da851179c0a33a749",
+   "lines": 92,
+   "bytes": 4509
+  },
+  {
+   "path": "tests/test_c01_stages.py",
+   "sha256_lf": "b8d95e3af36c483aa9d8729bab0c9565eb5390b360d6e69d59260710f2bea897",
+   "lines": 294,
+   "bytes": 13669
+  },
+  {
+   "path": "tests/test_data_pipeline.py",
+   "sha256_lf": "3cceb003deff9616d41a12d2a2de5d5814de001b5f5763ff98fcf43092b3f2f8",
+   "lines": 117,
+   "bytes": 4821
+  },
+  {
+   "path": "tests/test_models_and_gates.py",
+   "sha256_lf": "697f5350f56489052e56667f3c8bd31d87ac0bddd6e1d8a0cb524c30dabd4b85",
+   "lines": 93,
+   "bytes": 3389
+  },
+  {
+   "path": "tests/test_simulator.py",
+   "sha256_lf": "7f459cfd0427ecc334d74d2d132de5c1acf54425221ddeaa8b345878748a8248",
+   "lines": 111,
+   "bytes": 5148
+  }
+ ],
+ "n_py": 19,
+ "tests": {
+  "command": ".venv\\Scripts\\python.exe -B -m unittest discover -s research/implementation/ai_track_c01/tests -v (PYTHONHASHSEED=0)",
+  "ran": 84,
+  "result": "OK",
+  "n_ok": 84,
+  "log": "outputs/ai_track_c01/candidate_c01_test_log.txt",
+  "log_sha256": "41a180255c62f7a2a54b3c73f140be3a0be56290d91889e8ea60a32ee7b6cc3f",
+  "list": [
+   {
+    "module": "test_c01_budget",
+    "class": "LedgerTests",
+    "test": "test_chain_tamper_detected"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "LedgerTests",
+    "test": "test_deleted_ledger_refused"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "LedgerTests",
+    "test": "test_failed_stage_blocks_everything"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "LedgerTests",
+    "test": "test_open_stage_after_crash_marks_incomplete"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "SupervisorTests",
+    "test": "test_grandchild_killed_with_tree"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "SupervisorTests",
+    "test": "test_memory_50mb_enforced"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "SupervisorTests",
+    "test": "test_ok_child_recorded"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "SupervisorTests",
+    "test": "test_restart_cannot_reset_clock"
+   },
+   {
+    "module": "test_c01_budget",
+    "class": "SupervisorTests",
+    "test": "test_wall_clock_2s_terminates_and_fails_closed"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "DocumentedLimitTests",
+    "test": "test_no_index_or_dispatch_features_added"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "DocumentedLimitTests",
+    "test": "test_symmetric_activities_identical_features_different_labels"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "EquivalenceTests",
+    "test": "test_generator_simulator_graph_outputs_equal"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "EquivalenceTests",
+    "test": "test_original_folder_unchanged"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "EquivalenceTests",
+    "test": "test_unchanged_files_byte_identical"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "RunDirectoryTests",
+    "test": "test_default_output_root_is_c01"
+   },
+   {
+    "module": "test_c01_equivalence",
+    "class": "SupervisedChainTests",
+    "test": "test_tiny_supervised_chain_completes_and_is_bound"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_bootstrap_weights_are_group_multiplicities"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_ci_scope_documented"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_criteria_c7_tristate"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_project_level_metrics_use_individual_projects"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_report_target_complete_sections"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_seed_abs_averages_postprocessed_errors"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_seed_summary_hand_values"
+   },
+   {
+    "module": "test_c01_metrics",
+    "class": "HandMetricTests",
+    "test": "test_variants_move_together_in_bootstrap"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "AttestationTests",
+    "test": "test_absent_attestation_is_unverified"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "AttestationTests",
+    "test": "test_bound_attestation_verifies"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "AttestationTests",
+    "test": "test_code_never_writes_approval_or_attestation_files"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "AttestationTests",
+    "test": "test_unbound_or_partial_attestation_invalid"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "GateTests",
+    "test": "test_fresh_run_dir_never_reused"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "GateTests",
+    "test": "test_official_refused_without_external_approvals"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "GateTests",
+    "test": "test_official_restart_refused_by_register"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "GateTests",
+    "test": "test_smoke_cannot_touch_official_seed_or_heldout"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "GateTests",
+    "test": "test_unsupervised_stage_refused_in_official_binding"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_evaluator_never_fits"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_heldout_never_generated_before_freeze"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_contradictory_configuration"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_evaluation_after_incomplete_run"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_incomplete_model_selection"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_mismatched_scaler"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_missing_artifact"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_missing_attestation_c7_unverified"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_modified_code"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_modified_errata_or_protocol"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_neg_tampered_ledger"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_second_evaluation_refused"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "StageSeparationTests",
+    "test": "test_stage_order_enforced"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "Y2Tests",
+    "test": "test_arm_coverage"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "Y2Tests",
+    "test": "test_configuration_reuse_and_no_y2_tuning"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "Y2Tests",
+    "test": "test_seed_coverage_full_plan"
+   },
+   {
+    "module": "test_c01_stages",
+    "class": "Y2Tests",
+    "test": "test_target_separation"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "GeneratorTests",
+    "test": "test_all_families_valid"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "GeneratorTests",
+    "test": "test_determinism_by_seed"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "GeneratorTests",
+    "test": "test_variants_share_structure"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "IndependenceTests",
+    "test": "test_no_pmi_core_in_generator_or_simulator"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "LeakageTests",
+    "test": "test_competition_edges_are_incomparable_and_symmetric"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "LeakageTests",
+    "test": "test_feature_names_clean"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "LeakageTests",
+    "test": "test_features_independent_of_labels"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "LeakageTests",
+    "test": "test_graph_module_does_not_import_simulator"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "SplitTests",
+    "test": "test_family_disjoint_and_complete"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "SplitTests",
+    "test": "test_groups_do_not_straddle_splits"
+   },
+   {
+    "module": "test_data_pipeline",
+    "class": "SplitTests",
+    "test": "test_held_out_topology"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "GateTests",
+    "test": "test_full_evaluation_refused_without_review"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "GateTests",
+    "test": "test_full_training_refused_without_review"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "GateTests",
+    "test": "test_protocol_hash_matches"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "GateTests",
+    "test": "test_review_file_absent"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "MetricTests",
+    "test": "test_bootstrap_point_values"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "MetricTests",
+    "test": "test_metrics_hand_values"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "MetricTests",
+    "test": "test_undefined_relative_reported_absolute"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "ModelTests",
+    "test": "test_controls_have_identical_parameter_count"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "ModelTests",
+    "test": "test_forward_on_generated_graph"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "ModelTests",
+    "test": "test_no_edge_mode_ignores_edges"
+   },
+   {
+    "module": "test_models_and_gates",
+    "class": "ModelTests",
+    "test": "test_shuffle_preserves_degrees"
+   },
+   {
+    "module": "test_simulator",
+    "class": "CalendarTests",
+    "test": "test_finish_spans_lunch"
+   },
+   {
+    "module": "test_simulator",
+    "class": "CalendarTests",
+    "test": "test_next_working"
+   },
+   {
+    "module": "test_simulator",
+    "class": "CalendarTests",
+    "test": "test_week_total"
+   },
+   {
+    "module": "test_simulator",
+    "class": "CalendarTests",
+    "test": "test_worked_and_inverse"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_decomposition_identity_on_generated"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_demand_above_capacity_rejected"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_dependency_wait_not_counted"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_hold_not_counted_as_resource_wait"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_hold_then_resource_wait"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_nonworking_gap_not_counted"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_two_activities_one_resource"
+   },
+   {
+    "module": "test_simulator",
+    "class": "DispatchTests",
+    "test": "test_zero_wait_unconstrained"
+   }
+  ]
+ },
+ "kind": "PMI-AI-PhaseA-C01-candidate-freeze",
+ "generated": "2026-12-01",
+ "branch": "development/pmi-autonomous",
+ "scope": "hypothetical_fixture_only",
+ "real_project_eligible": false,
+ "evidence_level": 1,
+ "mode": "no official training, no official held-out evaluation, no full run; tiny smoke-seed tests only",
+ "review_approved_present": false,
+ "approval_files_present": false,
+ "protocol_copy_byte_identical": true,
+ "correction_matrix": [
+  {
+   "finding": "P1/ER01",
+   "change": "train.final_fit_plan + stage_final_fit fit y2 arms A0z,A3,A4,A5,A6,A7 x seeds with y-selected configs; evaluate reports y2 with paired comparisons; TARGETS/DIAGNOSTICS separation",
+   "tests": [
+    "test_c01_stages.Y2Tests.*"
+   ]
+  },
+  {
+   "finding": "P2 stages/bindings",
+   "change": "pipeline.py 4 ordered stages (select, final_fit, freeze, evaluate); provenance.py run binding; FROZEN_MANIFEST; evaluator loads hash-verified artefacts only; TEST_OPENED single use",
+   "tests": [
+    "test_c01_stages.StageSeparationTests.*",
+    "test_c01_stages.GateTests.*"
+   ]
+  },
+  {
+   "finding": "P2 raw-scale baselines",
+   "change": "unchanged code; ERRATA ER-C01-07 proposes retention with invariance argument and smoke evidence",
+   "tests": []
+  },
+  {
+   "finding": "P2 C7",
+   "change": "leakage.py 12-item checklist + external attestation verification; C7 tri-state; positive requires VERIFIED",
+   "tests": [
+    "test_c01_stages.AttestationTests.*",
+    "test_c01_stages.StageSeparationTests.test_neg_missing_attestation_c7_unverified",
+    "test_c01_metrics.HandMetricTests.test_criteria_c7_tristate"
+   ]
+  },
+  {
+   "finding": "P2 negative controls",
+   "change": "refusals before TEST_OPENED",
+   "tests": [
+    "test_neg_modified_code",
+    "test_neg_modified_errata_or_protocol",
+    "test_neg_missing_artifact",
+    "test_neg_mismatched_scaler",
+    "test_neg_incomplete_model_selection",
+    "test_neg_contradictory_configuration",
+    "test_neg_evaluation_after_incomplete_run",
+    "test_neg_tampered_ledger",
+    "test_neg_missing_attestation_c7_unverified",
+    "test_stage_order_enforced",
+    "test_second_evaluation_refused"
+   ]
+  },
+  {
+   "finding": "P3",
+   "change": "evaluate.metrics on individual project IDs; bootstrap on base groups; report_target pooled/per-partition/seed/variant/contention/family/positive-wait; CI_SCOPE",
+   "tests": [
+    "test_c01_metrics.*"
+   ]
+  },
+  {
+   "finding": "P4",
+   "change": "supervisor.py Windows Job Object (ctypes) memory limit + wall-clock kill of process tree; hash-chained ledger; RUN_INCOMPLETE; official register",
+   "tests": [
+    "test_c01_budget.*",
+    "test_c01_equivalence.SupervisedChainTests.*"
+   ]
+  },
+  {
+   "finding": "P5",
+   "change": "documentation only (ER-C01-06, -09, -10); no feature added",
+   "tests": [
+    "test_c01_equivalence.DocumentedLimitTests.*"
+   ]
+  },
+  {
+   "finding": "P6",
+   "change": "SMOKE_PROVENANCE.md; fresh exclusive run dirs",
+   "tests": [
+    "test_c01_stages.GateTests.test_fresh_run_dir_never_reused",
+    "test_c01_equivalence.RunDirectoryTests.*"
+   ]
+  },
+  {
+   "finding": "P7",
+   "change": "34 original tests byte-identical and passing; equivalence of generator/simulator/graph outputs vs original",
+   "tests": [
+    "test_c01_equivalence.EquivalenceTests.*",
+    "test_data_pipeline.*",
+    "test_simulator.*",
+    "test_models_and_gates.*"
+   ]
+  }
+ ],
+ "reproduction": [
+  "set PYTHONHASHSEED=0",
+  ".venv\\Scripts\\python.exe -B -m unittest discover -s research/implementation/ai_track_c01/tests -v"
+ ],
+ "proposed_full_run_command_NOT_EXECUTED": ".venv\\Scripts\\python.exe -B research/implementation/ai_track_c01/pipeline.py run --mode official --run-id <run_id>",
+ "proposed_approval_mechanism": {
+  "external_files_in": "research/implementation/ai_track_c01/approvals/",
+  "REVIEW_ATTESTATION.json": "independent reviewer; binds implementation_fp, protocol_fp, errata_fp; decision=approved_for_single_full_run",
+  "COORDINATOR_AUTHORIZATION.json": "coordinator; same binding and decision",
+  "C7_LEAKAGE_ATTESTATION.json": "independent reviewer; kind, fps, items_attested 1..12, reviewer, reviewer_role=independent_methodological_reviewer",
+  "code_writes_them": false
+ },
+ "limitations": [
+  "full-scale wall time and memory unknown (no full run executed); evaluation inside the 45-min budget may fail closed",
+  "Codex report and its 17 simulator control specifications unavailable; not invented",
+  "A1/A3 raw-scale equivalence shown on one smoke sample only",
+  "symmetric-activity information limit (ER-C01-09)",
+  "A7 self-loops/duplicates (ER-C01-06); mechanisms not isolated (ER-C01-10)",
+  "budget uses time.time(); job memory counter is commit, RSS sampling secondary",
+  "official held-out families all labelled mixed: contention breakdown uninformative",
+  "smoke provenance partially UNRESOLVED (commands, code fp at run time)",
+  "all ERRATA_C01 entries pending review"
+ ]
+}

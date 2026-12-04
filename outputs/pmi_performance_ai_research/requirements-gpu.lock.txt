@@ -1,0 +1,15 @@
+# Observed Windows x64 CPython 3.12.14 environment
+# torch==2.6.0+cu124 uses the official PyTorch cu124 wheel index.
+# All other entries use their original public distributions. PyG is not installed.
+filelock==4.2.4
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+mpmath==1.3.0
+networkx==3.7
+numpy==1.26.4
+pip==26.3
+setuptools==78.1.0
+sympy==1.13.1
+torch==2.6.0+cu124
+typing_extensions==4.16.0

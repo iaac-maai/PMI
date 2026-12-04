@@ -1,0 +1,17 @@
+Draft for Nandini / hold for the project lead to send
+
+We are testing synthetic calculation contracts. Please provide independently reviewable inputs for any actual project activation, scoped to the exact IFC revision and work package. Leave unavailable fields unresolved and name the evidence needed to close them. These inputs are research evidence, with all current engineering approvals remaining PENDING.
+
+Cost and TCQ/BEDEC/BCCA
+- Please identify licensed export or quotation files, exact catalogue edition, geography, date, supplier or publisher, currency, original line codes and source hashes. Include permitted storage and use terms.
+- For each concrete, rebar, formwork, labour and temporary work line, give its measured unit, quantity basis, operation inclusions and exclusions, supported resource decomposition and any waste, delivery, reuse, rental or mobilization boundary. Confirm overlap between bundled price and components, measurement convention, scope-to-item mapping, and independent comparison against TCQ or another signed cost check. Identify who can review catalogue-to-method and location applicability.
+
+Environmental and TCQGMA
+- Provide exact EPD or source row identifiers, revisions, method/indicator, geographic and temporal validity, declared amount and unit, lifecycle module and product/process coverage.
+- Provide product or material mapping for concrete/rebar/formwork, supported density/conversion, reuse allocation, route/mode/load and site energy/fuel/waste evidence. Specify A1–A3, A4 and A5 separately, note overlaps in EPD and transport/site processes, and state what remains unqualified. Where designs differ in function or storey count, propose a signed comparison and floor-area basis plus disclosure of absolute versus intensity results.
+
+Productivity and duration
+- Provide per-operation crew, trade and plant assumptions with approved effort per work unit, capacity, work calendar and hold basis. Separate person-hours, plant-hours, elapsed and working time. Identify work package, known scope, queues, access, curing, temporary works and method constraints.
+- Share provenance and uncertainty for every coefficient, evidence from measured or contract-supported inputs, and any separate independently checked deadline/resource assumptions. Avoid implied engineering approval.
+
+For each submission give the owner, source or artifact SHA-256, revision and stage binding, reviewer, known limitations and the evidence required before approval. Maintain D13 and the authorized fixture scope. Please identify a source that supports historic outcomes before proposing supervised duration or additional-resource labels.

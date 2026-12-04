@@ -1,0 +1,6 @@
+{
+ "base": "pmi_decision_intelligence_c01 checkpoint",
+ "checkpoint_zip_sha256": "9e8136a07d2a26bc10b93757e8a76debab5c5648fb2d64e9783a3a6bec12823a",
+ "c01_manifest_sha256": "5cfed3af97dce6e6eac6009dc96a8a3a9e3639f9c45061bbbf9dc71798f1000e",
+ "earlier_provenance": "09f5b6de8b435ff2945f934dc500e6455cb305a3ecc5d3c2421bb45e187f92a5"
+}

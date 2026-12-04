@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PMI integrated evidence API",
+  "type": "object",
+  "required": ["context", "data"],
+  "properties": {
+    "context": {"$ref": "#/$defs/context"},
+    "data": {}
+  },
+  "$defs": {
+    "context": {
+      "type": "object",
+      "required": [
+        "project", "revision", "source_model_sha256", "evidence_version",
+        "qualification_status", "service_ready", "scope", "real_project_eligible", "limitations"
+      ],
+      "properties": {
+        "project": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "source_model_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "evidence_version": {"const": "pmi-integrated-evidence/1"},
+        "qualification_status": {"type": "string"},
+        "service_ready": {"type": "boolean"},
+        "scope": {"const": "hypothetical_fixture_only"},
+        "real_project_eligible": {"const": false},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

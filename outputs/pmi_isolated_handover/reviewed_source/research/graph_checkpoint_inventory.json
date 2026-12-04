@@ -1,0 +1,519 @@
+{
+  "contract": "pmi-graph-checkpoint/1",
+  "split_manifest": [
+    {
+      "fixture": "export_final\\R0_R0.json",
+      "family": "controlled-r0",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "controlled-r0"
+        ],
+        [
+          "project",
+          "controlled-r0"
+        ],
+        [
+          "sha256",
+          "8932ed0e043a1fb1252e51b223166c5c15b81f4969018a7e18c49e2802282c2c"
+        ]
+      ]
+    },
+    {
+      "fixture": "export_final\\V1_V1.json",
+      "family": "ahmed-multistorey",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "ahmed-multistorey"
+        ],
+        [
+          "project",
+          "ahmed-multistorey"
+        ],
+        [
+          "sha256",
+          "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7"
+        ]
+      ]
+    },
+    {
+      "fixture": "export_final\\V1_V2.json",
+      "family": "ahmed-multistorey",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "ahmed-multistorey"
+        ],
+        [
+          "project",
+          "ahmed-multistorey"
+        ],
+        [
+          "sha256",
+          "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7"
+        ],
+        [
+          "sha256",
+          "ada8b3415024541c45f5cd80d2a703c60a511928dd5a1cdcaf836ec4b48d132c"
+        ]
+      ]
+    },
+    {
+      "fixture": "export_final\\V1_V3.json",
+      "family": "ahmed-multistorey",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "ahmed-multistorey"
+        ],
+        [
+          "project",
+          "ahmed-multistorey"
+        ],
+        [
+          "sha256",
+          "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7"
+        ],
+        [
+          "sha256",
+          "e88b3d057599a0df9f2d06b6da4ff03036d482bcf343ee8b3d44a849565d5077"
+        ]
+      ]
+    },
+    {
+      "fixture": "export_final\\V3_V1.json",
+      "family": "ahmed-multistorey",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "ahmed-multistorey"
+        ],
+        [
+          "project",
+          "ahmed-multistorey"
+        ],
+        [
+          "sha256",
+          "279c053900f2571efa1ccc0683e04c9e03d82f5b238309e6dd94ee826ad4d4e7"
+        ],
+        [
+          "sha256",
+          "e88b3d057599a0df9f2d06b6da4ff03036d482bcf343ee8b3d44a849565d5077"
+        ]
+      ]
+    },
+    {
+      "fixture": "expanded_inventory\\SYN-BLD-001_V0_V1.json",
+      "family": "stage3-synthetic-building",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "stage3-synthetic-building"
+        ],
+        [
+          "project",
+          "stage3-synthetic-building"
+        ],
+        [
+          "sha256",
+          "71ed717a06ed233e0b2707bcc7cdb219f4217a49c98e6bcb25a7456435969331"
+        ],
+        [
+          "sha256",
+          "f382ff19272431f11664596566a64c3139685c3e84b859524af7c69ce408c436"
+        ],
+        [
+          "shared_generation_origin",
+          "pmi-stage3-synthetic-generator"
+        ]
+      ]
+    },
+    {
+      "fixture": "expanded_inventory\\SYN-BLD-001_V0_V2.json",
+      "family": "stage3-synthetic-building",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "stage3-synthetic-building"
+        ],
+        [
+          "project",
+          "stage3-synthetic-building"
+        ],
+        [
+          "sha256",
+          "f26969a99a89a6f48f83e481d25d5cc07dee13a46dd9183840be0c85ced982fc"
+        ],
+        [
+          "sha256",
+          "f382ff19272431f11664596566a64c3139685c3e84b859524af7c69ce408c436"
+        ],
+        [
+          "shared_generation_origin",
+          "pmi-stage3-synthetic-generator"
+        ]
+      ]
+    },
+    {
+      "fixture": "expanded_inventory\\SYN-BRG-001_V0_V1.json",
+      "family": "stage3-synthetic-bridge",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "stage3-synthetic-bridge"
+        ],
+        [
+          "project",
+          "stage3-synthetic-bridge"
+        ],
+        [
+          "sha256",
+          "b94e88d342b22ef1f88204b5beb0520153e77d8bdf07bb2ed7ed6ed7b486dce2"
+        ],
+        [
+          "sha256",
+          "cfe2f87cc01dd993af0531ec1542119fb53a7dc5911b8c17db55a6226d25adb5"
+        ],
+        [
+          "shared_generation_origin",
+          "pmi-stage3-synthetic-generator"
+        ]
+      ]
+    },
+    {
+      "fixture": "expanded_inventory\\SYN-BRG-001_V0_V2.json",
+      "family": "stage3-synthetic-bridge",
+      "partition": "unassigned",
+      "supervised_eligible": false,
+      "group_keys": [
+        [
+          "family",
+          "stage3-synthetic-bridge"
+        ],
+        [
+          "project",
+          "stage3-synthetic-bridge"
+        ],
+        [
+          "sha256",
+          "b94e88d342b22ef1f88204b5beb0520153e77d8bdf07bb2ed7ed6ed7b486dce2"
+        ],
+        [
+          "sha256",
+          "f35b0272f7d6b0dde58d1d6345d1c886e927a8ced4cf38efe5da081c081a3935"
+        ],
+        [
+          "shared_generation_origin",
+          "pmi-stage3-synthetic-generator"
+        ]
+      ]
+    }
+  ],
+  "feature_inventory": [
+    {
+      "fixture": "export_final/R0_R0.json",
+      "sha256": "059f80922ed062247ab93c7429b0049fd1c980d2aa2f71c053182a2d177eb3fd",
+      "feature_shape": {
+        "original": [
+          3,
+          5
+        ],
+        "revision": [
+          3,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 15,
+        "revision": 15
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 0,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 3,
+        "original_task|declared_precedence|original_task": 0,
+        "revision|declared_contact|revision": 0,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 3,
+        "revision_task|declared_precedence|revision_task": 0,
+        "original|guid_correspondence|revision": 3
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "export_final/V1_V1.json",
+      "sha256": "c9f24095f87f7aa6f1391566cb02cca8affaf5096ba47dfa61bb0667f20c1633",
+      "feature_shape": {
+        "original": [
+          102,
+          5
+        ],
+        "revision": [
+          102,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 510,
+        "revision": 510
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 450,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 102,
+        "original_task|declared_precedence|original_task": 0,
+        "revision|declared_contact|revision": 450,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 102,
+        "revision_task|declared_precedence|revision_task": 0,
+        "original|guid_correspondence|revision": 102
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "export_final/V1_V2.json",
+      "sha256": "cdc0fc113f574a8ff57ef107de81be643f37bd757ef44d77cc157261cf46c09e",
+      "feature_shape": {
+        "original": [
+          102,
+          5
+        ],
+        "revision": [
+          102,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 510,
+        "revision": 510
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 450,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 102,
+        "original_task|declared_precedence|original_task": 0,
+        "revision|declared_contact|revision": 450,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 102,
+        "revision_task|declared_precedence|revision_task": 0,
+        "original|guid_correspondence|revision": 102
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "export_final/V1_V3.json",
+      "sha256": "34e165c4076f9f8a08cffea45af9251b4c8ce6e7b1b7d0be436ad7085796eda0",
+      "feature_shape": {
+        "original": [
+          102,
+          5
+        ],
+        "revision": [
+          132,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 510,
+        "revision": 660
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 450,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 102,
+        "original_task|declared_precedence|original_task": 0,
+        "revision|declared_contact|revision": 600,
+        "revision|contact_added|revision": 150,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 132,
+        "revision_task|declared_precedence|revision_task": 0,
+        "original|guid_correspondence|revision": 102
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "export_final/V3_V1.json",
+      "sha256": "77903f051c5380012732153d83e6ece39ebfd8ba694ed2ef64acd0797808d8e9",
+      "feature_shape": {
+        "original": [
+          132,
+          5
+        ],
+        "revision": [
+          102,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 660,
+        "revision": 510
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 600,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 150,
+        "original_container|spatial_contains|original": 132,
+        "original_task|declared_precedence|original_task": 0,
+        "revision|declared_contact|revision": 450,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 102,
+        "revision_task|declared_precedence|revision_task": 0,
+        "original|guid_correspondence|revision": 102
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "expanded_inventory/SYN-BLD-001_V0_V1.json",
+      "sha256": "b33453c2935a46f62cc40bf400e74c1fcda07562953efd1b6b29ff9c6e261d06",
+      "feature_shape": {
+        "original": [
+          54,
+          5
+        ],
+        "revision": [
+          54,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 0,
+        "revision": 0
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 0,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 54,
+        "original_task|declared_precedence|original_task": 26,
+        "revision|declared_contact|revision": 0,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 54,
+        "revision_task|declared_precedence|revision_task": 26,
+        "original|guid_correspondence|revision": 54
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "expanded_inventory/SYN-BLD-001_V0_V2.json",
+      "sha256": "d49d111111d723a260d03dd14fdb85ab94ae173355bc0012b1f06cdfbf9d1f45",
+      "feature_shape": {
+        "original": [
+          54,
+          5
+        ],
+        "revision": [
+          54,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 0,
+        "revision": 0
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 0,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 54,
+        "original_task|declared_precedence|original_task": 26,
+        "revision|declared_contact|revision": 0,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 54,
+        "revision_task|declared_precedence|revision_task": 26,
+        "original|guid_correspondence|revision": 54
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "expanded_inventory/SYN-BRG-001_V0_V1.json",
+      "sha256": "2f967b8086d564d118eeb6c78b013c5a8d3885ee294c7d6ebef377ed6c5def1d",
+      "feature_shape": {
+        "original": [
+          39,
+          5
+        ],
+        "revision": [
+          39,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 0,
+        "revision": 0
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 0,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 39,
+        "original_task|declared_precedence|original_task": 19,
+        "revision|declared_contact|revision": 0,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 39,
+        "revision_task|declared_precedence|revision_task": 19,
+        "original|guid_correspondence|revision": 39
+      },
+      "eligible_targets": 0
+    },
+    {
+      "fixture": "expanded_inventory/SYN-BRG-001_V0_V2.json",
+      "sha256": "fc39048ba1118c38af19a2e4615bf64b43098f75b7630df9cd170a5f4fd1f0d7",
+      "feature_shape": {
+        "original": [
+          39,
+          5
+        ],
+        "revision": [
+          39,
+          5
+        ]
+      },
+      "valid_values": {
+        "original": 0,
+        "revision": 0
+      },
+      "typed_edges": {
+        "original|declared_contact|original": 0,
+        "original|contact_added|original": 0,
+        "original|contact_removed|original": 0,
+        "original_container|spatial_contains|original": 39,
+        "original_task|declared_precedence|original_task": 19,
+        "revision|declared_contact|revision": 0,
+        "revision|contact_added|revision": 0,
+        "revision|contact_removed|revision": 0,
+        "revision_container|spatial_contains|revision": 39,
+        "revision_task|declared_precedence|revision_task": 19,
+        "original|guid_correspondence|revision": 39
+      },
+      "eligible_targets": 0
+    }
+  ]
+}

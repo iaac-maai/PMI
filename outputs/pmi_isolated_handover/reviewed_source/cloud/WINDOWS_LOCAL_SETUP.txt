@@ -1,0 +1,40 @@
+Windows 11 x64, PowerShell, working HTTPS access to nodejs.org and npm, access to the isolated candidate directory, and a CPU with SSE4.2 + CLMUL (workerd requirement). Microsoft VC++ x64 runtime may need separate system-owner approval if workerd fails to start on this machine. Nothing in this checklist runs a listener, logs into Cloudflare, creates hosted assets or deploys.
+
+Pinned developer toolchain: Node 24.23.0 LTS (bundles npm 11.21.3), Wrangler 4.170.0 (engines.node >=22.12.0 plus vendor supported lifecycle), workerd 1.20261129.1 (Wrangler release pin). Install Wrangler in the isolated project and let npm install its matching workerd dependency. No separate global npm, Wrangler or workerd installation.
+
+From the isolated cloud directory, execute only when local dependency installation is authorized:
+
+$nodeVersion = '24.23.0'
+$archive = "node-v$nodeVersion-win-x64.zip"
+$nodeUrl = "https://nodejs.org/dist/v$nodeVersion"
+$toolDir = Join-Path (Get-Location) '.toolchain'
+New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
+Invoke-WebRequest "$nodeUrl/$archive" -OutFile (Join-Path $toolDir $archive)
+Invoke-WebRequest "$nodeUrl/SHASUMS256.txt" -OutFile (Join-Path $toolDir 'SHASUMS256.txt')
+$line = Get-Content -LiteralPath (Join-Path $toolDir 'SHASUMS256.txt') | Where-Object { $_ -match ('\s+' + [regex]::Escape($archive) + '$') }
+if (@($line).Count -ne 1) { throw 'Archive hash entry missing or ambiguous' }
+$expected = ($line -split '\s+')[0]
+$actual = (Get-FileHash -LiteralPath (Join-Path $toolDir $archive) -Algorithm SHA256).Hash
+if ($actual -ne $expected) { throw 'Official Node archive checksum mismatch' }
+Expand-Archive -LiteralPath (Join-Path $toolDir $archive) -DestinationPath $toolDir
+$nodeDir = Join-Path $toolDir "node-v$nodeVersion-win-x64"
+$env:Path = "$nodeDir;$env:Path"
+& (Join-Path $nodeDir 'node.exe') --version
+& (Join-Path $nodeDir 'npm.cmd') --version
+& (Join-Path $nodeDir 'npm.cmd') install --no-audit --no-fund
+& (Join-Path $nodeDir 'npm.cmd') ls wrangler workerd
+& .\node_modules\.bin\wrangler.cmd --version
+& .\node_modules\.bin\workerd.cmd --version
+& (Join-Path $nodeDir 'node.exe') --check .\worker.mjs
+
+After separately approving actual local Miniflare checks, the migration command is:
+& .\node_modules\.bin\wrangler.cmd d1 migrations apply pmi-synthetic-local --local --persist-to .\.state
+
+The UUID and bucket in wrangler.jsonc are local-only placeholders. There are no routes or remote bindings. The Worker fetch entry point intentionally returns 401 until a reviewed identity binding is integrated. The checkpoint proof uses actual Miniflare/workerd and local D1/R2 on a disposable loopback-only process. Follow RUNBOOK.txt for the current route test. There is no hosted Access configuration, real IFC upload endpoint, jobs executor or rollout procedure to activate. Before local workerd checks, review whether the emulator opens local loopback services and obtain permission if an application listener is required. Rollback of the portable installation is closing PowerShell and discarding the isolated .toolchain/node_modules/.state directories.
+
+References
+https://nodejs.org/dist/index.json
+https://developers.cloudflare.com/workers/wrangler/install-and-update/
+https://raw.githubusercontent.com/cloudflare/workers-sdk/wrangler@4.170.0/packages/wrangler/package.json
+https://raw.githubusercontent.com/cloudflare/workers-sdk/wrangler@4.170.0/pnpm-workspace.yaml
+https://github.com/cloudflare/workerd/blob/main/README.md

@@ -1,0 +1,171 @@
+{
+  "candidate_id": "PMI-AI-PhaseA-C02",
+  "status": "frozen_pending_independent_review",
+  "author_acceptance": false,
+  "official_training": false,
+  "official_holdout_generated": false,
+  "protocol_sha256": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+  "implementation_sha256": "c656aa3677b4ebcb92a9e6a4ccb12a7e9963bc4017bf49c46f0a9f45bd18b3f5",
+  "implementation_convention": "SHA-256 of compact sorted JSON mapping relative Python paths to SHA-256 after CRLF-to-LF normalization",
+  "prior": {
+    "c01_implementation_sha256": "7732aa81c396b8fc4303ca3c2fdce6d7ce2984ad5223986a8b26e277b1565c6d",
+    "original_implementation_sha256": "e4587fa739cba19a2a0d8239f5a5d0e2235b99fb351ef91188f9bf91fcd45684",
+    "c01_independent_review_sha256": "a93e49bc82d814b49c597156f23ac261a21a987cea106917913d9aead376ea4b"
+  },
+  "code_files_changed_from_c01": [
+    "evaluate.py",
+    "generator.py",
+    "leakage.py",
+    "pipeline.py",
+    "provenance.py",
+    "supervisor.py",
+    "tests/test_c01_equivalence.py",
+    "tests/test_data_pipeline.py",
+    "train.py"
+  ],
+  "new_code_files": [
+    "stage_authority.py",
+    "tests/test_c02_authority.py"
+  ],
+  "historical_c01_records_preserved_only_in_c01": [
+    "CANDIDATE_C01.json",
+    "CANDIDATE_C01.md"
+  ],
+  "candidate_files": {
+    "ERRATA_C01.md": {
+      "sha256_raw": "d47aee69c3433c9a49654064262318cf49683af852ed59c7ee561e82e3a8e57c",
+      "sha256_lf": "d47aee69c3433c9a49654064262318cf49683af852ed59c7ee561e82e3a8e57c"
+    },
+    "EXPERIMENT_INVENTORY.md": {
+      "sha256_raw": "17719d560ff2db0d614ac9563e2abc5c676793310da15b892d0c12446cfe9774",
+      "sha256_lf": "17719d560ff2db0d614ac9563e2abc5c676793310da15b892d0c12446cfe9774"
+    },
+    "PROTOCOL.md": {
+      "sha256_raw": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+      "sha256_lf": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a"
+    },
+    "PROTOCOL.sha256": {
+      "sha256_raw": "6d8a99d4020ac7c5524585e012942fc5c3503166929c4c77639025ae05c1bfab",
+      "sha256_lf": "6d8a99d4020ac7c5524585e012942fc5c3503166929c4c77639025ae05c1bfab"
+    },
+    "PROTOCOL_ERRATA.md": {
+      "sha256_raw": "ddad9c90e3431800ca26bd858a62275bb0bbba0095bed79d06fc58e9619d07da",
+      "sha256_lf": "ddad9c90e3431800ca26bd858a62275bb0bbba0095bed79d06fc58e9619d07da"
+    },
+    "SMOKE_PROVENANCE.md": {
+      "sha256_raw": "496f285c81762f008e941d988458993f5efa37af18c89758802d497fb1cd77e3",
+      "sha256_lf": "496f285c81762f008e941d988458993f5efa37af18c89758802d497fb1cd77e3"
+    },
+    "baselines.py": {
+      "sha256_raw": "524187fcb3cf1695cf08bb06c38ed8aa81f906622479c974b1b6e31dbe4a4614",
+      "sha256_lf": "524187fcb3cf1695cf08bb06c38ed8aa81f906622479c974b1b6e31dbe4a4614"
+    },
+    "evaluate.py": {
+      "sha256_raw": "2aef6824cdeb1e51007e2e5e802803df570ba456a391be78afebe887f9c939a5",
+      "sha256_lf": "2aef6824cdeb1e51007e2e5e802803df570ba456a391be78afebe887f9c939a5"
+    },
+    "generator.py": {
+      "sha256_raw": "4ceee3ac71f012b8108991f803138efcb9206b1dc854aa29b0944baf5740f934",
+      "sha256_lf": "4ceee3ac71f012b8108991f803138efcb9206b1dc854aa29b0944baf5740f934"
+    },
+    "graph.py": {
+      "sha256_raw": "2c9ae790b7b9dc58301b60e01c86ff368161b5956a32dd705c04e30520377fbe",
+      "sha256_lf": "2c9ae790b7b9dc58301b60e01c86ff368161b5956a32dd705c04e30520377fbe"
+    },
+    "leakage.py": {
+      "sha256_raw": "547a27d8bd93cd9fa8358c5cbb2242236d37df1c2c7baa12a30e1821f64e0a7f",
+      "sha256_lf": "547a27d8bd93cd9fa8358c5cbb2242236d37df1c2c7baa12a30e1821f64e0a7f"
+    },
+    "models.py": {
+      "sha256_raw": "4b977bb04ccc69979efcd6ef383bcfdf522a0b5bca2691b6cfb0533ed5e41fa9",
+      "sha256_lf": "4b977bb04ccc69979efcd6ef383bcfdf522a0b5bca2691b6cfb0533ed5e41fa9"
+    },
+    "pipeline.py": {
+      "sha256_raw": "f51e04fb3d04823bbd3e0b1f7775d901b961c54d8dd0184ad13b928b5c16cf03",
+      "sha256_lf": "f51e04fb3d04823bbd3e0b1f7775d901b961c54d8dd0184ad13b928b5c16cf03"
+    },
+    "provenance.py": {
+      "sha256_raw": "07bf8b4d3906e474332379ed33cb6ea7e32f4e51d24e63961df0be93d184d90e",
+      "sha256_lf": "07bf8b4d3906e474332379ed33cb6ea7e32f4e51d24e63961df0be93d184d90e"
+    },
+    "simulator.py": {
+      "sha256_raw": "c143a639f97f708fec000bfe76856280a10c34493c8c2c3dff620137a34fdffd",
+      "sha256_lf": "c143a639f97f708fec000bfe76856280a10c34493c8c2c3dff620137a34fdffd"
+    },
+    "stage_authority.py": {
+      "sha256_raw": "520b1e46942ded5c87d4610fe774e936d636a69dcced1b652cd25a0e83e71f8f",
+      "sha256_lf": "520b1e46942ded5c87d4610fe774e936d636a69dcced1b652cd25a0e83e71f8f"
+    },
+    "supervisor.py": {
+      "sha256_raw": "3dea32f9a330583054ff409f612915bf9285df7de75fddee857755ae2ef3cd9e",
+      "sha256_lf": "3dea32f9a330583054ff409f612915bf9285df7de75fddee857755ae2ef3cd9e"
+    },
+    "tests/c01_fixture.py": {
+      "sha256_raw": "a97fb9a0881c4527a41a27e69cbd3a60bf5f1fcc0cafd04bbeac64f3f74dead0",
+      "sha256_lf": "a97fb9a0881c4527a41a27e69cbd3a60bf5f1fcc0cafd04bbeac64f3f74dead0"
+    },
+    "tests/test_c01_budget.py": {
+      "sha256_raw": "c9c58b313c9e6fbfcd73ee3b85a6d35273a076f2a9e6c82d530e25dcd5cc85ba",
+      "sha256_lf": "c9c58b313c9e6fbfcd73ee3b85a6d35273a076f2a9e6c82d530e25dcd5cc85ba"
+    },
+    "tests/test_c01_equivalence.py": {
+      "sha256_raw": "62fa41c981b84446b4741aad3e739a0b800ef352846cf19ea01b4c05c4330f44",
+      "sha256_lf": "62fa41c981b84446b4741aad3e739a0b800ef352846cf19ea01b4c05c4330f44"
+    },
+    "tests/test_c01_metrics.py": {
+      "sha256_raw": "ca386264bf9eff888a775c03e65dcc15f1b61d355981408da851179c0a33a749",
+      "sha256_lf": "ca386264bf9eff888a775c03e65dcc15f1b61d355981408da851179c0a33a749"
+    },
+    "tests/test_c01_stages.py": {
+      "sha256_raw": "b8d95e3af36c483aa9d8729bab0c9565eb5390b360d6e69d59260710f2bea897",
+      "sha256_lf": "b8d95e3af36c483aa9d8729bab0c9565eb5390b360d6e69d59260710f2bea897"
+    },
+    "tests/test_c02_authority.py": {
+      "sha256_raw": "d44b0439d6ebee45eeadf88921559b300636128ef7f307a4f8606d1205aac18e",
+      "sha256_lf": "d44b0439d6ebee45eeadf88921559b300636128ef7f307a4f8606d1205aac18e"
+    },
+    "tests/test_data_pipeline.py": {
+      "sha256_raw": "4a711c8900e5d0def661ce86d15ba451cc9d14d1102595f43e8c83117173ac85",
+      "sha256_lf": "4a711c8900e5d0def661ce86d15ba451cc9d14d1102595f43e8c83117173ac85"
+    },
+    "tests/test_models_and_gates.py": {
+      "sha256_raw": "697f5350f56489052e56667f3c8bd31d87ac0bddd6e1d8a0cb524c30dabd4b85",
+      "sha256_lf": "697f5350f56489052e56667f3c8bd31d87ac0bddd6e1d8a0cb524c30dabd4b85"
+    },
+    "tests/test_simulator.py": {
+      "sha256_raw": "7f459cfd0427ecc334d74d2d132de5c1acf54425221ddeaa8b345878748a8248",
+      "sha256_lf": "7f459cfd0427ecc334d74d2d132de5c1acf54425221ddeaa8b345878748a8248"
+    },
+    "train.py": {
+      "sha256_raw": "0a8ba33d5814db3c54a4d9d41d4bc820186e02cb9b0b4179b11af87ff7f7d3bd",
+      "sha256_lf": "0a8ba33d5814db3c54a4d9d41d4bc820186e02cb9b0b4179b11af87ff7f7d3bd"
+    }
+  },
+  "review_packet_sha256": "813572c4d9b1a247c57a46cb3451c603f88c79084f06f710be4a0113e9f1a0c0",
+  "evidence_files": {
+    "c01_failure_controls.log": "b1379c1d239f72d46d5c7b5a736726046b248c6a773a4c8873c8c1e9325c068d",
+    "c01_failure_controls.py": "5fcf30fa880ac07479e442aefaea1563786bd594a5bdfabf151a2b56d98d3ce3",
+    "c02_live_supervision_stubs.log": "f813bbd049e57659591e1c7fa02cbf6f94eb0ac95e2ba5751ed4adcb21171183",
+    "c02_live_supervision_stubs.py": "c4f90f513f7ddeb3ae188c0b39e953542c074f0ff795af2aec90e1c9dc1f5460",
+    "c02_smoke_runtime_probe.py": "4e87a8f2c8bba5c53264632395ddaf7686c1112bf19ede47c0e7e516734fa13c",
+    "c02_unittest.log": "d8333274821595d4c7ce413f7436a4ce6103906c583c3a0922f3280b27614a19",
+    "runtime_estimate.json": "20707cfecb0effe0ce6264d0e088b60d4d64e8f4cbea510589b0b87ec88a9dc7",
+    "science_equivalence.json": "40495b1cf8f9a6bf169228bee48bb585a375211212a4be99c1a924dc046e61ec"
+  },
+  "test_results": {
+    "passed": 101,
+    "skipped": 0,
+    "failed": 0,
+    "inherited_c01": 84,
+    "new_c02": 17,
+    "historical_failures_reproduced": 2,
+    "live_stub_stages": 4
+  },
+  "production_unchanged_sha256": "f5f832c1324f91bf42047ecffdc3c2208d25fae1c9a171be199a40d2bd2bf578",
+  "production_independent_review_index": "outputs/pmi_transfer_20261201/production_independent_review_index.txt",
+  "official_runtime_estimate_minutes": [
+    15,
+    40
+  ],
+  "budget_limit_minutes": 45
+}

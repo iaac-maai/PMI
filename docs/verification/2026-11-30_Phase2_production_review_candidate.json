@@ -1,0 +1,42 @@
+{
+  "contract": "pmi-phase2-review-candidate/1",
+  "base_commit": "a483a666a84b79e80ba593bec01918282106e7a2",
+  "protection_manifest_sha256": "b321a33e82cc261f9f9aef3557e5208a85911cca4f511b7cb495dc4fc3bcbbde",
+  "scope": "synthetic_only",
+  "d13_active": true,
+  "independent_acceptance": "pending",
+  "files": [
+    {
+      "path": "docs/handover/2026-12-03_PMI_fallback.md",
+      "sha256_lf": "c222acd81929a628579b82eb3171a32ebb04c85a60a5e15a783206083f93f837"
+    },
+    {
+      "path": "docs/proposals/2026-11-30_protected_production_seams.md",
+      "sha256_lf": "6d4cec3b63a5512b8f77150eeba3bf60b02c5581b3e6d976a11adc1f1ddcb60b"
+    },
+    {
+      "path": "docs/verification/2026-11-30_Phase2_production_review_candidate.md",
+      "sha256_lf": "7001c3f64029e3b24cba0dd90b3f031614e1b4361326a3200b4f5494937ddde0"
+    },
+    {
+      "path": "pmi_core/construction/engineering_addendum.py",
+      "sha256_lf": "79250f769d42e334bc0c1a5821a938e3da17f57f20c03f0087ea4198c3ad1fd6"
+    },
+    {
+      "path": "pmi_core/construction/multistorey.py",
+      "sha256_lf": "155705251dfcf4d1dd8094a817f6139aa7c91fe63552f03299da7374209f494e"
+    },
+    {
+      "path": "pmi_core/construction/production_handoff.py",
+      "sha256_lf": "1fffe83ed9ddeb96f000b58a17d21452219d7e8fd66d332b01ec1ab4760e6f5f"
+    },
+    {
+      "path": "tests/test_generalized_production.py",
+      "sha256_lf": "38281488e9eb7eb3000b0fd46c82c5b35ab5fe72746c14f653b905f0de4f7b58"
+    },
+    {
+      "path": "tests/test_s4_application_integration.py",
+      "sha256_lf": "16bcef4280a4a0c6bf2ee80b20774a6a0e99883b954c1a3785026c0f9e9a0241"
+    }
+  ]
+}

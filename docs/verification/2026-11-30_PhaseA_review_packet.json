@@ -1,0 +1,65 @@
+{
+  "packet": "phaseA-methodological-review/1",
+  "protocol_sha256": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a",
+  "status": "frozen_pending_review",
+  "review_approved_present": false,
+  "tests": "34/34 OK",
+  "files": [
+    {
+      "path": "research/implementation/ai_track/baselines.py",
+      "sha256_lf": "524187fcb3cf1695cf08bb06c38ed8aa81f906622479c974b1b6e31dbe4a4614"
+    },
+    {
+      "path": "research/implementation/ai_track/evaluate.py",
+      "sha256_lf": "11e58293a29d74afac827b7a746d73eb9206d0428adbbf175667da94ab08a15a"
+    },
+    {
+      "path": "research/implementation/ai_track/EXPERIMENT_INVENTORY.md",
+      "sha256_lf": "17719d560ff2db0d614ac9563e2abc5c676793310da15b892d0c12446cfe9774"
+    },
+    {
+      "path": "research/implementation/ai_track/generator.py",
+      "sha256_lf": "0caa53f48d3c0064ccce3fa60e126d8dc8e889f7a709e5cb58e011aa8795368a"
+    },
+    {
+      "path": "research/implementation/ai_track/graph.py",
+      "sha256_lf": "2c9ae790b7b9dc58301b60e01c86ff368161b5956a32dd705c04e30520377fbe"
+    },
+    {
+      "path": "research/implementation/ai_track/models.py",
+      "sha256_lf": "4b977bb04ccc69979efcd6ef383bcfdf522a0b5bca2691b6cfb0533ed5e41fa9"
+    },
+    {
+      "path": "research/implementation/ai_track/PROTOCOL.md",
+      "sha256_lf": "fb8da0e3de7422a91fa43cc479a5120aa773b87e4b1f3200e8e7ab8359bb124a"
+    },
+    {
+      "path": "research/implementation/ai_track/PROTOCOL.sha256",
+      "sha256_lf": "6d8a99d4020ac7c5524585e012942fc5c3503166929c4c77639025ae05c1bfab"
+    },
+    {
+      "path": "research/implementation/ai_track/PROTOCOL_ERRATA.md",
+      "sha256_lf": "ddad9c90e3431800ca26bd858a62275bb0bbba0095bed79d06fc58e9619d07da"
+    },
+    {
+      "path": "research/implementation/ai_track/simulator.py",
+      "sha256_lf": "c143a639f97f708fec000bfe76856280a10c34493c8c2c3dff620137a34fdffd"
+    },
+    {
+      "path": "research/implementation/ai_track/tests/test_data_pipeline.py",
+      "sha256_lf": "3cceb003deff9616d41a12d2a2de5d5814de001b5f5763ff98fcf43092b3f2f8"
+    },
+    {
+      "path": "research/implementation/ai_track/tests/test_models_and_gates.py",
+      "sha256_lf": "697f5350f56489052e56667f3c8bd31d87ac0bddd6e1d8a0cb524c30dabd4b85"
+    },
+    {
+      "path": "research/implementation/ai_track/tests/test_simulator.py",
+      "sha256_lf": "7f459cfd0427ecc334d74d2d132de5c1acf54425221ddeaa8b345878748a8248"
+    },
+    {
+      "path": "research/implementation/ai_track/train.py",
+      "sha256_lf": "c0cc86ce8433ceea54880f3182cc967d22644af386271d78c36159d0c6a36242"
+    }
+  ]
+}

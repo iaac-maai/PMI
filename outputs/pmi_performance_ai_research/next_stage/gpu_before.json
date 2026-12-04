@@ -1,0 +1,22 @@
+{
+  "packages": {
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.3",
+    "filelock": "4.2.4",
+    "fsspec": "2026.9.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "1.26.4",
+    "pip": "26.3",
+    "setuptools": "78.1.0",
+    "sympy": "1.13.1",
+    "torch": "2.6.0+cu124",
+    "typing_extensions": "4.16.0"
+  },
+  "torch_binary_hashes": {
+    "__init__.py": "0901a8ad92b30f947405e28fc98dd21c578cfbe8796b0173de931f42079b1f89",
+    "version.py": "b7d0c451533c0da1a2dd77ea0fc3f9e89743e466566c6778929e86d0bfd498a1",
+    "lib\\torch_cuda.dll": "f798b6307caba957d3dbfc64ede4ab8d992260c5e2cdb5cc2ec7fb75b3ddf23e"
+  },
+  "cuda": "12.4"
+}
